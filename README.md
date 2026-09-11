@@ -13,7 +13,14 @@
 ## 目录
 
 - `太吾同人游戏策划库/`：Obsidian 策划与设计资料
-- 游戏工程目录将在首个技术原型阶段创建
+- `game/`：Godot .NET 游戏工程
 
 用 Obsidian 打开 `太吾同人游戏策划库` 即可浏览策划资料。
 
+用 Godot 4.7.2 .NET 打开 `game/project.godot` 即可运行当前原型。
+
+若工作区已配置本地 Godot，也可以运行：
+
+```powershell
+.\scripts\run-game.ps1
+```

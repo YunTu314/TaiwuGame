@@ -29,3 +29,5 @@ Desktop.ini
 exports/
 builds/
 
+# Workspace-local development tools
+.tools/
