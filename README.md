@@ -24,3 +24,5 @@
 ```powershell
 .\scripts\run-game.ps1
 ```
+
+Windows 下也可以直接双击仓库根目录的 `启动游戏.cmd` 查看当前游戏进度。
