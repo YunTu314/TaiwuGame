@@ -1,0 +1,31 @@
+# Godot generated files
+.godot/
+*.tmp
+
+# .NET build output
+[Bb]in/
+[Oo]bj/
+
+# IDE and editor state
+.idea/
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Obsidian per-user and transient state
+**/.obsidian/workspace.json
+**/.obsidian/workspace-mobile.json
+**/.obsidian/cache/
+**/.trash/
+
+# Logs and local exports
+*.log
+exports/
+builds/
+
