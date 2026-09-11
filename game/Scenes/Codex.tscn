@@ -1,78 +1,104 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://Scripts/Codex.cs" id="1_script"]
 [ext_resource type="Texture2D" path="res://Assets/Legacy/characters/backgrounds/select_bg.png/背景图.png" id="2_background"]
 
-[sub_resource type="StyleBoxFlat" id="Style_main"]
-bg_color = Color(0.027, 0.03, 0.028, 0.94)
+[sub_resource type="StyleBoxFlat" id="Style_page"]
+bg_color = Color(0.025, 0.027, 0.029, 0.94)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.62, 0.5, 0.3, 0.56)
+border_color = Color(0.38, 0.34, 0.26, 0.68)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxFlat" id="Style_sidebar"]
-bg_color = Color(0.055, 0.06, 0.055, 0.93)
+bg_color = Color(0.045, 0.047, 0.052, 0.96)
 border_width_right = 1
-border_color = Color(0.52, 0.43, 0.27, 0.45)
-content_margin_left = 16.0
-content_margin_top = 16.0
-content_margin_right = 16.0
-content_margin_bottom = 16.0
+border_color = Color(0.36, 0.34, 0.3, 0.65)
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
 
 [sub_resource type="StyleBoxFlat" id="Style_button"]
-bg_color = Color(0.09, 0.095, 0.085, 0.92)
+bg_color = Color(0.055, 0.058, 0.064, 0.94)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.46, 0.4, 0.28, 0.62)
+border_color = Color(0.31, 0.31, 0.31, 0.78)
 corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
 [sub_resource type="StyleBoxFlat" id="Style_button_hover"]
-bg_color = Color(0.22, 0.18, 0.105, 0.96)
+bg_color = Color(0.15, 0.13, 0.09, 0.97)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.9, 0.7, 0.32, 0.9)
+border_color = Color(0.73, 0.58, 0.3, 0.9)
 corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
-[sub_resource type="StyleBoxFlat" id="Style_button_disabled"]
-bg_color = Color(0.3, 0.22, 0.105, 0.98)
+[sub_resource type="StyleBoxFlat" id="Style_button_active"]
+bg_color = Color(0.26, 0.19, 0.09, 0.98)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.95, 0.75, 0.34, 0.96)
+border_color = Color(0.92, 0.7, 0.31, 0.96)
 corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
 [sub_resource type="StyleBoxFlat" id="Style_field"]
-bg_color = Color(0.02, 0.025, 0.023, 0.9)
+bg_color = Color(0.018, 0.02, 0.023, 0.95)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.42, 0.38, 0.27, 0.72)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
+border_color = Color(0.33, 0.31, 0.25, 0.85)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
 content_margin_left = 12.0
 content_margin_right = 12.0
+
+[sub_resource type="StyleBoxFlat" id="Style_details"]
+bg_color = Color(0.018, 0.02, 0.021, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.3, 0.2, 0.7)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[sub_resource type="StyleBoxFlat" id="Style_drawer"]
+bg_color = Color(0.025, 0.026, 0.029, 0.985)
+border_width_left = 2
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.76, 0.61, 0.31, 0.9)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0, 0, 0, 0.68)
+shadow_size = 18
 
 [node name="Codex" type="Control"]
 layout_mode = 3
@@ -83,7 +109,8 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
 
-[node name="Background" type="TextureRect" parent="."]
+[node name="Backdrop" type="TextureRect" parent="."]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -103,224 +130,371 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.012, 0.016, 0.015, 0.7)
+color = Color(0.012, 0.014, 0.017, 0.78)
 
 [node name="PageMargin" type="MarginContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 42.0
-offset_top = 30.0
-offset_right = -42.0
-offset_bottom = -30.0
+offset_left = 30.0
+offset_top = 20.0
+offset_right = -30.0
+offset_bottom = -24.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Page" type="VBoxContainer" parent="PageMargin"]
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 12
 
 [node name="TopBar" type="HBoxContainer" parent="PageMargin/Page"]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 14
 
-[node name="TitleBlock" type="VBoxContainer" parent="PageMargin/Page/TopBar"]
+[node name="TitleMark" type="Label" parent="PageMargin/Page/TopBar"]
 layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 0
+theme_override_colors/font_color = Color(0.96, 0.75, 0.27, 1)
+theme_override_font_sizes/font_size = 29
+text = "◆"
+vertical_alignment = 1
 
-[node name="Title" type="Label" parent="PageMargin/Page/TopBar/TitleBlock"]
+[node name="PageTitle" type="Label" parent="PageMargin/Page/TopBar"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.94, 0.82, 0.57, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
 theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 2
-theme_override_font_sizes/font_size = 34
-text = "江 湖 图 鉴"
+theme_override_font_sizes/font_size = 30
+text = "门 派 图 鉴"
+vertical_alignment = 1
 
-[node name="Subtitle" type="Label" parent="PageMargin/Page/TopBar/TitleBlock"]
+[node name="PageSubtitle" type="Label" parent="PageMargin/Page/TopBar"]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.72, 0.72, 0.65, 1)
-theme_override_font_sizes/font_size = 15
-text = "门派、武学、技艺与器物，皆录于行走见闻"
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.63, 0.63, 0.61, 1)
+theme_override_font_sizes/font_size = 16
+text = "十五大门派 · 阵营、传承与本门武学特性"
+vertical_alignment = 1
 
 [node name="BackButton" type="Button" parent="PageMargin/Page/TopBar"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(132, 50)
+custom_minimum_size = Vector2(128, 46)
 layout_mode = 2
 mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(0.88, 0.82, 0.68, 1)
-theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.84, 0.81, 0.73, 1)
+theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("Style_button")
 theme_override_styles/hover = SubResource("Style_button_hover")
-text = "‹ 返回山门"
+text = "返回山门"
 
-[node name="BodyPanel" type="PanelContainer" parent="PageMargin/Page"]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_styles/panel = SubResource("Style_main")
-
-[node name="Body" type="HBoxContainer" parent="PageMargin/Page/BodyPanel"]
-layout_mode = 2
-theme_override_constants/separation = 0
-
-[node name="CategoryPanel" type="PanelContainer" parent="PageMargin/Page/BodyPanel/Body"]
-custom_minimum_size = Vector2(190, 0)
-layout_mode = 2
-theme_override_styles/panel = SubResource("Style_sidebar")
-
-[node name="Categories" type="VBoxContainer" parent="PageMargin/Page/BodyPanel/Body/CategoryPanel"]
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="Label" type="Label" parent="PageMargin/Page/BodyPanel/Body/CategoryPanel/Categories"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.67, 0.62, 0.5, 1)
-theme_override_font_sizes/font_size = 14
-text = "卷册分类"
-
-[node name="SectsButton" type="Button" parent="PageMargin/Page/BodyPanel/Body/CategoryPanel/Categories"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 58)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(0.92, 0.84, 0.65, 1)
-theme_override_colors/font_disabled_color = Color(1, 0.88, 0.58, 1)
-theme_override_font_sizes/font_size = 19
-theme_override_styles/normal = SubResource("Style_button")
-theme_override_styles/hover = SubResource("Style_button_hover")
-theme_override_styles/disabled = SubResource("Style_button_disabled")
-text = "门派图鉴"
-
-[node name="GongfaButton" type="Button" parent="PageMargin/Page/BodyPanel/Body/CategoryPanel/Categories"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 58)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(0.92, 0.84, 0.65, 1)
-theme_override_colors/font_disabled_color = Color(1, 0.88, 0.58, 1)
-theme_override_font_sizes/font_size = 19
-theme_override_styles/normal = SubResource("Style_button")
-theme_override_styles/hover = SubResource("Style_button_hover")
-theme_override_styles/disabled = SubResource("Style_button_disabled")
-text = "功法图鉴"
-
-[node name="CraftsButton" type="Button" parent="PageMargin/Page/BodyPanel/Body/CategoryPanel/Categories"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 58)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(0.92, 0.84, 0.65, 1)
-theme_override_colors/font_disabled_color = Color(1, 0.88, 0.58, 1)
-theme_override_font_sizes/font_size = 19
-theme_override_styles/normal = SubResource("Style_button")
-theme_override_styles/hover = SubResource("Style_button_hover")
-theme_override_styles/disabled = SubResource("Style_button_disabled")
-text = "技艺图鉴"
-
-[node name="ItemsButton" type="Button" parent="PageMargin/Page/BodyPanel/Body/CategoryPanel/Categories"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 58)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(0.92, 0.84, 0.65, 1)
-theme_override_colors/font_disabled_color = Color(1, 0.88, 0.58, 1)
-theme_override_font_sizes/font_size = 19
-theme_override_styles/normal = SubResource("Style_button")
-theme_override_styles/hover = SubResource("Style_button_hover")
-theme_override_styles/disabled = SubResource("Style_button_disabled")
-text = "物品图鉴"
-
-[node name="Spacer" type="Control" parent="PageMargin/Page/BodyPanel/Body/CategoryPanel/Categories"]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Hint" type="Label" parent="PageMargin/Page/BodyPanel/Body/CategoryPanel/Categories"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.5, 0.51, 0.47, 1)
-theme_override_font_sizes/font_size = 13
-text = "内容迁自早期原型\n当前可搜索、查阅\n后续将接入解锁进度"
-horizontal_alignment = 1
-
-[node name="Browser" type="VBoxContainer" parent="PageMargin/Page/BodyPanel/Body"]
-custom_minimum_size = Vector2(430, 0)
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="BrowserMargin" type="MarginContainer" parent="PageMargin/Page/BodyPanel/Body/Browser"]
-layout_mode = 2
-theme_override_constants/margin_left = 18
-theme_override_constants/margin_top = 18
-theme_override_constants/margin_right = 18
-
-[node name="Header" type="VBoxContainer" parent="PageMargin/Page/BodyPanel/Body/Browser/BrowserMargin"]
+[node name="NavBar" type="HBoxContainer" parent="PageMargin/Page"]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="SectionTitle" type="Label" parent="PageMargin/Page/BodyPanel/Body/Browser/BrowserMargin/Header"]
+[node name="SectsButton" type="Button" parent="PageMargin/Page/NavBar"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(126, 43)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.9, 0.77, 0.48, 1)
-theme_override_font_sizes/font_size = 24
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.78, 0.77, 0.72, 1)
+theme_override_colors/font_disabled_color = Color(1, 0.84, 0.5, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("Style_button")
+theme_override_styles/hover = SubResource("Style_button_hover")
+theme_override_styles/disabled = SubResource("Style_button_active")
 text = "门派图鉴"
 
-[node name="SearchBox" type="LineEdit" parent="PageMargin/Page/BodyPanel/Body/Browser/BrowserMargin/Header"]
+[node name="GongfaButton" type="Button" parent="PageMargin/Page/NavBar"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 43)
+custom_minimum_size = Vector2(126, 43)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.9, 0.88, 0.8, 1)
-theme_override_colors/font_placeholder_color = Color(0.55, 0.54, 0.49, 1)
-theme_override_font_sizes/font_size = 16
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.78, 0.77, 0.72, 1)
+theme_override_colors/font_disabled_color = Color(1, 0.84, 0.5, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("Style_button")
+theme_override_styles/hover = SubResource("Style_button_hover")
+theme_override_styles/disabled = SubResource("Style_button_active")
+text = "功法图鉴"
+
+[node name="CraftsButton" type="Button" parent="PageMargin/Page/NavBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(126, 43)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.78, 0.77, 0.72, 1)
+theme_override_colors/font_disabled_color = Color(1, 0.84, 0.5, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("Style_button")
+theme_override_styles/hover = SubResource("Style_button_hover")
+theme_override_styles/disabled = SubResource("Style_button_active")
+text = "技艺图鉴"
+
+[node name="ItemsButton" type="Button" parent="PageMargin/Page/NavBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(126, 43)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.78, 0.77, 0.72, 1)
+theme_override_colors/font_disabled_color = Color(1, 0.84, 0.5, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("Style_button")
+theme_override_styles/hover = SubResource("Style_button_hover")
+theme_override_styles/disabled = SubResource("Style_button_active")
+text = "物品图鉴"
+
+[node name="NavSpacer" type="Control" parent="PageMargin/Page/NavBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SearchBox" type="LineEdit" parent="PageMargin/Page/NavBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(330, 43)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.88, 0.81, 1)
+theme_override_colors/font_placeholder_color = Color(0.5, 0.5, 0.48, 1)
+theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("Style_field")
-placeholder_text = "搜索名称、门派或类别……"
+placeholder_text = "搜索江湖记录……"
 clear_button_enabled = true
 
-[node name="CountLabel" type="Label" parent="PageMargin/Page/BodyPanel/Body/Browser/BrowserMargin/Header"]
+[node name="PagePanel" type="PanelContainer" parent="PageMargin/Page"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("Style_page")
+
+[node name="Body" type="HBoxContainer" parent="PageMargin/Page/PagePanel"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Sidebar" type="PanelContainer" parent="PageMargin/Page/PagePanel/Body"]
+custom_minimum_size = Vector2(278, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_sidebar")
+
+[node name="SidebarContent" type="VBoxContainer" parent="PageMargin/Page/PagePanel/Body/Sidebar"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LeftTitle" type="Label" parent="PageMargin/Page/PagePanel/Body/Sidebar/SidebarContent"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.58, 0.58, 0.53, 1)
-theme_override_font_sizes/font_size = 13
-text = "收录 0 条"
+theme_override_colors/font_color = Color(0.82, 0.69, 0.42, 1)
+theme_override_font_sizes/font_size = 19
+text = "阵营与门派"
 
-[node name="EntryList" type="ItemList" parent="PageMargin/Page/BodyPanel/Body/Browser"]
+[node name="AlignmentFilters" type="HBoxContainer" parent="PageMargin/Page/PagePanel/Body/Sidebar/SidebarContent"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="AllAlignButton" type="Button" parent="PageMargin/Page/PagePanel/Body/Sidebar/SidebarContent/AlignmentFilters"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.77, 0.76, 0.72, 1)
+theme_override_colors/font_disabled_color = Color(1, 0.84, 0.5, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("Style_button")
+theme_override_styles/hover = SubResource("Style_button_hover")
+theme_override_styles/disabled = SubResource("Style_button_active")
+text = "全部"
+
+[node name="GoodAlignButton" type="Button" parent="PageMargin/Page/PagePanel/Body/Sidebar/SidebarContent/AlignmentFilters"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.48, 0.8, 0.96, 1)
+theme_override_colors/font_disabled_color = Color(0.55, 0.86, 1, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("Style_button")
+theme_override_styles/hover = SubResource("Style_button_hover")
+theme_override_styles/disabled = SubResource("Style_button_active")
+text = "正派"
+
+[node name="NeutralAlignButton" type="Button" parent="PageMargin/Page/PagePanel/Body/Sidebar/SidebarContent/AlignmentFilters"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.82, 1)
+theme_override_colors/font_disabled_color = Color(0.94, 0.94, 0.96, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("Style_button")
+theme_override_styles/hover = SubResource("Style_button_hover")
+theme_override_styles/disabled = SubResource("Style_button_active")
+text = "中立"
+
+[node name="EvilAlignButton" type="Button" parent="PageMargin/Page/PagePanel/Body/Sidebar/SidebarContent/AlignmentFilters"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.55, 0.57, 1)
+theme_override_colors/font_disabled_color = Color(1, 0.66, 0.68, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("Style_button")
+theme_override_styles/hover = SubResource("Style_button_hover")
+theme_override_styles/disabled = SubResource("Style_button_active")
+text = "邪派"
+
+[node name="PrimaryList" type="ItemList" parent="PageMargin/Page/PagePanel/Body/Sidebar/SidebarContent"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_colors/font_color = Color(0.84, 0.82, 0.75, 1)
-theme_override_colors/font_selected_color = Color(1, 0.9, 0.64, 1)
-theme_override_colors/guide_color = Color(0.35, 0.31, 0.23, 0.5)
-theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.84, 0.83, 0.79, 1)
+theme_override_colors/font_selected_color = Color(1, 0.88, 0.58, 1)
+theme_override_colors/guide_color = Color(0.32, 0.3, 0.25, 0.48)
+theme_override_constants/v_separation = 9
+theme_override_font_sizes/font_size = 15
 theme_override_styles/panel = SubResource("Style_field")
 theme_override_styles/focus = SubResource("Style_button_hover")
-same_column_width = true
-fixed_column_width = 380
+fixed_icon_size = Vector2i(48, 48)
 icon_mode = 0
 
-[node name="Divider" type="VSeparator" parent="PageMargin/Page/BodyPanel/Body"]
-layout_mode = 2
-theme_override_constants/separation = 1
-
-[node name="DetailsMargin" type="MarginContainer" parent="PageMargin/Page/BodyPanel/Body"]
+[node name="ContentMargin" type="MarginContainer" parent="PageMargin/Page/PagePanel/Body"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/margin_left = 28
-theme_override_constants/margin_top = 25
-theme_override_constants/margin_right = 28
-theme_override_constants/margin_bottom = 25
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 16
 
-[node name="Details" type="RichTextLabel" parent="PageMargin/Page/BodyPanel/Body/DetailsMargin"]
+[node name="Content" type="VBoxContainer" parent="PageMargin/Page/PagePanel/Body/ContentMargin"]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="SecondaryFilterScroll" type="ScrollContainer" parent="PageMargin/Page/PagePanel/Body/ContentMargin/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+vertical_scroll_mode = 0
+
+[node name="SecondaryFilters" type="HBoxContainer" parent="PageMargin/Page/PagePanel/Body/ContentMargin/Content/SecondaryFilterScroll"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="ResultSummary" type="Label" parent="PageMargin/Page/PagePanel/Body/ContentMargin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.59, 0.54, 1)
+theme_override_font_sizes/font_size = 14
+text = "正在整理卷册……"
+
+[node name="ContentStack" type="Control" parent="PageMargin/Page/PagePanel/Body/ContentMargin/Content"]
+layout_mode = 2
 size_flags_vertical = 3
-theme_override_colors/default_color = Color(0.84, 0.83, 0.77, 1)
+
+[node name="MainDetailsPanel" type="PanelContainer" parent="PageMargin/Page/PagePanel/Body/ContentMargin/Content/ContentStack"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Style_details")
+
+[node name="MainDetailsMargin" type="MarginContainer" parent="PageMargin/Page/PagePanel/Body/ContentMargin/Content/ContentStack/MainDetailsPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 22
+
+[node name="MainDetails" type="RichTextLabel" parent="PageMargin/Page/PagePanel/Body/ContentMargin/Content/ContentStack/MainDetailsPanel/MainDetailsMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/default_color = Color(0.85, 0.84, 0.79, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
 theme_override_constants/line_separation = 7
 theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 1
-theme_override_font_sizes/normal_font_size = 17
+theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-fit_content = false
 scroll_active = true
 text = "正在展开卷册……"
+
+[node name="CardScroll" type="ScrollContainer" parent="PageMargin/Page/PagePanel/Body/ContentMargin/Content/ContentStack"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="CardMargin" type="MarginContainer" parent="PageMargin/Page/PagePanel/Body/ContentMargin/Content/ContentStack/CardScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_right = 7
+theme_override_constants/margin_bottom = 10
+
+[node name="CardGrid" type="GridContainer" parent="PageMargin/Page/PagePanel/Body/ContentMargin/Content/ContentStack/CardScroll/CardMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 4
+
+[node name="DetailsDrawer" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+z_index = 20
+layout_mode = 1
+anchors_preset = 0
+anchor_left = 0.52
+anchor_top = 0.14
+anchor_right = 0.98
+anchor_bottom = 0.95
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Style_drawer")
+
+[node name="DrawerMargin" type="MarginContainer" parent="DetailsDrawer"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 22
+
+[node name="Drawer" type="VBoxContainer" parent="DetailsDrawer/DrawerMargin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="DrawerTop" type="HBoxContainer" parent="DetailsDrawer/DrawerMargin/Drawer"]
+layout_mode = 2
+
+[node name="DrawerLabel" type="Label" parent="DetailsDrawer/DrawerMargin/Drawer/DrawerTop"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.66, 0.61, 0.5, 1)
+theme_override_font_sizes/font_size = 14
+text = "条目详录"
+
+[node name="CloseDetailsButton" type="Button" parent="DetailsDrawer/DrawerMargin/Drawer/DrawerTop"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.83, 0.8, 0.72, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("Style_button")
+theme_override_styles/hover = SubResource("Style_button_hover")
+text = "关闭 ×"
+
+[node name="DrawerDetails" type="RichTextLabel" parent="DetailsDrawer/DrawerMargin/Drawer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.86, 0.85, 0.8, 1)
+theme_override_constants/line_separation = 7
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+scroll_active = true
+text = "正在展开条目……"
