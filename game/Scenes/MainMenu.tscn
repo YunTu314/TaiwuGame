@@ -183,6 +183,20 @@ theme_override_styles/pressed = SubResource("StyleBox_button_pressed")
 theme_override_styles/focus = SubResource("StyleBox_button_focus")
 text = "开始闯荡"
 
+[node name="CodexButton" type="Button" parent="MenuMargin/Layout/MenuContent/MenuPanel/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.79, 0.76, 0.67, 1)
+theme_override_colors/font_hover_color = Color(0.94, 0.86, 0.65, 1)
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("StyleBox_button_normal")
+theme_override_styles/hover = SubResource("StyleBox_button_hover")
+theme_override_styles/pressed = SubResource("StyleBox_button_pressed")
+theme_override_styles/focus = SubResource("StyleBox_button_focus")
+text = "江湖图鉴"
+
 [node name="QuitButton" type="Button" parent="MenuMargin/Layout/MenuContent/MenuPanel/Buttons"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 48)
@@ -231,4 +245,3 @@ theme_override_constants/shadow_offset_y = 1
 theme_override_font_sizes/font_size = 14
 text = "技术原型 · 序章"
 horizontal_alignment = 2
-

@@ -1,0 +1,427 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://Scripts/GameBoard.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://Assets/Legacy/characters/backgrounds/select_bg.png/背景图.png" id="2_background"]
+
+[sub_resource type="StyleBoxFlat" id="Style_panel"]
+bg_color = Color(0.025, 0.03, 0.03, 0.76)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.68, 0.57, 0.35, 0.34)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 18.0
+content_margin_top = 15.0
+content_margin_right = 18.0
+content_margin_bottom = 15.0
+
+[sub_resource type="StyleBoxFlat" id="Style_event_normal"]
+bg_color = Color(0.075, 0.07, 0.06, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.48, 0.39, 0.24, 0.8)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="Style_event_hover"]
+bg_color = Color(0.16, 0.13, 0.085, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.94, 0.75, 0.36, 0.95)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="Style_action"]
+bg_color = Color(0.04, 0.05, 0.05, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.72, 0.62, 0.4, 0.45)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="Style_health_bg"]
+bg_color = Color(0.035, 0.04, 0.04, 0.95)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="Style_health_fill"]
+bg_color = Color(0.12, 0.72, 0.39, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="GameBoard" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_background")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.015, 0.02, 0.022, 0.31)
+
+[node name="TopBar" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 66.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="Header" type="HBoxContainer" parent="TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="TopBar/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.79, 0.51, 1)
+theme_override_font_sizes/font_size = 25
+text = "江湖行走"
+
+[node name="Divider" type="VSeparator" parent="TopBar/Header"]
+layout_mode = 2
+
+[node name="DateLabel" type="Label" parent="TopBar/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.87, 0.8, 0.9)
+theme_override_font_sizes/font_size = 17
+text = "初元一年 · 正月"
+
+[node name="HeaderSpacer" type="Control" parent="TopBar/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Tokens" type="Label" parent="TopBar/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.77, 0.36, 1)
+theme_override_font_sizes/font_size = 17
+text = "◆ 行走令筹  20"
+
+[node name="CodexButton" type="Button" parent="TopBar/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(104, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Style_action")
+theme_override_styles/hover = SubResource("Style_event_hover")
+text = "江湖图鉴"
+
+[node name="HomeButton" type="Button" parent="TopBar/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(82, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Style_action")
+theme_override_styles/hover = SubResource("Style_event_hover")
+text = "返回"
+
+[node name="BoardMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 82.0
+offset_right = -24.0
+offset_bottom = -150.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BoardLayout" type="HBoxContainer" parent="BoardMargin"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="ArtsPanel" type="PanelContainer" parent="BoardMargin/BoardLayout"]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="Arts" type="VBoxContainer" parent="BoardMargin/BoardLayout/ArtsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="ArtsTitle" type="Label" parent="BoardMargin/BoardLayout/ArtsPanel/Arts"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 20
+text = "运功体系"
+
+[node name="ArtsLine" type="HSeparator" parent="BoardMargin/BoardLayout/ArtsPanel/Arts"]
+layout_mode = 2
+
+[node name="ArtsList" type="RichTextLabel" parent="BoardMargin/BoardLayout/ArtsPanel/Arts"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.86, 0.86, 0.81, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[color=#a99568]主运内功[/color]\n[font_size=21]☯  静禅功[/font_size]\n\n[color=#a99568]辅运内功[/color]\n＋  ＋  ＋\n\n[color=#e7c164]摧破  3/3[/color]\n少林长拳\n少林伏虎爪\n少林六合棍\n\n[color=#70c9d0]轻灵  1/3[/color]\n穿纵功\n\n[color=#e58c79]护体  0/3[/color]\n＋  ＋  ＋\n\n[color=#c791db]奇窍  1/3[/color]\n卧虎功"
+
+[node name="EncounterArea" type="VBoxContainer" parent="BoardMargin/BoardLayout"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 18
+
+[node name="EncounterTitle" type="Label" parent="BoardMargin/BoardLayout/EncounterArea"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.93, 0.85, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.92)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 27
+text = "前路茫茫，择一而行"
+horizontal_alignment = 1
+
+[node name="EncounterSubtitle" type="Label" parent="BoardMargin/BoardLayout/EncounterArea"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.79, 0.72, 0.85)
+theme_override_font_sizes/font_size = 15
+text = "每月选择一次遭遇，它将改变接下来的江湖旅程"
+horizontal_alignment = 1
+
+[node name="EventCards" type="HBoxContainer" parent="BoardMargin/BoardLayout/EncounterArea"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="MerchantEvent" type="Button" parent="BoardMargin/BoardLayout/EncounterArea/EventCards"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 225)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.95, 0.86, 0.63, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.55, 1)
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("Style_event_normal")
+theme_override_styles/hover = SubResource("Style_event_hover")
+theme_override_styles/pressed = SubResource("Style_event_hover")
+text = "商\n\n奇遇商人\n\n以银钱交换\n奇物与功法"
+
+[node name="MysteryEvent" type="Button" parent="BoardMargin/BoardLayout/EncounterArea/EventCards"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 225)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.71, 0.82, 0.95, 1)
+theme_override_colors/font_hover_color = Color(0.75, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("Style_event_normal")
+theme_override_styles/hover = SubResource("Style_event_hover")
+theme_override_styles/pressed = SubResource("Style_event_hover")
+text = "秘\n\n神秘事件\n\n探查未知之地\n承担意外风险"
+
+[node name="RestEvent" type="Button" parent="BoardMargin/BoardLayout/EncounterArea/EventCards"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 225)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.65, 0.91, 0.69, 1)
+theme_override_colors/font_hover_color = Color(0.72, 1, 0.75, 1)
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("Style_event_normal")
+theme_override_styles/hover = SubResource("Style_event_hover")
+theme_override_styles/pressed = SubResource("Style_event_hover")
+text = "疗\n\n疗伤静修\n\n恢复伤势\n调息运功"
+
+[node name="EventResult" type="Label" parent="BoardMargin/BoardLayout/EncounterArea"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.86, 0.58, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.92)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 16
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="EquipmentPanel" type="PanelContainer" parent="BoardMargin/BoardLayout"]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="Equipment" type="VBoxContainer" parent="BoardMargin/BoardLayout/EquipmentPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="EquipmentTitle" type="Label" parent="BoardMargin/BoardLayout/EquipmentPanel/Equipment"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 20
+text = "装备行囊"
+
+[node name="EquipmentLine" type="HSeparator" parent="BoardMargin/BoardLayout/EquipmentPanel/Equipment"]
+layout_mode = 2
+
+[node name="SlotGrid" type="GridContainer" parent="BoardMargin/BoardLayout/EquipmentPanel/Equipment"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 3
+
+[node name="Slot1" type="Button" parent="BoardMargin/BoardLayout/EquipmentPanel/Equipment/SlotGrid"]
+custom_minimum_size = Vector2(68, 78)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("Style_action")
+text = "＋"
+[node name="Slot2" type="Button" parent="BoardMargin/BoardLayout/EquipmentPanel/Equipment/SlotGrid"]
+custom_minimum_size = Vector2(68, 78)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("Style_action")
+text = "＋"
+[node name="Slot3" type="Button" parent="BoardMargin/BoardLayout/EquipmentPanel/Equipment/SlotGrid"]
+custom_minimum_size = Vector2(68, 78)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("Style_action")
+text = "＋"
+[node name="Slot4" type="Button" parent="BoardMargin/BoardLayout/EquipmentPanel/Equipment/SlotGrid"]
+custom_minimum_size = Vector2(68, 78)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("Style_action")
+text = "＋"
+[node name="Slot5" type="Button" parent="BoardMargin/BoardLayout/EquipmentPanel/Equipment/SlotGrid"]
+custom_minimum_size = Vector2(68, 78)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("Style_action")
+text = "＋"
+[node name="Slot6" type="Button" parent="BoardMargin/BoardLayout/EquipmentPanel/Equipment/SlotGrid"]
+custom_minimum_size = Vector2(68, 78)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("Style_action")
+text = "＋"
+[node name="Slot7" type="Button" parent="BoardMargin/BoardLayout/EquipmentPanel/Equipment/SlotGrid"]
+custom_minimum_size = Vector2(68, 78)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("Style_action")
+text = "＋"
+[node name="Slot8" type="Button" parent="BoardMargin/BoardLayout/EquipmentPanel/Equipment/SlotGrid"]
+custom_minimum_size = Vector2(68, 78)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("Style_action")
+text = "＋"
+[node name="Slot9" type="Button" parent="BoardMargin/BoardLayout/EquipmentPanel/Equipment/SlotGrid"]
+custom_minimum_size = Vector2(68, 78)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("Style_action")
+text = "＋"
+
+[node name="PlayerPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -245.0
+offset_top = -137.0
+offset_right = 245.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="PlayerInfo" type="VBoxContainer" parent="PlayerPanel"]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="Health" type="ProgressBar" parent="PlayerPanel/PlayerInfo"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/background = SubResource("Style_health_bg")
+theme_override_styles/fill = SubResource("Style_health_fill")
+value = 100.0
+show_percentage = false
+
+[node name="HealthText" type="Label" parent="PlayerPanel/PlayerInfo/Health"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 14
+text = "275 / 275"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StatusRow" type="HBoxContainer" parent="PlayerPanel/PlayerInfo"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Rank" type="Label" parent="PlayerPanel/PlayerInfo/StatusRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.84, 0.75, 1)
+theme_override_font_sizes/font_size = 17
+text = "道门弟子 · 九品"
+
+[node name="Stance" type="Label" parent="PlayerPanel/PlayerInfo/StatusRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.73, 0.84, 0.94, 1)
+theme_override_font_sizes/font_size = 17
+text = "处世：仁善"
+
+[node name="Money" type="Label" parent="PlayerPanel/PlayerInfo/StatusRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.76, 0.32, 1)
+theme_override_font_sizes/font_size = 17
+text = "银钱 15"

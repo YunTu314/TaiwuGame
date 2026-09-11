@@ -1,0 +1,1095 @@
+{
+  "source": "legacy-vue-prototype",
+  "types": [
+    {
+      "id": "yuelv",
+      "name": "音律",
+      "theme": "#f472b6"
+    },
+    {
+      "id": "yiqi",
+      "name": "弈棋",
+      "theme": "#a78bfa"
+    },
+    {
+      "id": "shishu",
+      "name": "诗书",
+      "theme": "#60a5fa"
+    },
+    {
+      "id": "huihua",
+      "name": "绘画",
+      "theme": "#34d399"
+    },
+    {
+      "id": "shushu",
+      "name": "术数",
+      "theme": "#fbbf24"
+    },
+    {
+      "id": "pinjian",
+      "name": "品鉴",
+      "theme": "#fb923c"
+    },
+    {
+      "id": "duanzao",
+      "name": "锻造",
+      "theme": "#9ca3af"
+    },
+    {
+      "id": "zhimu",
+      "name": "制木",
+      "theme": "#a3e635"
+    },
+    {
+      "id": "yishu",
+      "name": "医术",
+      "theme": "#22d3ee"
+    },
+    {
+      "id": "dushu",
+      "name": "毒术",
+      "theme": "#4ade80"
+    },
+    {
+      "id": "zhijin",
+      "name": "织锦",
+      "theme": "#e879f9"
+    },
+    {
+      "id": "qiaojiang",
+      "name": "巧匠",
+      "theme": "#f87171"
+    },
+    {
+      "id": "daofa",
+      "name": "道法",
+      "theme": "#38bdf8"
+    },
+    {
+      "id": "foxue",
+      "name": "佛学",
+      "theme": "#fdba74"
+    },
+    {
+      "id": "chuyi",
+      "name": "厨艺",
+      "theme": "#f0abfc"
+    },
+    {
+      "id": "zaxue",
+      "name": "杂学",
+      "theme": "#d4d4d8"
+    }
+  ],
+  "books": [
+    {
+      "name": "蔡氏五弄",
+      "craft": "音律",
+      "grade": "九品",
+      "buyPrice": 50,
+      "sellPrice": 10
+    },
+    {
+      "name": "乐论",
+      "craft": "音律",
+      "grade": "八品",
+      "buyPrice": 100,
+      "sellPrice": 20
+    },
+    {
+      "name": "胡笳十八拍",
+      "craft": "音律",
+      "grade": "七品",
+      "buyPrice": 150,
+      "sellPrice": 30
+    },
+    {
+      "name": "乐府杂录",
+      "craft": "音律",
+      "grade": "六品",
+      "buyPrice": 200,
+      "sellPrice": 40
+    },
+    {
+      "name": "碣石调·幽兰",
+      "craft": "音律",
+      "grade": "五品",
+      "buyPrice": 300,
+      "sellPrice": 60
+    },
+    {
+      "name": "广陵散",
+      "craft": "音律",
+      "grade": "四品",
+      "buyPrice": 400,
+      "sellPrice": 80
+    },
+    {
+      "name": "霓裳曲谱",
+      "craft": "音律",
+      "grade": "三品",
+      "buyPrice": 500,
+      "sellPrice": 100
+    },
+    {
+      "name": "敦煌曲谱",
+      "craft": "音律",
+      "grade": "二品",
+      "buyPrice": 600,
+      "sellPrice": 120
+    },
+    {
+      "name": "琴操",
+      "craft": "音律",
+      "grade": "一品",
+      "buyPrice": 800,
+      "sellPrice": 160
+    },
+    {
+      "name": "围棋十诀",
+      "craft": "弈棋",
+      "grade": "九品",
+      "buyPrice": 50,
+      "sellPrice": 10
+    },
+    {
+      "name": "棋经十三篇",
+      "craft": "弈棋",
+      "grade": "八品",
+      "buyPrice": 100,
+      "sellPrice": 20
+    },
+    {
+      "name": "敦煌棋经",
+      "craft": "弈棋",
+      "grade": "七品",
+      "buyPrice": 150,
+      "sellPrice": 30
+    },
+    {
+      "name": "媪妇谱",
+      "craft": "弈棋",
+      "grade": "六品",
+      "buyPrice": 200,
+      "sellPrice": 40
+    },
+    {
+      "name": "弈旨",
+      "craft": "弈棋",
+      "grade": "五品",
+      "buyPrice": 300,
+      "sellPrice": 60
+    },
+    {
+      "name": "忘忧清乐集",
+      "craft": "弈棋",
+      "grade": "四品",
+      "buyPrice": 400,
+      "sellPrice": 80
+    },
+    {
+      "name": "烂柯谱",
+      "craft": "弈棋",
+      "grade": "三品",
+      "buyPrice": 500,
+      "sellPrice": 100
+    },
+    {
+      "name": "金鹏十八变",
+      "craft": "弈棋",
+      "grade": "二品",
+      "buyPrice": 600,
+      "sellPrice": 120
+    },
+    {
+      "name": "呕血谱",
+      "craft": "弈棋",
+      "grade": "一品",
+      "buyPrice": 800,
+      "sellPrice": 160
+    },
+    {
+      "name": "初学记",
+      "craft": "诗书",
+      "grade": "九品",
+      "buyPrice": 50,
+      "sellPrice": 10
+    },
+    {
+      "name": "笠翁对韵",
+      "craft": "诗书",
+      "grade": "八品",
+      "buyPrice": 100,
+      "sellPrice": 20
+    },
+    {
+      "name": "书断列传",
+      "craft": "诗书",
+      "grade": "七品",
+      "buyPrice": 150,
+      "sellPrice": 30
+    },
+    {
+      "name": "翰墨志",
+      "craft": "诗书",
+      "grade": "六品",
+      "buyPrice": 200,
+      "sellPrice": 40
+    },
+    {
+      "name": "九势",
+      "craft": "诗书",
+      "grade": "五品",
+      "buyPrice": 300,
+      "sellPrice": 60
+    },
+    {
+      "name": "孔雀东南飞",
+      "craft": "诗书",
+      "grade": "四品",
+      "buyPrice": 400,
+      "sellPrice": 80
+    },
+    {
+      "name": "永字八法",
+      "craft": "诗书",
+      "grade": "三品",
+      "buyPrice": 500,
+      "sellPrice": 100
+    },
+    {
+      "name": "格萨尔王传",
+      "craft": "诗书",
+      "grade": "二品",
+      "buyPrice": 600,
+      "sellPrice": 120
+    },
+    {
+      "name": "诗经",
+      "craft": "诗书",
+      "grade": "一品",
+      "buyPrice": 800,
+      "sellPrice": 160
+    },
+    {
+      "name": "图画歌",
+      "craft": "绘画",
+      "grade": "九品",
+      "buyPrice": 50,
+      "sellPrice": 10
+    },
+    {
+      "name": "益州名画录",
+      "craft": "绘画",
+      "grade": "八品",
+      "buyPrice": 100,
+      "sellPrice": 20
+    },
+    {
+      "name": "林泉高致集",
+      "craft": "绘画",
+      "grade": "七品",
+      "buyPrice": 150,
+      "sellPrice": 30
+    },
+    {
+      "name": "五牛图",
+      "craft": "绘画",
+      "grade": "六品",
+      "buyPrice": 200,
+      "sellPrice": 40
+    },
+    {
+      "name": "画继",
+      "craft": "绘画",
+      "grade": "五品",
+      "buyPrice": 300,
+      "sellPrice": 60
+    },
+    {
+      "name": "女史箴图",
+      "craft": "绘画",
+      "grade": "四品",
+      "buyPrice": 400,
+      "sellPrice": 80
+    },
+    {
+      "name": "步辇图",
+      "craft": "绘画",
+      "grade": "三品",
+      "buyPrice": 500,
+      "sellPrice": 100
+    },
+    {
+      "name": "清明上河图",
+      "craft": "绘画",
+      "grade": "二品",
+      "buyPrice": 600,
+      "sellPrice": 120
+    },
+    {
+      "name": "洛神赋图",
+      "craft": "绘画",
+      "grade": "一品",
+      "buyPrice": 800,
+      "sellPrice": 160
+    },
+    {
+      "name": "金口诀",
+      "craft": "术数",
+      "grade": "九品",
+      "buyPrice": 50,
+      "sellPrice": 10
+    },
+    {
+      "name": "渊海子平",
+      "craft": "术数",
+      "grade": "八品",
+      "buyPrice": 100,
+      "sellPrice": 20
+    },
+    {
+      "name": "奇门遁甲",
+      "craft": "术数",
+      "grade": "七品",
+      "buyPrice": 150,
+      "sellPrice": 30
+    },
+    {
+      "name": "紫微斗数",
+      "craft": "术数",
+      "grade": "六品",
+      "buyPrice": 200,
+      "sellPrice": 40
+    },
+    {
+      "name": "开元占经",
+      "craft": "术数",
+      "grade": "五品",
+      "buyPrice": 300,
+      "sellPrice": 60
+    },
+    {
+      "name": "五星占",
+      "craft": "术数",
+      "grade": "四品",
+      "buyPrice": 400,
+      "sellPrice": 80
+    },
+    {
+      "name": "邹子",
+      "craft": "术数",
+      "grade": "三品",
+      "buyPrice": 500,
+      "sellPrice": 100
+    },
+    {
+      "name": "河图洛书",
+      "craft": "术数",
+      "grade": "二品",
+      "buyPrice": 600,
+      "sellPrice": 120
+    },
+    {
+      "name": "周易",
+      "craft": "术数",
+      "grade": "一品",
+      "buyPrice": 800,
+      "sellPrice": 160
+    },
+    {
+      "name": "煮泉小品",
+      "craft": "品鉴",
+      "grade": "九品",
+      "buyPrice": 50,
+      "sellPrice": 10
+    },
+    {
+      "name": "酒谱",
+      "craft": "品鉴",
+      "grade": "八品",
+      "buyPrice": 100,
+      "sellPrice": 20
+    },
+    {
+      "name": "十六汤品",
+      "craft": "品鉴",
+      "grade": "七品",
+      "buyPrice": 150,
+      "sellPrice": 30
+    },
+    {
+      "name": "茶酒论",
+      "craft": "品鉴",
+      "grade": "六品",
+      "buyPrice": 200,
+      "sellPrice": 40
+    },
+    {
+      "name": "大观茶论",
+      "craft": "品鉴",
+      "grade": "五品",
+      "buyPrice": 300,
+      "sellPrice": 60
+    },
+    {
+      "name": "北山酒经",
+      "craft": "品鉴",
+      "grade": "四品",
+      "buyPrice": 400,
+      "sellPrice": 80
+    },
+    {
+      "name": "大明水记",
+      "craft": "品鉴",
+      "grade": "三品",
+      "buyPrice": 500,
+      "sellPrice": 100
+    },
+    {
+      "name": "东坡酒经",
+      "craft": "品鉴",
+      "grade": "二品",
+      "buyPrice": 600,
+      "sellPrice": 120
+    },
+    {
+      "name": "茶经",
+      "craft": "品鉴",
+      "grade": "一品",
+      "buyPrice": 800,
+      "sellPrice": 160
+    },
+    {
+      "name": "鼎书",
+      "craft": "锻造",
+      "grade": "九品",
+      "buyPrice": 50,
+      "sellPrice": 10
+    },
+    {
+      "name": "火爆诀",
+      "craft": "锻造",
+      "grade": "八品",
+      "buyPrice": 100,
+      "sellPrice": 20
+    },
+    {
+      "name": "古今刀剑录",
+      "craft": "锻造",
+      "grade": "七品",
+      "buyPrice": 150,
+      "sellPrice": 30
+    },
+    {
+      "name": "薛烛相剑",
+      "craft": "锻造",
+      "grade": "六品",
+      "buyPrice": 200,
+      "sellPrice": 40
+    },
+    {
+      "name": "水经注",
+      "craft": "锻造",
+      "grade": "五品",
+      "buyPrice": 300,
+      "sellPrice": 60
+    },
+    {
+      "name": "越王秘藏",
+      "craft": "锻造",
+      "grade": "四品",
+      "buyPrice": 400,
+      "sellPrice": 80
+    },
+    {
+      "name": "考工记",
+      "craft": "锻造",
+      "grade": "三品",
+      "buyPrice": 500,
+      "sellPrice": 100
+    },
+    {
+      "name": "欧祖遗书",
+      "craft": "锻造",
+      "grade": "二品",
+      "buyPrice": 600,
+      "sellPrice": 120
+    },
+    {
+      "name": "琨珸册",
+      "craft": "锻造",
+      "grade": "一品",
+      "buyPrice": 800,
+      "sellPrice": 160
+    },
+    {
+      "name": "木工考",
+      "craft": "制木",
+      "grade": "九品",
+      "buyPrice": 50,
+      "sellPrice": 10
+    },
+    {
+      "name": "东园杂录",
+      "craft": "制木",
+      "grade": "八品",
+      "buyPrice": 100,
+      "sellPrice": 20
+    },
+    {
+      "name": "舟车枢要",
+      "craft": "制木",
+      "grade": "七品",
+      "buyPrice": 150,
+      "sellPrice": 30
+    },
+    {
+      "name": "九章算术",
+      "craft": "制木",
+      "grade": "六品",
+      "buyPrice": 200,
+      "sellPrice": 40
+    },
+    {
+      "name": "竹鹊志",
+      "craft": "制木",
+      "grade": "五品",
+      "buyPrice": 300,
+      "sellPrice": 60
+    },
+    {
+      "name": "周髀算经",
+      "craft": "制木",
+      "grade": "四品",
+      "buyPrice": 400,
+      "sellPrice": 80
+    },
+    {
+      "name": "大匠传",
+      "craft": "制木",
+      "grade": "三品",
+      "buyPrice": 500,
+      "sellPrice": 100
+    },
+    {
+      "name": "玲珑玄机",
+      "craft": "制木",
+      "grade": "二品",
+      "buyPrice": 600,
+      "sellPrice": 120
+    },
+    {
+      "name": "公输记遗",
+      "craft": "制木",
+      "grade": "一品",
+      "buyPrice": 800,
+      "sellPrice": 160
+    },
+    {
+      "name": "脉经",
+      "craft": "医术",
+      "grade": "九品",
+      "buyPrice": 50,
+      "sellPrice": 10
+    },
+    {
+      "name": "褚氏遗书",
+      "craft": "医术",
+      "grade": "八品",
+      "buyPrice": 100,
+      "sellPrice": 20
+    },
+    {
+      "name": "难经",
+      "craft": "医术",
+      "grade": "七品",
+      "buyPrice": 150,
+      "sellPrice": 30
+    },
+    {
+      "name": "千金翼方",
+      "craft": "医术",
+      "grade": "六品",
+      "buyPrice": 200,
+      "sellPrice": 40
+    },
+    {
+      "name": "伤寒论",
+      "craft": "医术",
+      "grade": "五品",
+      "buyPrice": 300,
+      "sellPrice": 60
+    },
+    {
+      "name": "青囊书",
+      "craft": "医术",
+      "grade": "四品",
+      "buyPrice": 400,
+      "sellPrice": 80
+    },
+    {
+      "name": "金匮要略",
+      "craft": "医术",
+      "grade": "三品",
+      "buyPrice": 500,
+      "sellPrice": 100
+    },
+    {
+      "name": "神农本草经",
+      "craft": "医术",
+      "grade": "二品",
+      "buyPrice": 600,
+      "sellPrice": 120
+    },
+    {
+      "name": "黄帝内经",
+      "craft": "医术",
+      "grade": "一品",
+      "buyPrice": 800,
+      "sellPrice": 160
+    },
+    {
+      "name": "六害经",
+      "craft": "毒术",
+      "grade": "九品",
+      "buyPrice": 50,
+      "sellPrice": 10
+    },
+    {
+      "name": "毒经",
+      "craft": "毒术",
+      "grade": "八品",
+      "buyPrice": 100,
+      "sellPrice": 20
+    },
+    {
+      "name": "洗冤集录",
+      "craft": "毒术",
+      "grade": "七品",
+      "buyPrice": 150,
+      "sellPrice": 30
+    },
+    {
+      "name": "邪物论",
+      "craft": "毒术",
+      "grade": "六品",
+      "buyPrice": 200,
+      "sellPrice": 40
+    },
+    {
+      "name": "幽潭全书",
+      "craft": "毒术",
+      "grade": "五品",
+      "buyPrice": 300,
+      "sellPrice": 60
+    },
+    {
+      "name": "鬼壶经",
+      "craft": "毒术",
+      "grade": "四品",
+      "buyPrice": 400,
+      "sellPrice": 80
+    },
+    {
+      "name": "本经下品注",
+      "craft": "毒术",
+      "grade": "三品",
+      "buyPrice": 500,
+      "sellPrice": 100
+    },
+    {
+      "name": "百损经",
+      "craft": "毒术",
+      "grade": "二品",
+      "buyPrice": 600,
+      "sellPrice": 120
+    },
+    {
+      "name": "青衣密要",
+      "craft": "毒术",
+      "grade": "一品",
+      "buyPrice": 800,
+      "sellPrice": 160
+    },
+    {
+      "name": "花罗谱",
+      "craft": "织锦",
+      "grade": "九品",
+      "buyPrice": 50,
+      "sellPrice": 10
+    },
+    {
+      "name": "黎人古语",
+      "craft": "织锦",
+      "grade": "八品",
+      "buyPrice": 100,
+      "sellPrice": 20
+    },
+    {
+      "name": "练染集注",
+      "craft": "织锦",
+      "grade": "七品",
+      "buyPrice": 150,
+      "sellPrice": 30
+    },
+    {
+      "name": "桑蚕经",
+      "craft": "织锦",
+      "grade": "六品",
+      "buyPrice": 200,
+      "sellPrice": 40
+    },
+    {
+      "name": "借衣记",
+      "craft": "织锦",
+      "grade": "五品",
+      "buyPrice": 300,
+      "sellPrice": 60
+    },
+    {
+      "name": "莲塘乳鸭图",
+      "craft": "织锦",
+      "grade": "四品",
+      "buyPrice": 400,
+      "sellPrice": 80
+    },
+    {
+      "name": "仪礼",
+      "craft": "织锦",
+      "grade": "三品",
+      "buyPrice": 500,
+      "sellPrice": 100
+    },
+    {
+      "name": "百花锦册",
+      "craft": "织锦",
+      "grade": "二品",
+      "buyPrice": 600,
+      "sellPrice": 120
+    },
+    {
+      "name": "先蚕嫘祖记",
+      "craft": "织锦",
+      "grade": "一品",
+      "buyPrice": 800,
+      "sellPrice": 160
+    },
+    {
+      "name": "解玉",
+      "craft": "巧匠",
+      "grade": "九品",
+      "buyPrice": 50,
+      "sellPrice": 10
+    },
+    {
+      "name": "六瑞图",
+      "craft": "巧匠",
+      "grade": "八品",
+      "buyPrice": 100,
+      "sellPrice": 20
+    },
+    {
+      "name": "琢玉录",
+      "craft": "巧匠",
+      "grade": "七品",
+      "buyPrice": 150,
+      "sellPrice": 30
+    },
+    {
+      "name": "八珍八宝记",
+      "craft": "巧匠",
+      "grade": "六品",
+      "buyPrice": 200,
+      "sellPrice": 40
+    },
+    {
+      "name": "石华说",
+      "craft": "巧匠",
+      "grade": "五品",
+      "buyPrice": 300,
+      "sellPrice": 60
+    },
+    {
+      "name": "异魂志",
+      "craft": "巧匠",
+      "grade": "四品",
+      "buyPrice": 400,
+      "sellPrice": 80
+    },
+    {
+      "name": "宝铊经",
+      "craft": "巧匠",
+      "grade": "三品",
+      "buyPrice": 500,
+      "sellPrice": 100
+    },
+    {
+      "name": "以向养玉经",
+      "craft": "巧匠",
+      "grade": "二品",
+      "buyPrice": 600,
+      "sellPrice": 120
+    },
+    {
+      "name": "瑶池游记",
+      "craft": "巧匠",
+      "grade": "一品",
+      "buyPrice": 800,
+      "sellPrice": 160
+    },
+    {
+      "name": "黄庭经",
+      "craft": "道法",
+      "grade": "九品",
+      "buyPrice": 50,
+      "sellPrice": 10
+    },
+    {
+      "name": "文始真经",
+      "craft": "道法",
+      "grade": "八品",
+      "buyPrice": 100,
+      "sellPrice": 20
+    },
+    {
+      "name": "淮南子",
+      "craft": "道法",
+      "grade": "七品",
+      "buyPrice": 150,
+      "sellPrice": 30
+    },
+    {
+      "name": "抱朴子",
+      "craft": "道法",
+      "grade": "六品",
+      "buyPrice": 200,
+      "sellPrice": 40
+    },
+    {
+      "name": "通玄真经",
+      "craft": "道法",
+      "grade": "五品",
+      "buyPrice": 300,
+      "sellPrice": 60
+    },
+    {
+      "name": "冲虚真经",
+      "craft": "道法",
+      "grade": "四品",
+      "buyPrice": 400,
+      "sellPrice": 80
+    },
+    {
+      "name": "南华真经",
+      "craft": "道法",
+      "grade": "三品",
+      "buyPrice": 500,
+      "sellPrice": 100
+    },
+    {
+      "name": "黄帝阴符经",
+      "craft": "道法",
+      "grade": "二品",
+      "buyPrice": 600,
+      "sellPrice": 120
+    },
+    {
+      "name": "道德真经",
+      "craft": "道法",
+      "grade": "一品",
+      "buyPrice": 800,
+      "sellPrice": 160
+    },
+    {
+      "name": "心经",
+      "craft": "佛学",
+      "grade": "九品",
+      "buyPrice": 50,
+      "sellPrice": 10
+    },
+    {
+      "name": "金刚经",
+      "craft": "佛学",
+      "grade": "八品",
+      "buyPrice": 100,
+      "sellPrice": 20
+    },
+    {
+      "name": "地藏经",
+      "craft": "佛学",
+      "grade": "七品",
+      "buyPrice": 150,
+      "sellPrice": 30
+    },
+    {
+      "name": "四十二章经",
+      "craft": "佛学",
+      "grade": "六品",
+      "buyPrice": 200,
+      "sellPrice": 40
+    },
+    {
+      "name": "净土三经",
+      "craft": "佛学",
+      "grade": "五品",
+      "buyPrice": 300,
+      "sellPrice": 60
+    },
+    {
+      "name": "长阿含经",
+      "craft": "佛学",
+      "grade": "四品",
+      "buyPrice": 400,
+      "sellPrice": 80
+    },
+    {
+      "name": "华严经",
+      "craft": "佛学",
+      "grade": "三品",
+      "buyPrice": 500,
+      "sellPrice": 100
+    },
+    {
+      "name": "妙法莲华经",
+      "craft": "佛学",
+      "grade": "二品",
+      "buyPrice": 600,
+      "sellPrice": 120
+    },
+    {
+      "name": "楞严经",
+      "craft": "佛学",
+      "grade": "一品",
+      "buyPrice": 800,
+      "sellPrice": 160
+    },
+    {
+      "name": "四民食录",
+      "craft": "厨艺",
+      "grade": "九品",
+      "buyPrice": 50,
+      "sellPrice": 10
+    },
+    {
+      "name": "宋嫂食单",
+      "craft": "厨艺",
+      "grade": "八品",
+      "buyPrice": 100,
+      "sellPrice": 20
+    },
+    {
+      "name": "本心斋食谱",
+      "craft": "厨艺",
+      "grade": "七品",
+      "buyPrice": 150,
+      "sellPrice": 30
+    },
+    {
+      "name": "氾胜之书",
+      "craft": "厨艺",
+      "grade": "六品",
+      "buyPrice": 200,
+      "sellPrice": 40
+    },
+    {
+      "name": "烧尾食单",
+      "craft": "厨艺",
+      "grade": "五品",
+      "buyPrice": 300,
+      "sellPrice": 60
+    },
+    {
+      "name": "山家清供",
+      "craft": "厨艺",
+      "grade": "四品",
+      "buyPrice": 400,
+      "sellPrice": 80
+    },
+    {
+      "name": "食经",
+      "craft": "厨艺",
+      "grade": "三品",
+      "buyPrice": 500,
+      "sellPrice": 100
+    },
+    {
+      "name": "齐民要术",
+      "craft": "厨艺",
+      "grade": "二品",
+      "buyPrice": 600,
+      "sellPrice": 120
+    },
+    {
+      "name": "食珍录",
+      "craft": "厨艺",
+      "grade": "一品",
+      "buyPrice": 800,
+      "sellPrice": 160
+    },
+    {
+      "name": "东坡志林",
+      "craft": "杂学",
+      "grade": "九品",
+      "buyPrice": 50,
+      "sellPrice": 10
+    },
+    {
+      "name": "清异录",
+      "craft": "杂学",
+      "grade": "八品",
+      "buyPrice": 100,
+      "sellPrice": 20
+    },
+    {
+      "name": "越绝书",
+      "craft": "杂学",
+      "grade": "七品",
+      "buyPrice": 150,
+      "sellPrice": 30
+    },
+    {
+      "name": "尔雅",
+      "craft": "杂学",
+      "grade": "六品",
+      "buyPrice": 200,
+      "sellPrice": 40
+    },
+    {
+      "name": "山海经",
+      "craft": "杂学",
+      "grade": "五品",
+      "buyPrice": 300,
+      "sellPrice": 60
+    },
+    {
+      "name": "鬼谷子",
+      "craft": "杂学",
+      "grade": "四品",
+      "buyPrice": 400,
+      "sellPrice": 80
+    },
+    {
+      "name": "七略",
+      "craft": "杂学",
+      "grade": "三品",
+      "buyPrice": 500,
+      "sellPrice": 100
+    },
+    {
+      "name": "墨子",
+      "craft": "杂学",
+      "grade": "二品",
+      "buyPrice": 600,
+      "sellPrice": 120
+    },
+    {
+      "name": "梦溪笔谈",
+      "craft": "杂学",
+      "grade": "一品",
+      "buyPrice": 800,
+      "sellPrice": 160
+    }
+  ]
+}

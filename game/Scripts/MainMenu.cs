@@ -19,6 +19,7 @@ public partial class MainMenu : Control
         _departureMessage = GetNode<Label>("%DepartureMessage");
 
         _startButton.Pressed += BeginDeparture;
+        GetNode<Button>("%CodexButton").Pressed += OpenCodex;
         GetNode<Button>("%QuitButton").Pressed += () => GetTree().Quit();
         Resized += CenterBackgroundPivot;
 
@@ -73,15 +74,12 @@ public partial class MainMenu : Control
         Tween showMessage = CreateTween();
         showMessage.TweenProperty(_departureMessage, "modulate:a", 1.0f, 0.45);
         await ToSignal(showMessage, Tween.SignalName.Finished);
-        await ToSignal(GetTree().CreateTimer(1.35), SceneTreeTimer.SignalName.Timeout);
+        await ToSignal(GetTree().CreateTimer(0.7), SceneTreeTimer.SignalName.Timeout);
+        GetTree().ChangeSceneToFile("res://Scenes/GameBoard.tscn");
+    }
 
-        Tween hideMessage = CreateTween();
-        hideMessage.TweenProperty(_departureMessage, "modulate:a", 0.0f, 0.4);
-        await ToSignal(hideMessage, Tween.SignalName.Finished);
-
-        _departureMessage.Text = "";
-        _startButton.Text = "开始闯荡";
-        _startButton.Disabled = false;
-        _isDeparting = false;
+    private void OpenCodex()
+    {
+        GetTree().ChangeSceneToFile("res://Scenes/Codex.tscn");
     }
 }
