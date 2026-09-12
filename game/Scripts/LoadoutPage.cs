@@ -17,6 +17,11 @@ public partial class LoadoutPage : Control
     private string? _selectedEquippedName;
     private ItemList _available = null!;
     private OptionButton _category = null!;
+    private ColorRect _pickerShade = null!;
+    private PanelContainer _pickerPanel = null!;
+    private RichTextLabel _choiceDetails = null!;
+    private Button _equipChoiceButton = null!;
+    private int _selectedChoice = -1;
     private Label _summary = null!;
     private Label _hint = null!;
     private string _target = "combat";
@@ -30,6 +35,7 @@ public partial class LoadoutPage : Control
         TabContainer tabs = new() { SizeFlagsVertical = SizeFlags.ExpandFill }; tabs.AddThemeFontSizeOverride("font_size", 18); page.AddChild(tabs);
         BuildSlotsTab(tabs);
         BuildQiTab(tabs);
+        BuildPickerOverlay();
         Button back = UiFactory.Button("保存并返回江湖", 220); back.Pressed += Back; page.AddChild(back);
         RefreshAll(); RefreshQi();
     }
@@ -44,17 +50,33 @@ public partial class LoadoutPage : Control
         for (int i = 0; i < 4; i++) { int captured = i; _innerButtons[i] = UiFactory.Button("", 230); _innerButtons[i].CustomMinimumSize = new Vector2(230, 48); _innerButtons[i].Pressed += () => SelectInner(captured); left.AddChild(_innerButtons[i]); }
         left.AddChild(UiFactory.Label("万用栏位由右侧各类轨道分配；点击空置的◇万用格即可收回。", 14, new Color(0.62f, 0.62f, 0.57f)));
 
-        VBoxContainer middle = new() { CustomMinimumSize = new Vector2(390, 0) }; middle.AddThemeConstantOverride("separation", 7); body.AddChild(middle);
+        VBoxContainer middle = new() { SizeFlagsHorizontal = SizeFlags.ExpandFill }; middle.AddThemeConstantOverride("separation", 7); body.AddChild(middle);
         middle.AddChild(UiFactory.Label("功法栏位阵列", 18, new Color(0.91f, 0.75f, 0.43f)));
-        ScrollContainer slotScroll = new() { SizeFlagsVertical = SizeFlags.ExpandFill }; middle.AddChild(slotScroll);
-        _slotRows = new VBoxContainer(); _slotRows.AddThemeConstantOverride("separation", 9); slotScroll.AddChild(_slotRows);
+        _hint = UiFactory.Label("点击空栏装配功法；点击已装备功法后可卸下。", 14, new Color(0.62f, 0.62f, 0.57f)); middle.AddChild(_hint);
+        _slotRows = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill };
+        _slotRows.AddThemeConstantOverride("separation", 5); middle.AddChild(_slotRows);
         Button remove = UiFactory.Button("卸下当前所选", 200); remove.Pressed += RemoveSelected; middle.AddChild(remove);
 
-        VBoxContainer right = new() { SizeFlagsHorizontal = SizeFlags.ExpandFill }; right.AddThemeConstantOverride("separation", 8); body.AddChild(right);
-        HBoxContainer filter = new(); right.AddChild(filter); Label filterLabel = UiFactory.Label("配置类别", 17); filterLabel.CustomMinimumSize = new Vector2(90, 0); filter.AddChild(filterLabel);
-        _category = new OptionButton { CustomMinimumSize = new Vector2(180, 42) }; foreach (string c in Categories) _category.AddItem(c); _category.ItemSelected += _ => { _target = "combat"; RefreshChoices(); }; filter.AddChild(_category);
-        _hint = UiFactory.Label("双击功法进行装备。", 15); right.AddChild(_hint);
-        _available = new ItemList { SizeFlagsVertical = SizeFlags.ExpandFill }; _available.AddThemeFontSizeOverride("font_size", 16); _available.ItemActivated += EquipChoice; right.AddChild(_available);
+    }
+
+    private void BuildPickerOverlay()
+    {
+        _pickerShade = new ColorRect { Color = new Color(0f, 0f, 0f, 0.78f), Visible = false, ZIndex = 29, MouseFilter = MouseFilterEnum.Stop };
+        _pickerShade.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
+        AddChild(_pickerShade);
+        _pickerPanel = new PanelContainer { Visible = false, ZIndex = 30 };
+        _pickerPanel.AnchorLeft = 0.14f; _pickerPanel.AnchorTop = 0.12f; _pickerPanel.AnchorRight = 0.86f; _pickerPanel.AnchorBottom = 0.88f;
+        _pickerPanel.AddThemeStyleboxOverride("panel", new StyleBoxFlat { BgColor = new Color(0.025f, 0.027f, 0.026f, 0.99f), BorderColor = new Color(0.63f, 0.52f, 0.33f), BorderWidthLeft = 2, BorderWidthTop = 2, BorderWidthRight = 2, BorderWidthBottom = 2, CornerRadiusTopLeft = 8, CornerRadiusTopRight = 8, CornerRadiusBottomLeft = 8, CornerRadiusBottomRight = 8, ContentMarginLeft = 22, ContentMarginTop = 18, ContentMarginRight = 22, ContentMarginBottom = 18 });
+        AddChild(_pickerPanel);
+        VBoxContainer layout = new(); layout.AddThemeConstantOverride("separation", 10); _pickerPanel.AddChild(layout);
+        HBoxContainer top = new(); layout.AddChild(top); Label title = UiFactory.Label("选择已获得的功法", 23, new Color(0.94f, 0.76f, 0.43f)); title.SizeFlagsHorizontal = SizeFlags.ExpandFill; top.AddChild(title);
+        _category = new OptionButton { CustomMinimumSize = new Vector2(150, 40) }; foreach (string c in Categories) _category.AddItem(c); _category.ItemSelected += _ => { _target = "combat"; RefreshChoices(); }; top.AddChild(_category);
+        Button close = UiFactory.Button("关闭 ×", 100); close.Pressed += ClosePicker; top.AddChild(close);
+        HBoxContainer content = new() { SizeFlagsVertical = SizeFlags.ExpandFill }; content.AddThemeConstantOverride("separation", 14); layout.AddChild(content);
+        _available = new ItemList { CustomMinimumSize = new Vector2(430, 0), SizeFlagsVertical = SizeFlags.ExpandFill }; _available.AddThemeFontSizeOverride("font_size", 16); _available.ItemSelected += ShowChoiceDetails; _available.ItemActivated += EquipChoice; content.AddChild(_available);
+        _choiceDetails = new RichTextLabel { BbcodeEnabled = true, SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill }; _choiceDetails.AddThemeFontSizeOverride("normal_font_size", 16); content.AddChild(_choiceDetails);
+        HBoxContainer actions = new() { Alignment = BoxContainer.AlignmentMode.End }; layout.AddChild(actions);
+        _equipChoiceButton = UiFactory.Button("装配所选功法", 190); _equipChoiceButton.Disabled = true; _equipChoiceButton.Pressed += () => EquipChoice(_selectedChoice); actions.AddChild(_equipChoiceButton);
     }
 
     private void BuildQiTab(TabContainer tabs)
@@ -71,8 +93,13 @@ public partial class LoadoutPage : Control
         }
     }
 
-    private void SelectInner(int index) { _target = index == 0 ? "main" : $"aux{index - 1}"; RefreshChoices(); }
-    private void RefreshAll() { RefreshInnerButtons(); RefreshEquipped(); RefreshSummary(); RefreshChoices(); }
+    private void SelectInner(int index) { _target = index == 0 ? "main" : $"aux{index - 1}"; RefreshChoices(); OpenPicker(); }
+    private void RefreshAll()
+    {
+        RefreshInnerButtons(); RefreshEquipped(); RefreshSummary();
+        if (_pickerPanel.Visible) RefreshChoices();
+        else _hint.Text = "点击空栏装配功法；点击已装备功法后可卸下。";
+    }
 
     private void RefreshInnerButtons()
     {
@@ -87,14 +114,14 @@ public partial class LoadoutPage : Control
         for (int categoryIndex = 0; categoryIndex < Categories.Length; categoryIndex++)
         {
             string category = Categories[categoryIndex]; List<JsonObject> equipped = EquippedOf(category);
-            VBoxContainer group = new(); group.AddThemeConstantOverride("separation", 4); _slotRows.AddChild(group);
+            VBoxContainer group = new() { SizeFlagsHorizontal = SizeFlags.ExpandFill }; group.AddThemeConstantOverride("separation", 3); _slotRows.AddChild(group);
             HBoxContainer header = new(); group.AddChild(header); Label title = UiFactory.Label($"{category}　{equipped.Count}/{capacities[categoryIndex]}", 16, QiColor(categoryIndex)); title.CustomMinimumSize = new Vector2(130, 0); title.SizeFlagsHorizontal = SizeFlags.ExpandFill; header.AddChild(title);
             Button addUniversal = UiFactory.Button("＋万用", 82); addUniversal.CustomMinimumSize = new Vector2(82, 30); int capturedCategory = categoryIndex; addUniversal.Pressed += () => ChangeAllocation(capturedCategory, 1); header.AddChild(addUniversal);
-            GridContainer slots = new() { Columns = 3 }; slots.AddThemeConstantOverride("h_separation", 5); slots.AddThemeConstantOverride("v_separation", 5); group.AddChild(slots);
+            HBoxContainer slots = new() { SizeFlagsHorizontal = SizeFlags.ExpandFill }; slots.AddThemeConstantOverride("separation", 5); group.AddChild(slots);
             for (int slot = 0; slot < capacities[categoryIndex]; slot++)
             {
                 bool filled = slot < equipped.Count; bool universal = slot >= capacities[categoryIndex] - allocations[categoryIndex]; JsonObject? gongfa = filled ? equipped[slot] : null;
-                string marker = universal ? "◇万用" : "◆专用"; Button card = UiFactory.Button(filled ? $"{Get(gongfa, "name")}\n{Get(gongfa, "grade")} · {marker}" : $"● 空栏\n{marker}", 120); card.CustomMinimumSize = new Vector2(120, 62); card.AddThemeColorOverride("font_color", filled ? QiColor(categoryIndex) : new Color(0.5f, 0.5f, 0.47f));
+                string marker = universal ? "◇万用" : "◆专用"; Button card = UiFactory.Button(filled ? $"{Get(gongfa, "name")}\n{Get(gongfa, "grade")} · {marker}" : $"● 空栏\n{marker}", 112); card.CustomMinimumSize = new Vector2(112, 54); card.AddThemeColorOverride("font_color", filled ? QiColor(categoryIndex) : new Color(0.5f, 0.5f, 0.47f));
                 card.AddThemeStyleboxOverride("normal", SlotStyle(QiColor(categoryIndex), filled, universal));
                 card.AddThemeStyleboxOverride("hover", SlotStyle(QiColor(categoryIndex).Lightened(0.18f), true, universal));
                 if (filled) { string capturedName = Get(gongfa, "name"); card.Pressed += () => { _selectedEquippedName = capturedName; _hint.Text = $"已选择《{capturedName}》，可点击卸下。"; }; }
@@ -102,6 +129,7 @@ public partial class LoadoutPage : Control
                 else card.Pressed += () => SelectCombatCategory(capturedCategory);
                 slots.AddChild(card);
             }
+            ColorRect continuation = new() { Color = new Color(QiColor(categoryIndex).R, QiColor(categoryIndex).G, QiColor(categoryIndex).B, 0.28f), CustomMinimumSize = new Vector2(48, 2), SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ShrinkCenter, MouseFilter = MouseFilterEnum.Ignore }; slots.AddChild(continuation);
         }
     }
 
@@ -113,10 +141,10 @@ public partial class LoadoutPage : Control
 
     private void RefreshChoices()
     {
-        _available.Clear(); _choices.Clear(); bool inner = _target != "combat"; string category = Categories[_category.Selected];
+        _available.Clear(); _choices.Clear(); _selectedChoice = -1; _equipChoiceButton.Disabled = true; _choiceDetails.Text = "[center][color=#77766f]选择一门功法查看详细信息[/color][/center]"; bool inner = _target != "combat"; _category.Visible = !inner; string category = Categories[_category.Selected];
         IEnumerable<JsonObject> source = _catalog.Where(g => RunState.AcquiredGongfaNames.Contains(Get(g, "name")) && (inner ? Get(g, "type") == "内功" : CategoryOf(g) == category));
         foreach (JsonObject g in source) { _choices.Add(g); string bonus = inner ? $"　占内功×1　提供 {SlotText(g)}" : ""; string level = string.IsNullOrEmpty(Get(g, "gradeLevel")) ? Get(g, "grade") : $"{Get(g, "gradeLevel")}·{Get(g, "grade")}"; _available.AddItem($"{Get(g, "name")}　{level} · {Get(g, "element")}{bonus}"); }
-        _hint.Text = inner ? "选择内功：主运决定当前属性，辅助内功最多三门。双击装备。" : $"选择{category}功法：当前可用 {Capacities()[Array.IndexOf(Categories, category)]} 格。双击装备。";
+        _hint.Text = inner ? "选择内功：主运决定当前属性，辅助内功最多三门。" : $"选择{category}功法：当前可用 {Capacities()[Array.IndexOf(Categories, category)]} 格。";
     }
 
     private void EquipChoice(long index)
@@ -139,7 +167,7 @@ public partial class LoadoutPage : Control
             if (EquippedOf(category).Count >= Capacities()[_category.Selected]) { _hint.Text = $"{category}栏位已满，请先扩展栏位或卸下功法。"; return; }
             int empty = Array.FindIndex(RunState.EquippedGongfaNames, n => n is null); if (empty >= 0) RunState.EquippedGongfaNames[empty] = name;
         }
-        RefreshAll();
+        RefreshAll(); ClosePicker();
     }
 
     private void RemoveSelected()
@@ -157,7 +185,28 @@ public partial class LoadoutPage : Control
 
     private void SelectCombatCategory(int category)
     {
-        _target = "combat"; _category.Select(category); RefreshChoices();
+        _target = "combat"; _category.Select(category); RefreshChoices(); OpenPicker();
+    }
+
+    private void OpenPicker() { _pickerShade.Visible = true; _pickerPanel.Visible = true; }
+    private void ClosePicker()
+    {
+        _pickerPanel.Visible = false; _pickerShade.Visible = false;
+        _hint.Text = "点击空栏装配功法；点击已装备功法后可卸下。";
+    }
+
+    public override void _UnhandledInput(InputEvent input)
+    {
+        if (!input.IsActionPressed("ui_cancel")) return;
+        if (_pickerPanel.Visible) ClosePicker(); else Back();
+        GetViewport().SetInputAsHandled();
+    }
+
+    private void ShowChoiceDetails(long index)
+    {
+        if (index < 0 || index >= _choices.Count) return; _selectedChoice = (int)index; _equipChoiceButton.Disabled = false; JsonObject g = _choices[_selectedChoice];
+        string slots = Get(g, "type") == "内功" ? $"\n\n[color=#d6b45d]提供栏位[/color]　{SlotText(g)}" : "";
+        _choiceDetails.Text = $"[font_size=26][color=#e8cf91]{Get(g, "name")}[/color][/font_size]\n{Get(g, "gradeLevel")}·{Get(g, "grade")}　{Get(g, "element")}　{Get(g, "type")}{slots}\n\n[color=#70bfae]正练[/color]\n{Get(g, "normalEffect")}\n\n[color=#bd7d77]逆练[/color]\n{Get(g, "reverseEffect")}";
     }
 
     private void ChangeAllocation(int category, int delta)
