@@ -1,4 +1,5 @@
 using Godot;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
@@ -7,59 +8,131 @@ namespace TaiwuGame;
 
 public partial class LoadoutPage : Control
 {
+    private static readonly string[] Categories = { "摧破", "轻灵", "护体", "奇窍" };
     private readonly List<JsonObject> _catalog = new();
-    private readonly List<JsonObject> _visible = new();
-    private readonly List<Button> _slots = new();
-    private ItemList _list = null!;
+    private readonly List<JsonObject> _choices = new();
+    private readonly Button[] _innerButtons = new Button[4];
+    private readonly Label[] _allocationLabels = new Label[4];
+    private ItemList _equipped = null!;
+    private ItemList _available = null!;
+    private OptionButton _category = null!;
+    private Label _summary = null!;
     private Label _hint = null!;
-    private int _slot = -1;
+    private string _target = "combat";
 
     public override void _Ready()
     {
-        JsonArray entries = JsonNode.Parse(Godot.FileAccess.GetFileAsString("res://Data/gongfa.json"))?["entries"]?.AsArray() ?? new(); _catalog.AddRange(entries.OfType<JsonObject>());
-        VBoxContainer page = UiFactory.Page(this, "运 功 配 置", "只可装备本局已经获得的功法；主运内功不占格，其他功法总计最多 12 格");
-        HBoxContainer body = new() { SizeFlagsVertical = SizeFlags.ExpandFill }; body.AddThemeConstantOverride("separation", 20); page.AddChild(body);
-        VBoxContainer equipped = new() { CustomMinimumSize = new Vector2(480, 0) }; equipped.AddThemeConstantOverride("separation", 9); body.AddChild(equipped);
-        for (int i = -1; i < RunState.MaxGongfaSlots; i++) { int captured = i; Button b = UiFactory.Button("", 460); b.CustomMinimumSize = new Vector2(460, 62); b.Pressed += () => SelectSlot(captured); equipped.AddChild(b); _slots.Add(b); }
-        VBoxContainer choices = new() { SizeFlagsHorizontal = SizeFlags.ExpandFill }; body.AddChild(choices);
-        _hint = UiFactory.Label("选择左侧功法位，再从已获得功法中选择。", 16); choices.AddChild(_hint);
-        _list = new ItemList { SizeFlagsVertical = SizeFlags.ExpandFill }; _list.AddThemeFontSizeOverride("font_size", 16); _list.ItemActivated += Equip; choices.AddChild(_list);
-        HBoxContainer actions = new(); actions.AddThemeConstantOverride("separation", 10); page.AddChild(actions);
-        Button clear = UiFactory.Button("卸下当前功法"); clear.Pressed += Remove; actions.AddChild(clear);
-        Button back = UiFactory.Button("保存并返回江湖"); back.Pressed += Back; actions.AddChild(back);
-        RefreshSlots(); SelectSlot(-1);
+        JsonArray entries = JsonNode.Parse(Godot.FileAccess.GetFileAsString("res://Data/gongfa.json"))?["entries"]?.AsArray() ?? new();
+        _catalog.AddRange(entries.OfType<JsonObject>());
+        VBoxContainer page = UiFactory.Page(this, "运 功 配 置", "主运内功决定流派，最多三门辅助内功扩展栏位；只可装备本局已经获得的功法");
+        _summary = UiFactory.Label("", 16, new Color(0.65f, 0.84f, 0.76f)); page.AddChild(_summary);
+        HBoxContainer body = new() { SizeFlagsVertical = SizeFlags.ExpandFill }; body.AddThemeConstantOverride("separation", 18); page.AddChild(body);
+
+        VBoxContainer left = new() { CustomMinimumSize = new Vector2(410, 0) }; left.AddThemeConstantOverride("separation", 7); body.AddChild(left);
+        left.AddChild(UiFactory.Label("内功栏位　初始 6 格", 19, new Color(0.91f, 0.75f, 0.43f)));
+        for (int i = 0; i < 4; i++) { int captured = i; _innerButtons[i] = UiFactory.Button("", 400); _innerButtons[i].Pressed += () => SelectInner(captured); left.AddChild(_innerButtons[i]); }
+        left.AddChild(UiFactory.Label("已装备战斗功法", 18, new Color(0.91f, 0.75f, 0.43f)));
+        _equipped = new ItemList { SizeFlagsVertical = SizeFlags.ExpandFill }; left.AddChild(_equipped);
+        Button remove = UiFactory.Button("卸下选中功法"); remove.Pressed += RemoveSelected; left.AddChild(remove);
+
+        VBoxContainer right = new() { SizeFlagsHorizontal = SizeFlags.ExpandFill }; right.AddThemeConstantOverride("separation", 8); body.AddChild(right);
+        HBoxContainer filter = new(); right.AddChild(filter); filter.AddChild(UiFactory.Label("配置类别　", 17));
+        _category = new OptionButton { CustomMinimumSize = new Vector2(180, 42) }; foreach (string c in Categories) _category.AddItem(c); _category.ItemSelected += _ => { _target = "combat"; RefreshChoices(); }; filter.AddChild(_category);
+        _hint = UiFactory.Label("双击功法进行装备。", 15); right.AddChild(_hint);
+        _available = new ItemList { SizeFlagsVertical = SizeFlags.ExpandFill }; _available.AddThemeFontSizeOverride("font_size", 16); _available.ItemActivated += EquipChoice; right.AddChild(_available);
+
+        HBoxContainer universal = new(); universal.AddThemeConstantOverride("separation", 9); page.AddChild(universal);
+        universal.AddChild(UiFactory.Label("万用栏位分配", 16, new Color(0.91f, 0.75f, 0.43f)));
+        for (int i = 0; i < 4; i++) { int captured = i; Button minus = UiFactory.Button("−", 42); minus.Pressed += () => ChangeAllocation(captured, -1); universal.AddChild(minus); _allocationLabels[i] = UiFactory.Label("", 14); _allocationLabels[i].CustomMinimumSize = new Vector2(92, 0); universal.AddChild(_allocationLabels[i]); Button plus = UiFactory.Button("＋", 42); plus.Pressed += () => ChangeAllocation(captured, 1); universal.AddChild(plus); }
+        Button back = UiFactory.Button("保存并返回江湖", 220); back.Pressed += Back; page.AddChild(back);
+        RefreshAll();
     }
 
-    private void SelectSlot(int slot)
+    private void SelectInner(int index) { _target = index == 0 ? "main" : $"aux{index - 1}"; RefreshChoices(); }
+    private void RefreshAll() { RefreshInnerButtons(); RefreshEquipped(); RefreshSummary(); RefreshChoices(); }
+
+    private void RefreshInnerButtons()
     {
-        _slot = slot; _visible.Clear(); _list.Clear();
-        IEnumerable<JsonObject> candidates = _catalog.Where(g => RunState.AcquiredGongfaNames.Contains(Get(g, "name")) && (slot < 0 ? Get(g, "type") == "内功" : Get(g, "type") != "内功"));
-        foreach (JsonObject g in candidates) { _visible.Add(g); _list.AddItem($"{Get(g, "name")}　{Get(g, "grade")} · {Get(g, "type")} · 占{Cost(g)}格"); }
-        _hint.Text = slot < 0 ? "正在选择主运内功" : $"正在配置功法位 {slot + 1}　·　双击右侧条目装备";
+        _innerButtons[0].Text = $"主运内功　{RunState.MainNeigongName}";
+        for (int i = 0; i < 3; i++) _innerButtons[i + 1].Text = $"辅助内功 {i + 1}　{RunState.AuxiliaryNeigongNames[i] ?? "＋"}";
     }
 
-    private void Equip(long index)
+    private void RefreshEquipped()
     {
-        if (index < 0 || index >= _visible.Count) return; JsonObject selected = _visible[(int)index]; string name = Get(selected, "name");
-        if (_slot < 0) RunState.MainNeigongName = name;
+        _equipped.Clear();
+        foreach (string name in RunState.EquippedGongfaNames.Where(n => !string.IsNullOrEmpty(n)).Cast<string>())
+        { JsonObject? g = Find(name); _equipped.AddItem($"{CategoryOf(g)}　{name}　{Get(g, "grade")}"); }
+    }
+
+    private void RefreshSummary()
+    {
+        int[] caps = Capacities(); int[] used = Categories.Select(c => EquippedOf(c).Count).ToArray(); int universal = UniversalSlots(); int allocated = Allocations().Sum();
+        _summary.Text = $"内功 {1 + RunState.AuxiliaryNeigongNames.Count(n => n is not null)} / {RunState.BaseInnerSlots}　　" + string.Join("　", Categories.Select((c, i) => $"{c} {used[i]}/{caps[i]}")) + $"　　万用 {allocated}/{universal}";
+        int[] allocations = Allocations(); for (int i = 0; i < 4; i++) _allocationLabels[i].Text = $"{Categories[i]} +{allocations[i]}";
+    }
+
+    private void RefreshChoices()
+    {
+        _available.Clear(); _choices.Clear(); bool inner = _target != "combat"; string category = Categories[_category.Selected];
+        IEnumerable<JsonObject> source = _catalog.Where(g => RunState.AcquiredGongfaNames.Contains(Get(g, "name")) && (inner ? Get(g, "type") == "内功" : CategoryOf(g) == category));
+        foreach (JsonObject g in source) { _choices.Add(g); string bonus = inner ? $"　占内功×1　提供 {SlotText(g)}" : ""; string level = string.IsNullOrEmpty(Get(g, "gradeLevel")) ? Get(g, "grade") : $"{Get(g, "gradeLevel")}·{Get(g, "grade")}"; _available.AddItem($"{Get(g, "name")}　{level} · {Get(g, "element")}{bonus}"); }
+        _hint.Text = inner ? "选择内功：主运决定当前属性，辅助内功最多三门。双击装备。" : $"选择{category}功法：当前可用 {Capacities()[Array.IndexOf(Categories, category)]} 格。双击装备。";
+    }
+
+    private void EquipChoice(long index)
+    {
+        if (index < 0 || index >= _choices.Count) return; string name = Get(_choices[(int)index], "name");
+        if (_target == "main")
+        {
+            string old = RunState.MainNeigongName; RunState.MainNeigongName = name;
+            if (HasOverflow()) { RunState.MainNeigongName = old; _hint.Text = "更换后提供的栏位不足，请先卸下超出的功法。"; return; }
+        }
+        else if (_target.StartsWith("aux"))
+        {
+            int i = int.Parse(_target[3..]); if (name == RunState.MainNeigongName || RunState.AuxiliaryNeigongNames.Where((_, x) => x != i).Contains(name)) { _hint.Text = "同一门内功不能重复运转。"; return; }
+            string? old = RunState.AuxiliaryNeigongNames[i]; RunState.AuxiliaryNeigongNames[i] = name;
+            if (HasOverflow()) { RunState.AuxiliaryNeigongNames[i] = old; _hint.Text = "更换后提供的栏位不足，请先卸下超出的功法。"; return; }
+        }
         else
         {
-            if (RunState.EquippedGongfaNames.Where((_, i) => i != _slot).Contains(name)) { _hint.Text = "同一功法不能重复装备。"; return; }
-            int used = RunState.EquippedGongfaNames.Where((_, i) => i != _slot).Sum(n => Cost(Find(n))) + Cost(selected);
-            if (used > RunState.MaxGridCapacity) { _hint.Text = $"需要 {used} 格，超过 12 格上限。"; return; }
-            RunState.EquippedGongfaNames[_slot] = name;
+            string category = Categories[_category.Selected]; if (RunState.EquippedGongfaNames.Contains(name)) { _hint.Text = "同一功法不能重复装备。"; return; }
+            if (EquippedOf(category).Count >= Capacities()[_category.Selected]) { _hint.Text = $"{category}栏位已满，请先扩展栏位或卸下功法。"; return; }
+            int empty = Array.FindIndex(RunState.EquippedGongfaNames, n => n is null); if (empty >= 0) RunState.EquippedGongfaNames[empty] = name;
         }
-        RefreshSlots();
+        RefreshAll();
     }
 
-    private void Remove() { if (_slot >= 0) RunState.EquippedGongfaNames[_slot] = null; RefreshSlots(); }
-    private void RefreshSlots()
+    private void RemoveSelected()
     {
-        _slots[0].Text = $"主运内功　{RunState.MainNeigongName}";
-        for (int i = 0; i < RunState.MaxGongfaSlots; i++) { JsonObject? g = Find(RunState.EquippedGongfaNames[i]); _slots[i + 1].Text = g is null ? $"功法位 {i + 1}　＋" : $"功法位 {i + 1}　{Get(g, "name")}　{Get(g, "type")} · 占{Cost(g)}格"; }
+        if (_target.StartsWith("aux"))
+        {
+            int auxiliary = int.Parse(_target[3..]); string? old = RunState.AuxiliaryNeigongNames[auxiliary]; RunState.AuxiliaryNeigongNames[auxiliary] = null;
+            if (HasOverflow()) { RunState.AuxiliaryNeigongNames[auxiliary] = old; _hint.Text = "该内功提供的栏位仍被占用，请先卸下对应功法。"; return; }
+            RefreshAll(); return;
+        }
+        if (_target == "main") { _hint.Text = "主运内功不能留空，只能更换。"; return; }
+        int selected = _equipped.GetSelectedItems().FirstOrDefault(-1); if (selected < 0) return;
+        List<int> occupied = RunState.EquippedGongfaNames.Select((n, i) => (n, i)).Where(x => x.n is not null).Select(x => x.i).ToList(); RunState.EquippedGongfaNames[occupied[selected]] = null; RefreshAll();
     }
+
+    private void ChangeAllocation(int category, int delta)
+    {
+        int[] values = Allocations(); if (delta > 0 && values.Sum() >= UniversalSlots()) { _hint.Text = "没有尚未分配的万用栏位。"; return; }
+        if (delta < 0 && values[category] <= 0) return;
+        if (delta < 0 && EquippedOf(Categories[category]).Count >= Capacities()[category]) { _hint.Text = "该万用栏位上仍有功法，需先卸下。"; return; }
+        values[category] += delta; SetAllocations(values); RefreshAll();
+    }
+
+    private int[] Capacities() { int[] result = { 1, 1, 1, 1 }; foreach (JsonObject inner in ActiveInner()) foreach (JsonNode? slot in inner["slots"]?.AsArray() ?? new()) { int i = Array.IndexOf(Categories, slot?.ToString()); if (i >= 0) result[i]++; } int[] a = Allocations(); for (int i = 0; i < 4; i++) result[i] += a[i]; return result; }
+    private int UniversalSlots() => ActiveInner().Sum(g => (g["slots"]?.AsArray() ?? new()).Count(n => n?.ToString() == "万用"));
+    private bool HasOverflow() { int[] caps = Capacities(); return Categories.Select((c, i) => EquippedOf(c).Count > caps[i]).Any(v => v) || Allocations().Sum() > UniversalSlots(); }
+    private IEnumerable<JsonObject> ActiveInner() { JsonObject? main = Find(RunState.MainNeigongName); if (main is not null) yield return main; foreach (string? n in RunState.AuxiliaryNeigongNames) { JsonObject? g = Find(n); if (g is not null) yield return g; } }
+    private List<JsonObject> EquippedOf(string c) => RunState.EquippedGongfaNames.Where(n => n is not null).Select(Find).Where(g => g is not null && CategoryOf(g) == c).Cast<JsonObject>().ToList();
+    private int[] Allocations() => new[] { RunState.UniversalToAttack, RunState.UniversalToAgility, RunState.UniversalToDefense, RunState.UniversalToTrick };
+    private static void SetAllocations(int[] v) { RunState.UniversalToAttack = v[0]; RunState.UniversalToAgility = v[1]; RunState.UniversalToDefense = v[2]; RunState.UniversalToTrick = v[3]; }
+    private static string CategoryOf(JsonObject? g) { string t = Get(g, "type"); return t == "身法" ? "轻灵" : t == "绝技·护体" ? "护体" : t == "绝技·奇窍" ? "奇窍" : "摧破"; }
+    private static string SlotText(JsonObject g) => string.Join("、", (g["slots"]?.AsArray() ?? new()).Select(n => n?.ToString()));
     private JsonObject? Find(string? name) => _catalog.FirstOrDefault(g => Get(g, "name") == name);
-    private static int Cost(JsonObject? g) => g is not null && int.TryParse(Get(g, "gridSize"), out int n) ? System.Math.Max(1, n) : 0;
-    private static string Get(JsonObject g, string k) => g[k]?.ToString() ?? "";
+    private static string Get(JsonObject? g, string k) => g?[k]?.ToString() ?? "";
     private void Back() => GetTree().ChangeSceneToFile("res://Scenes/GameBoard.tscn");
 }

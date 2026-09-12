@@ -206,7 +206,7 @@ public partial class AutoBattle : Control
                 Get(gongfa, "grade") == "九品" &&
                 Get(gongfa, "type") != "内功")
             .OrderBy(gongfa => Get(gongfa, "type") == "身法" ? 1 : Get(gongfa, "type").StartsWith("绝技") ? 2 : 0)
-            .Take(RunState.MaxGongfaSlots)
+            .Take(5)
             .ToList();
         for (int index = 0; index < defaults.Count; index++)
         {
@@ -365,7 +365,12 @@ public partial class AutoBattle : Control
         {
             _dodgeCharges = Math.Min(2, _dodgeCharges + 1);
             record.Dodges++;
-            AddLog($"[color=#66cfe3]{name}[/color]施展完成，获得一次闪避准备。", true);
+            foreach (SkillRuntime other in _skills.Where(other => other != skill && !other.Passive))
+            {
+                other.Progress = Math.Min(1.0, other.Progress + 1.0 / other.Cooldown);
+                other.ProgressBar.Value = other.Progress * 100.0;
+            }
+            AddLog($"[color=#66cfe3]{name}[/color]施展完成：获得一次闪避准备，其他主动功法剩余运转时间 -1 秒。", true);
             return;
         }
 

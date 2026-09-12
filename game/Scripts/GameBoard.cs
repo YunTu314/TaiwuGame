@@ -73,7 +73,7 @@ public partial class GameBoard : Control
         _capacityLabel = GetNode<Label>("%CapacityLabel");
         _compactLoadoutLabel = GetNode<Label>("%CompactLoadoutLabel");
         _mainNeigongButton = GetNode<Button>("%MainNeigongButton");
-        _gongfaSlotButtons = Enumerable.Range(1, RunState.MaxGongfaSlots)
+        _gongfaSlotButtons = Enumerable.Range(1, 5)
             .Select(index => GetNode<Button>($"%GongfaSlot{index}"))
             .ToArray();
 
@@ -160,13 +160,25 @@ public partial class GameBoard : Control
                 Get(gongfa, "grade") == "九品" &&
                 Get(gongfa, "type") != "内功")
             .OrderBy(gongfa => DefaultTypeOrder(Get(gongfa, "type")))
-            .Take(RunState.MaxGongfaSlots)
+            .Take(5)
             .ToList();
 
-        for (int index = 0; index < defaults.Count; index++)
+        Dictionary<string, int> capacities = new() { ["摧破"] = 1, ["轻灵"] = 1, ["护体"] = 1, ["奇窍"] = 1 };
+        foreach (JsonNode? slot in main["slots"]?.AsArray() ?? new JsonArray())
         {
-            RunState.EquippedGongfaNames[index] = Get(defaults[index], "name");
-            RunState.AcquiredGongfaNames.Add(Get(defaults[index], "name"));
+            string category = slot?.ToString() ?? "";
+            if (capacities.ContainsKey(category)) capacities[category]++;
+        }
+        Dictionary<string, int> used = new() { ["摧破"] = 0, ["轻灵"] = 0, ["护体"] = 0, ["奇窍"] = 0 };
+        int equippedIndex = 0;
+        foreach (JsonObject gongfa in defaults)
+        {
+            string name = Get(gongfa, "name");
+            RunState.AcquiredGongfaNames.Add(name);
+            string category = CombatCategory(Get(gongfa, "type"));
+            if (used[category] >= capacities[category]) continue;
+            RunState.EquippedGongfaNames[equippedIndex++] = name;
+            used[category]++;
         }
 
         RunState.LoadoutInitialized = true;
@@ -188,10 +200,8 @@ public partial class GameBoard : Control
         }
 
         int used = UsedGridCapacity();
-        _capacityLabel.Text = $"运功格　{used} / {RunState.MaxGridCapacity}";
-        _capacityLabel.Modulate = used >= RunState.MaxGridCapacity
-            ? new Color(1.0f, 0.67f, 0.32f)
-            : new Color(0.68f, 0.84f, 0.76f);
+        _capacityLabel.Text = "分类栏位 · 点击配置";
+        _capacityLabel.Modulate = new Color(0.68f, 0.84f, 0.76f);
         string equippedNames = string.Join("\n", RunState.EquippedGongfaNames.Where(name => !string.IsNullOrEmpty(name)).Select(name => $"· {name}"));
         _compactLoadoutLabel.Text = string.IsNullOrEmpty(equippedNames) ? "尚未装备其他功法" : equippedNames;
     }
@@ -411,6 +421,8 @@ public partial class GameBoard : Control
         if (type == "绝技·奇窍") return 3;
         return 0;
     }
+
+    private static string CombatCategory(string type) => type == "身法" ? "轻灵" : type == "绝技·护体" ? "护体" : type == "绝技·奇窍" ? "奇窍" : "摧破";
 
     private static int GradeRank(string grade)
     {

@@ -8,11 +8,18 @@ namespace TaiwuGame;
 
 public static class RunState
 {
-    public const int MaxGongfaSlots = 5;
-    public const int MaxGridCapacity = 12;
+    public const int MaxGongfaSlots = 24;
+    public const int MaxGridCapacity = 12; // 仅供旧江湖摘要控件兼容，正式配置改用分类栏位。
+    public const int BaseInnerSlots = 6;
+    public const int MaxAuxiliaryNeigong = 3;
 
     public static string MainNeigongName { get; set; } = string.Empty;
     public static string?[] EquippedGongfaNames { get; } = new string?[MaxGongfaSlots];
+    public static string?[] AuxiliaryNeigongNames { get; } = new string?[MaxAuxiliaryNeigong];
+    public static int UniversalToAttack { get; set; }
+    public static int UniversalToAgility { get; set; }
+    public static int UniversalToDefense { get; set; }
+    public static int UniversalToTrick { get; set; }
     public static int Year { get; set; } = 1;
     public static int Month { get; set; }
     public static bool LoadoutInitialized { get; set; }
@@ -57,6 +64,8 @@ public static class RunState
     {
         MainNeigongName = string.Empty;
         ClearEquippedGongfa();
+        Array.Fill(AuxiliaryNeigongNames, null);
+        UniversalToAttack = UniversalToAgility = UniversalToDefense = UniversalToTrick = 0;
         AcquiredGongfaNames.Clear();
         LearnedNeigongNames.Clear();
         LastBattleRecords.Clear();
@@ -71,6 +80,7 @@ public static class RunState
         {
             Year = Year, Month = Month, SelectedSectId = SelectedSectId, SelectedSectName = SelectedSectName,
             MainNeigongName = MainNeigongName, Equipped = EquippedGongfaNames,
+            AuxiliaryInner = AuxiliaryNeigongNames, UniversalAllocation = new[] { UniversalToAttack, UniversalToAgility, UniversalToDefense, UniversalToTrick },
             Acquired = new List<string>(AcquiredGongfaNames), LearnedInner = new List<string>(LearnedNeigongNames),
         };
         File.WriteAllText(SavePath, JsonSerializer.Serialize(data, new JsonSerializerOptions { WriteIndented = true }));
@@ -86,6 +96,9 @@ public static class RunState
             Year = data.Year; Month = data.Month; SelectedSectId = data.SelectedSectId; SelectedSectName = data.SelectedSectName;
             MainNeigongName = data.MainNeigongName; ClearEquippedGongfa();
             for (int i = 0; i < Math.Min(MaxGongfaSlots, data.Equipped.Length); i++) EquippedGongfaNames[i] = data.Equipped[i];
+            Array.Fill(AuxiliaryNeigongNames, null);
+            for (int i = 0; i < Math.Min(MaxAuxiliaryNeigong, data.AuxiliaryInner.Length); i++) AuxiliaryNeigongNames[i] = data.AuxiliaryInner[i];
+            if (data.UniversalAllocation.Length >= 4) { UniversalToAttack = data.UniversalAllocation[0]; UniversalToAgility = data.UniversalAllocation[1]; UniversalToDefense = data.UniversalAllocation[2]; UniversalToTrick = data.UniversalAllocation[3]; }
             AcquiredGongfaNames.Clear(); AcquiredGongfaNames.UnionWith(data.Acquired);
             LearnedNeigongNames.Clear(); LearnedNeigongNames.UnionWith(data.LearnedInner);
             LoadoutInitialized = true;
@@ -110,6 +123,8 @@ public static class RunState
         public string SelectedSectName { get; set; } = "少林派";
         public string MainNeigongName { get; set; } = string.Empty;
         public string?[] Equipped { get; set; } = new string?[MaxGongfaSlots];
+        public string?[] AuxiliaryInner { get; set; } = new string?[MaxAuxiliaryNeigong];
+        public int[] UniversalAllocation { get; set; } = new int[4];
         public List<string> Acquired { get; set; } = new();
         public List<string> LearnedInner { get; set; } = new();
     }
