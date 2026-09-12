@@ -12,9 +12,9 @@ public partial class LoadoutPage : Control
     private readonly List<JsonObject> _catalog = new();
     private readonly List<JsonObject> _choices = new();
     private readonly Button[] _innerButtons = new Button[4];
-    private readonly Label[] _allocationLabels = new Label[4];
     private readonly Label[] _qiLabels = new Label[4];
-    private ItemList _equipped = null!;
+    private VBoxContainer _slotRows = null!;
+    private string? _selectedEquippedName;
     private ItemList _available = null!;
     private OptionButton _category = null!;
     private Label _summary = null!;
@@ -39,20 +39,19 @@ public partial class LoadoutPage : Control
         VBoxContainer tab = new() { Name = "功法栏位" }; tab.AddThemeConstantOverride("separation", 9); tabs.AddChild(tab);
         HBoxContainer body = new() { SizeFlagsVertical = SizeFlags.ExpandFill }; body.AddThemeConstantOverride("separation", 16); tab.AddChild(body);
 
-        VBoxContainer left = new() { CustomMinimumSize = new Vector2(345, 0) }; left.AddThemeConstantOverride("separation", 7); body.AddChild(left);
+        VBoxContainer left = new() { CustomMinimumSize = new Vector2(240, 0) }; left.AddThemeConstantOverride("separation", 7); body.AddChild(left);
         left.AddChild(UiFactory.Label("内功栏位　初始 6 格", 19, new Color(0.91f, 0.75f, 0.43f)));
-        for (int i = 0; i < 4; i++) { int captured = i; _innerButtons[i] = UiFactory.Button("", 335); _innerButtons[i].Pressed += () => SelectInner(captured); left.AddChild(_innerButtons[i]); }
-        left.AddChild(UiFactory.Label("万用栏位分配", 17, new Color(0.91f, 0.75f, 0.43f)));
-        GridContainer allocation = new() { Columns = 3 }; allocation.AddThemeConstantOverride("h_separation", 6); allocation.AddThemeConstantOverride("v_separation", 5); left.AddChild(allocation);
-        for (int i = 0; i < 4; i++) { int captured = i; Button minus = UiFactory.Button("−", 38); minus.CustomMinimumSize = new Vector2(38, 36); minus.Pressed += () => ChangeAllocation(captured, -1); allocation.AddChild(minus); _allocationLabels[i] = UiFactory.Label("", 14); allocation.AddChild(_allocationLabels[i]); Button plus = UiFactory.Button("＋", 38); plus.CustomMinimumSize = new Vector2(38, 36); plus.Pressed += () => ChangeAllocation(captured, 1); allocation.AddChild(plus); }
+        for (int i = 0; i < 4; i++) { int captured = i; _innerButtons[i] = UiFactory.Button("", 230); _innerButtons[i].CustomMinimumSize = new Vector2(230, 48); _innerButtons[i].Pressed += () => SelectInner(captured); left.AddChild(_innerButtons[i]); }
+        left.AddChild(UiFactory.Label("万用栏位由右侧各类轨道分配；点击空置的◇万用格即可收回。", 14, new Color(0.62f, 0.62f, 0.57f)));
 
-        VBoxContainer middle = new() { CustomMinimumSize = new Vector2(315, 0) }; middle.AddThemeConstantOverride("separation", 7); body.AddChild(middle);
-        middle.AddChild(UiFactory.Label("已装备战斗功法", 18, new Color(0.91f, 0.75f, 0.43f)));
-        _equipped = new ItemList { SizeFlagsVertical = SizeFlags.ExpandFill }; middle.AddChild(_equipped);
+        VBoxContainer middle = new() { CustomMinimumSize = new Vector2(390, 0) }; middle.AddThemeConstantOverride("separation", 7); body.AddChild(middle);
+        middle.AddChild(UiFactory.Label("功法栏位阵列", 18, new Color(0.91f, 0.75f, 0.43f)));
+        ScrollContainer slotScroll = new() { SizeFlagsVertical = SizeFlags.ExpandFill }; middle.AddChild(slotScroll);
+        _slotRows = new VBoxContainer(); _slotRows.AddThemeConstantOverride("separation", 9); slotScroll.AddChild(_slotRows);
         Button remove = UiFactory.Button("卸下当前所选", 200); remove.Pressed += RemoveSelected; middle.AddChild(remove);
 
         VBoxContainer right = new() { SizeFlagsHorizontal = SizeFlags.ExpandFill }; right.AddThemeConstantOverride("separation", 8); body.AddChild(right);
-        HBoxContainer filter = new(); right.AddChild(filter); filter.AddChild(UiFactory.Label("配置类别　", 17));
+        HBoxContainer filter = new(); right.AddChild(filter); Label filterLabel = UiFactory.Label("配置类别", 17); filterLabel.CustomMinimumSize = new Vector2(90, 0); filter.AddChild(filterLabel);
         _category = new OptionButton { CustomMinimumSize = new Vector2(180, 42) }; foreach (string c in Categories) _category.AddItem(c); _category.ItemSelected += _ => { _target = "combat"; RefreshChoices(); }; filter.AddChild(_category);
         _hint = UiFactory.Label("双击功法进行装备。", 15); right.AddChild(_hint);
         _available = new ItemList { SizeFlagsVertical = SizeFlags.ExpandFill }; _available.AddThemeFontSizeOverride("font_size", 16); _available.ItemActivated += EquipChoice; right.AddChild(_available);
@@ -83,16 +82,33 @@ public partial class LoadoutPage : Control
 
     private void RefreshEquipped()
     {
-        _equipped.Clear();
-        foreach (string name in RunState.EquippedGongfaNames.Where(n => !string.IsNullOrEmpty(n)).Cast<string>())
-        { JsonObject? g = Find(name); _equipped.AddItem($"{CategoryOf(g)}　{name}　{Get(g, "grade")}"); }
+        foreach (Node child in _slotRows.GetChildren()) { _slotRows.RemoveChild(child); child.QueueFree(); }
+        int[] capacities = Capacities(); int[] allocations = Allocations();
+        for (int categoryIndex = 0; categoryIndex < Categories.Length; categoryIndex++)
+        {
+            string category = Categories[categoryIndex]; List<JsonObject> equipped = EquippedOf(category);
+            VBoxContainer group = new(); group.AddThemeConstantOverride("separation", 4); _slotRows.AddChild(group);
+            HBoxContainer header = new(); group.AddChild(header); Label title = UiFactory.Label($"{category}　{equipped.Count}/{capacities[categoryIndex]}", 16, QiColor(categoryIndex)); title.CustomMinimumSize = new Vector2(130, 0); title.SizeFlagsHorizontal = SizeFlags.ExpandFill; header.AddChild(title);
+            Button addUniversal = UiFactory.Button("＋万用", 82); addUniversal.CustomMinimumSize = new Vector2(82, 30); int capturedCategory = categoryIndex; addUniversal.Pressed += () => ChangeAllocation(capturedCategory, 1); header.AddChild(addUniversal);
+            GridContainer slots = new() { Columns = 3 }; slots.AddThemeConstantOverride("h_separation", 5); slots.AddThemeConstantOverride("v_separation", 5); group.AddChild(slots);
+            for (int slot = 0; slot < capacities[categoryIndex]; slot++)
+            {
+                bool filled = slot < equipped.Count; bool universal = slot >= capacities[categoryIndex] - allocations[categoryIndex]; JsonObject? gongfa = filled ? equipped[slot] : null;
+                string marker = universal ? "◇万用" : "◆专用"; Button card = UiFactory.Button(filled ? $"{Get(gongfa, "name")}\n{Get(gongfa, "grade")} · {marker}" : $"● 空栏\n{marker}", 120); card.CustomMinimumSize = new Vector2(120, 62); card.AddThemeColorOverride("font_color", filled ? QiColor(categoryIndex) : new Color(0.5f, 0.5f, 0.47f));
+                card.AddThemeStyleboxOverride("normal", SlotStyle(QiColor(categoryIndex), filled, universal));
+                card.AddThemeStyleboxOverride("hover", SlotStyle(QiColor(categoryIndex).Lightened(0.18f), true, universal));
+                if (filled) { string capturedName = Get(gongfa, "name"); card.Pressed += () => { _selectedEquippedName = capturedName; _hint.Text = $"已选择《{capturedName}》，可点击卸下。"; }; }
+                else if (universal) card.Pressed += () => ChangeAllocation(capturedCategory, -1);
+                else card.Pressed += () => SelectCombatCategory(capturedCategory);
+                slots.AddChild(card);
+            }
+        }
     }
 
     private void RefreshSummary()
     {
         int[] caps = Capacities(); int[] used = Categories.Select(c => EquippedOf(c).Count).ToArray(); int universal = UniversalSlots(); int allocated = Allocations().Sum();
         _summary.Text = $"内功 {1 + RunState.AuxiliaryNeigongNames.Count(n => n is not null)} / {RunState.BaseInnerSlots}　　" + string.Join("　", Categories.Select((c, i) => $"{c} {used[i]}/{caps[i]}")) + $"　　万用 {allocated}/{universal}";
-        int[] allocations = Allocations(); for (int i = 0; i < 4; i++) _allocationLabels[i].Text = $"{Categories[i]} +{allocations[i]}";
     }
 
     private void RefreshChoices()
@@ -135,8 +151,13 @@ public partial class LoadoutPage : Control
             RefreshAll(); return;
         }
         if (_target == "main") { _hint.Text = "主运内功不能留空，只能更换。"; return; }
-        int selected = _equipped.GetSelectedItems().FirstOrDefault(-1); if (selected < 0) return;
-        List<int> occupied = RunState.EquippedGongfaNames.Select((n, i) => (n, i)).Where(x => x.n is not null).Select(x => x.i).ToList(); RunState.EquippedGongfaNames[occupied[selected]] = null; RefreshAll();
+        if (string.IsNullOrEmpty(_selectedEquippedName)) { _hint.Text = "请先在栏位阵列中选择一门已装备功法。"; return; }
+        int selected = Array.IndexOf(RunState.EquippedGongfaNames, _selectedEquippedName); if (selected >= 0) RunState.EquippedGongfaNames[selected] = null; _selectedEquippedName = null; RefreshAll();
+    }
+
+    private void SelectCombatCategory(int category)
+    {
+        _target = "combat"; _category.Select(category); RefreshChoices();
     }
 
     private void ChangeAllocation(int category, int delta)
@@ -173,6 +194,13 @@ public partial class LoadoutPage : Control
     private static int[] QiValues() => new[] { RunState.AttackQi, RunState.AgilityQi, RunState.DefenseQi, RunState.TrickQi };
     private static void SetQiValues(int[] v) { RunState.AttackQi = v[0]; RunState.AgilityQi = v[1]; RunState.DefenseQi = v[2]; RunState.TrickQi = v[3]; }
     private static Color QiColor(int index) => index switch { 0 => new Color(0.92f, 0.48f, 0.38f), 1 => new Color(0.36f, 0.79f, 0.88f), 2 => new Color(0.45f, 0.78f, 0.5f), _ => new Color(0.74f, 0.53f, 0.88f) };
+    private static StyleBoxFlat SlotStyle(Color color, bool filled, bool universal) => new()
+    {
+        BgColor = new Color(color.R * (filled ? 0.16f : 0.055f), color.G * (filled ? 0.16f : 0.055f), color.B * (filled ? 0.16f : 0.055f), 0.98f),
+        BorderColor = universal ? new Color(0.82f, 0.68f, 0.35f, 0.9f) : new Color(color.R, color.G, color.B, 0.72f),
+        BorderWidthLeft = 1, BorderWidthTop = 1, BorderWidthRight = 1, BorderWidthBottom = 1,
+        CornerRadiusTopLeft = 5, CornerRadiusTopRight = 5, CornerRadiusBottomLeft = 5, CornerRadiusBottomRight = 5,
+    };
 
     private int[] Capacities() { int[] result = { 1, 1, 1, 1 }; foreach (JsonObject inner in ActiveInner()) foreach (JsonNode? slot in inner["slots"]?.AsArray() ?? new()) { int i = Array.IndexOf(Categories, slot?.ToString()); if (i >= 0) result[i]++; } int[] a = Allocations(); for (int i = 0; i < 4; i++) result[i] += a[i]; return result; }
     private int UniversalSlots() => ActiveInner().Sum(g => (g["slots"]?.AsArray() ?? new()).Count(n => n?.ToString() == "万用"));
