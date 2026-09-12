@@ -355,7 +355,8 @@ public partial class GameBoard : Control
             return;
         }
 
-        GetTree().ChangeSceneToFile("res://Scenes/BattleTest.tscn");
+        RunState.ResetBattlePreparation();
+        GetTree().ChangeSceneToFile("res://Scenes/BattlePreparation.tscn");
     }
 
     private void UpdateDate()

@@ -118,7 +118,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.64, 0.65, 0.62, 1)
 theme_override_font_sizes/font_size = 15
-text = "测试规则：内功产气 · 功法读条 · 自动施展"
+text = "内力储备不可回复 · 战内真气自主增长 · 功法自动施展"
 vertical_alignment = 1
 
 [node name="ExitBattleButton" type="Button" parent="TopBar/Top"]
@@ -303,7 +303,7 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -610.0
-offset_top = -312.0
+offset_top = -338.0
 offset_right = 610.0
 offset_bottom = -18.0
 grow_horizontal = 2
@@ -329,7 +329,7 @@ text = "功 法 运 转"
 layout_mode = 2
 theme_override_colors/font_color = Color(0.59, 0.66, 0.67, 1)
 theme_override_font_sizes/font_size = 13
-text = "读条完成但内力不足时，功法将在终点等待"
+text = "内力耗尽后功法将在终点等待；内息滞阻会停止真气回复"
 
 [node name="InnerRow" type="HBoxContainer" parent="RuntimePanel/Runtime"]
 layout_mode = 2
@@ -375,7 +375,7 @@ custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.42, 0.82, 0.82, 1)
 theme_override_font_sizes/font_size = 14
-text = "内力 0 / 10"
+text = "内力储备 300 / 300"
 
 [node name="QiBar" type="ProgressBar" parent="RuntimePanel/Runtime/QiPanel"]
 unique_name_in_owner = true
@@ -385,6 +385,36 @@ theme_override_styles/background = SubResource("Style_bar_bg")
 theme_override_styles/fill = SubResource("Style_health_player")
 value = 0.0
 show_percentage = false
+
+[node name="CombatQiPanel" type="HBoxContainer" parent="RuntimePanel/Runtime"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CombatQiLabel" type="Label" parent="RuntimePanel/Runtime/CombatQiPanel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(190, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.55, 0.92, 1)
+theme_override_font_sizes/font_size = 14
+text = "战内真气 100 / 300"
+
+[node name="CombatQiBar" type="ProgressBar" parent="RuntimePanel/Runtime/CombatQiPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/background = SubResource("Style_bar_bg")
+theme_override_styles/fill = SubResource("Style_health_player")
+value = 33.0
+show_percentage = false
+
+[node name="DisorderLabel" type="Label" parent="RuntimePanel/Runtime/CombatQiPanel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.55, 0.43, 1)
+theme_override_font_sizes/font_size = 13
+text = "内息紊乱 0"
+horizontal_alignment = 2
 
 [node name="SkillList" type="VBoxContainer" parent="RuntimePanel/Runtime"]
 unique_name_in_owner = true
