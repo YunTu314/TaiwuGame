@@ -72,6 +72,7 @@ public partial class AutoBattle : Control
         _innerPower = RunState.InnerPowerCapacity;
         _combatQi = RunState.BaseCombatQi;
         _disorder = 0;
+        GetNode<Label>("RuntimePanel/Runtime/RuntimeHeader/ShieldHeader").Text = $"真气：摧破 {RunState.AttackQi}　轻灵 {RunState.AgilityQi}　护体 {RunState.DefenseQi}　奇窍 {RunState.TrickQi}";
         UpdateHud();
         RunState.LastBattleRecords.Clear();
         AddLog($"[color=#e1c478]战斗开始。[/color]战内内力 {_combatQi:0}，储备内力 {_innerPower}。", true);
@@ -222,7 +223,7 @@ public partial class AutoBattle : Control
         string type = Get(gongfa, "type");
         bool passive = type == "绝技·奇窍";
         int qiCost = QiCostFor(type);
-        double cooldown = CooldownFor(gongfa);
+        double cooldown = CooldownFor(gongfa) * Math.Max(0.25, 1.0 - RunState.AgilityQi / 100.0);
 
         HBoxContainer row = new();
         row.AddThemeConstantOverride("separation", 10);
@@ -376,7 +377,7 @@ public partial class AutoBattle : Control
 
         if (type == "绝技·护体")
         {
-            float guard = 26 + GradePower(Get(skill.Data, "grade"));
+            float guard = (26 + GradePower(Get(skill.Data, "grade"))) * (1.0f + RunState.DefenseQi / 100.0f);
             _shield = Math.Min(120, _shield + guard);
             record.Defense += guard;
             AddLog($"[color=#e58c79]{name}[/color]施展完成，获得 {guard:0} 点护体。", true);
@@ -384,7 +385,7 @@ public partial class AutoBattle : Control
         }
 
         float battleQiBonus = 1.0f + Math.Max(0, _combatQi - RunState.BaseCombatQi) / RunState.BaseCombatQi * 0.25f;
-        float damage = (10 + GradePower(Get(skill.Data, "grade")) * 1.7f) * affinity * battleQiBonus;
+        float damage = (10 + GradePower(Get(skill.Data, "grade")) * 1.7f) * affinity * battleQiBonus * (1.0f + RunState.AttackQi / 100.0f);
         _enemyHealth = Math.Max(0, _enemyHealth - damage);
         record.Damage += damage;
         AddLog($"[color=#edc465]{name}[/color]命中邪祟，造成 [color=#ff7868]{damage:0} 点伤害[/color]。", true);
