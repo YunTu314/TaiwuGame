@@ -12,8 +12,8 @@ public partial class LoadoutPage : Control
     private readonly List<JsonObject> _catalog = new();
     private readonly List<JsonObject> _choices = new();
     private readonly Button[] _innerButtons = new Button[4];
-    private readonly Label[] _qiLabels = new Label[4];
     private VBoxContainer _slotRows = null!;
+    private RichTextLabel _innerPowerOverview = null!;
     private string? _selectedEquippedName;
     private ItemList _available = null!;
     private OptionButton _category = null!;
@@ -30,33 +30,40 @@ public partial class LoadoutPage : Control
     {
         JsonArray entries = JsonNode.Parse(Godot.FileAccess.GetFileAsString("res://Data/gongfa.json"))?["entries"]?.AsArray() ?? new();
         _catalog.AddRange(entries.OfType<JsonObject>());
-        VBoxContainer page = UiFactory.Page(this, "功 法 配 置", "配置运转内功、战斗功法、分类栏位与四类真气");
+        VBoxContainer page = UiFactory.Page(this, "功 法 配 置", "以主辅内功建立栏位，用储备内力驱动已装备功法");
         _summary = UiFactory.Label("", 16, new Color(0.65f, 0.84f, 0.76f)); page.AddChild(_summary);
-        TabContainer tabs = new() { SizeFlagsVertical = SizeFlags.ExpandFill }; tabs.AddThemeFontSizeOverride("font_size", 18); page.AddChild(tabs);
-        BuildSlotsTab(tabs);
-        BuildQiTab(tabs);
+        BuildLoadout(page);
         BuildPickerOverlay();
         Button back = UiFactory.Button("保存并返回江湖", 220); back.Pressed += Back; page.AddChild(back);
-        RefreshAll(); RefreshQi();
+        RefreshAll();
     }
 
-    private void BuildSlotsTab(TabContainer tabs)
+    private void BuildLoadout(VBoxContainer page)
     {
-        VBoxContainer tab = new() { Name = "功法栏位" }; tab.AddThemeConstantOverride("separation", 9); tabs.AddChild(tab);
-        HBoxContainer body = new() { SizeFlagsVertical = SizeFlags.ExpandFill }; body.AddThemeConstantOverride("separation", 16); tab.AddChild(body);
+        VBoxContainer innerSection = new(); innerSection.AddThemeConstantOverride("separation", 6); page.AddChild(innerSection);
+        innerSection.AddChild(UiFactory.Label("运转内功", 19, new Color(0.91f, 0.75f, 0.43f)));
+        HBoxContainer innerBar = new(); innerBar.AddThemeConstantOverride("separation", 10); innerSection.AddChild(innerBar);
+        VBoxContainer main = new() { CustomMinimumSize = new Vector2(290, 0) }; main.AddChild(UiFactory.Label("主运内功", 14, new Color(0.78f, 0.62f, 0.35f))); innerBar.AddChild(main);
+        _innerButtons[0] = UiFactory.Button("", 290); _innerButtons[0].CustomMinimumSize = new Vector2(290, 54); _innerButtons[0].Pressed += () => SelectInner(0); main.AddChild(_innerButtons[0]);
+        VBoxContainer auxiliaries = new() { SizeFlagsHorizontal = SizeFlags.ExpandFill }; auxiliaries.AddChild(UiFactory.Label("辅运内功　最多三门", 14, new Color(0.62f, 0.72f, 0.68f))); innerBar.AddChild(auxiliaries);
+        HBoxContainer auxiliarySlots = new(); auxiliarySlots.AddThemeConstantOverride("separation", 8); auxiliaries.AddChild(auxiliarySlots);
+        for (int i = 1; i < 4; i++) { int captured = i; _innerButtons[i] = UiFactory.Button("", 0); _innerButtons[i].SizeFlagsHorizontal = SizeFlags.ExpandFill; _innerButtons[i].CustomMinimumSize = new Vector2(170, 54); _innerButtons[i].Pressed += () => SelectInner(captured); auxiliarySlots.AddChild(_innerButtons[i]); }
+        page.AddChild(new HSeparator());
 
-        VBoxContainer left = new() { CustomMinimumSize = new Vector2(240, 0) }; left.AddThemeConstantOverride("separation", 7); body.AddChild(left);
-        left.AddChild(UiFactory.Label("内功栏位　初始 6 格", 19, new Color(0.91f, 0.75f, 0.43f)));
-        for (int i = 0; i < 4; i++) { int captured = i; _innerButtons[i] = UiFactory.Button("", 230); _innerButtons[i].CustomMinimumSize = new Vector2(230, 48); _innerButtons[i].Pressed += () => SelectInner(captured); left.AddChild(_innerButtons[i]); }
-        left.AddChild(UiFactory.Label("万用栏位由右侧各类轨道分配；点击空置的◇万用格即可收回。", 14, new Color(0.62f, 0.62f, 0.57f)));
+        HBoxContainer body = new() { SizeFlagsVertical = SizeFlags.ExpandFill }; body.AddThemeConstantOverride("separation", 16); page.AddChild(body);
+        VBoxContainer power = new() { CustomMinimumSize = new Vector2(285, 0) }; power.AddThemeConstantOverride("separation", 7); body.AddChild(power);
+        power.AddChild(UiFactory.Label("内力根基", 19, new Color(0.91f, 0.75f, 0.43f)));
+        power.AddChild(UiFactory.Label("已学内功共同提供战前储备内力", 13, new Color(0.58f, 0.59f, 0.56f)));
+        _innerPowerOverview = new RichTextLabel { BbcodeEnabled = true, FitContent = false, SizeFlagsVertical = SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(285, 190) };
+        _innerPowerOverview.AddThemeFontSizeOverride("normal_font_size", 15); power.AddChild(_innerPowerOverview);
+        body.AddChild(new VSeparator());
 
-        VBoxContainer middle = new() { SizeFlagsHorizontal = SizeFlags.ExpandFill }; middle.AddThemeConstantOverride("separation", 7); body.AddChild(middle);
-        middle.AddChild(UiFactory.Label("功法栏位阵列", 18, new Color(0.91f, 0.75f, 0.43f)));
-        _hint = UiFactory.Label("点击空栏装配功法；点击已装备功法后可卸下。", 14, new Color(0.62f, 0.62f, 0.57f)); middle.AddChild(_hint);
+        VBoxContainer equipped = new() { SizeFlagsHorizontal = SizeFlags.ExpandFill }; equipped.AddThemeConstantOverride("separation", 5); body.AddChild(equipped);
+        equipped.AddChild(UiFactory.Label("已装配功法", 19, new Color(0.91f, 0.75f, 0.43f)));
+        _hint = UiFactory.Label("点击空栏装配功法；点击已装备功法后可卸下。", 14, new Color(0.62f, 0.62f, 0.57f)); equipped.AddChild(_hint);
         _slotRows = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill };
-        _slotRows.AddThemeConstantOverride("separation", 5); middle.AddChild(_slotRows);
-        Button remove = UiFactory.Button("卸下当前所选", 200); remove.Pressed += RemoveSelected; middle.AddChild(remove);
-
+        _slotRows.AddThemeConstantOverride("separation", 5); equipped.AddChild(_slotRows);
+        Button remove = UiFactory.Button("卸下当前所选", 200); remove.Pressed += RemoveSelected; equipped.AddChild(remove);
     }
 
     private void BuildPickerOverlay()
@@ -79,32 +86,27 @@ public partial class LoadoutPage : Control
         _equipChoiceButton = UiFactory.Button("装配所选功法", 190); _equipChoiceButton.Disabled = true; _equipChoiceButton.Pressed += () => EquipChoice(_selectedChoice); actions.AddChild(_equipChoiceButton);
     }
 
-    private void BuildQiTab(TabContainer tabs)
-    {
-        VBoxContainer tab = new() { Name = "真气分配" }; tab.AddThemeConstantOverride("separation", 13); tabs.AddChild(tab);
-        tab.AddChild(UiFactory.Label("基础真气共 100 点。调整一类真气时，会从奇窍真气或其他类别中调拨。", 16, new Color(0.7f, 0.7f, 0.64f)));
-        string[] effects = { "每点使摧破功法造成的伤害 +1%", "每点使所有主动功法的基础运转时间 -1%（最低保留 25%）", "每点使护体功法获得的护体值 +1%", "效果暂未定义，当前只保留分配数值" };
-        for (int i = 0; i < 4; i++)
-        {
-            int captured = i; VBoxContainer card = new(); card.AddThemeConstantOverride("separation", 5); tab.AddChild(card);
-            HBoxContainer row = new(); card.AddChild(row); _qiLabels[i] = UiFactory.Label("", 20, QiColor(i)); _qiLabels[i].CustomMinimumSize = new Vector2(220, 0); row.AddChild(_qiLabels[i]);
-            Button minus = UiFactory.Button("−5", 70); minus.Pressed += () => ChangeQi(captured, -5); row.AddChild(minus); Button plus = UiFactory.Button("＋5", 70); plus.Pressed += () => ChangeQi(captured, 5); row.AddChild(plus);
-            card.AddChild(UiFactory.Label(effects[i], 15));
-        }
-    }
-
     private void SelectInner(int index) { _target = index == 0 ? "main" : $"aux{index - 1}"; RefreshChoices(); OpenPicker(); }
     private void RefreshAll()
     {
-        RefreshInnerButtons(); RefreshEquipped(); RefreshSummary();
+        RefreshInnerButtons(); RefreshInnerPowerOverview(); RefreshEquipped(); RefreshSummary();
         if (_pickerPanel.Visible) RefreshChoices();
         else _hint.Text = "点击空栏装配功法；点击已装备功法后可卸下。";
     }
 
     private void RefreshInnerButtons()
     {
-        _innerButtons[0].Text = $"主运内功　{RunState.MainNeigongName}";
-        for (int i = 0; i < 3; i++) _innerButtons[i + 1].Text = $"辅助内功 {i + 1}　{RunState.AuxiliaryNeigongNames[i] ?? "＋"}";
+        _innerButtons[0].Text = string.IsNullOrEmpty(RunState.MainNeigongName) ? "＋ 选择主运内功" : $"{RunState.MainNeigongName}\n{SlotText(Find(RunState.MainNeigongName))}";
+        for (int i = 0; i < 3; i++) { string? name = RunState.AuxiliaryNeigongNames[i]; _innerButtons[i + 1].Text = name is null ? $"＋ 辅运 {i + 1}" : $"{name}\n{SlotText(Find(name))}"; }
+    }
+
+    private void RefreshInnerPowerOverview()
+    {
+        List<string> learned = RunState.LearnedNeigongNames.OrderBy(n => n).ToList();
+        string rows = learned.Count == 0
+            ? $"[color=#aaa79c]初始内力根基[/color]　+{RunState.InnerPowerPerNeigong}"
+            : string.Join("\n\n", learned.Select(name => $"[color=#d8c48c]《{name}》[/color]\n{Get(Find(name), "element")}内力　+{RunState.InnerPowerPerNeigong}"));
+        _innerPowerOverview.Text = $"[font_size=24][color=#76b8a5]{RunState.InnerPowerCapacity}[/color][/font_size]　储备内力上限\n\n{rows}";
     }
 
     private void RefreshEquipped()
@@ -115,9 +117,13 @@ public partial class LoadoutPage : Control
         {
             string category = Categories[categoryIndex]; List<JsonObject> equipped = EquippedOf(category);
             VBoxContainer group = new() { SizeFlagsHorizontal = SizeFlags.ExpandFill }; group.AddThemeConstantOverride("separation", 3); _slotRows.AddChild(group);
-            HBoxContainer header = new(); group.AddChild(header); Label title = UiFactory.Label($"{category}　{equipped.Count}/{capacities[categoryIndex]}", 16, QiColor(categoryIndex)); title.CustomMinimumSize = new Vector2(130, 0); title.SizeFlagsHorizontal = SizeFlags.ExpandFill; header.AddChild(title);
-            Button addUniversal = UiFactory.Button("＋万用", 82); addUniversal.CustomMinimumSize = new Vector2(82, 30); int capturedCategory = categoryIndex; addUniversal.Pressed += () => ChangeAllocation(capturedCategory, 1); header.AddChild(addUniversal);
-            HBoxContainer slots = new() { SizeFlagsHorizontal = SizeFlags.ExpandFill }; slots.AddThemeConstantOverride("separation", 5); group.AddChild(slots);
+            HBoxContainer lane = new() { SizeFlagsHorizontal = SizeFlags.ExpandFill }; lane.AddThemeConstantOverride("separation", 8); group.AddChild(lane);
+            VBoxContainer labels = new() { CustomMinimumSize = new Vector2(74, 0) }; lane.AddChild(labels); labels.AddChild(UiFactory.Label(category, 16, QiColor(categoryIndex))); labels.AddChild(UiFactory.Label($"{equipped.Count}/{capacities[categoryIndex]}", 13, new Color(0.57f, 0.58f, 0.54f)));
+            int capturedCategory = categoryIndex;
+            VBoxContainer universalActions = new() { CustomMinimumSize = new Vector2(82, 0) }; universalActions.AddThemeConstantOverride("separation", 3); lane.AddChild(universalActions);
+            Button addUniversal = UiFactory.Button("＋万用", 82); addUniversal.CustomMinimumSize = new Vector2(82, 27); addUniversal.Disabled = allocations.Sum() >= UniversalSlots(); addUniversal.Pressed += () => ChangeAllocation(capturedCategory, 1); universalActions.AddChild(addUniversal);
+            Button reclaimUniversal = UiFactory.Button("－收回", 82); reclaimUniversal.CustomMinimumSize = new Vector2(82, 27); reclaimUniversal.Disabled = allocations[categoryIndex] == 0; reclaimUniversal.Pressed += () => ChangeAllocation(capturedCategory, -1); universalActions.AddChild(reclaimUniversal);
+            HBoxContainer slots = new() { SizeFlagsHorizontal = SizeFlags.ExpandFill }; slots.AddThemeConstantOverride("separation", 5);
             for (int slot = 0; slot < capacities[categoryIndex]; slot++)
             {
                 bool filled = slot < equipped.Count; bool universal = slot >= capacities[categoryIndex] - allocations[categoryIndex]; JsonObject? gongfa = filled ? equipped[slot] : null;
@@ -125,18 +131,18 @@ public partial class LoadoutPage : Control
                 card.AddThemeStyleboxOverride("normal", SlotStyle(QiColor(categoryIndex), filled, universal));
                 card.AddThemeStyleboxOverride("hover", SlotStyle(QiColor(categoryIndex).Lightened(0.18f), true, universal));
                 if (filled) { string capturedName = Get(gongfa, "name"); card.Pressed += () => { _selectedEquippedName = capturedName; _hint.Text = $"已选择《{capturedName}》，可点击卸下。"; }; }
-                else if (universal) card.Pressed += () => ChangeAllocation(capturedCategory, -1);
                 else card.Pressed += () => SelectCombatCategory(capturedCategory);
                 slots.AddChild(card);
             }
             ColorRect continuation = new() { Color = new Color(QiColor(categoryIndex).R, QiColor(categoryIndex).G, QiColor(categoryIndex).B, 0.28f), CustomMinimumSize = new Vector2(48, 2), SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ShrinkCenter, MouseFilter = MouseFilterEnum.Ignore }; slots.AddChild(continuation);
+            lane.AddChild(slots);
         }
     }
 
     private void RefreshSummary()
     {
         int[] caps = Capacities(); int[] used = Categories.Select(c => EquippedOf(c).Count).ToArray(); int universal = UniversalSlots(); int allocated = Allocations().Sum();
-        _summary.Text = $"内功 {1 + RunState.AuxiliaryNeigongNames.Count(n => n is not null)} / {RunState.BaseInnerSlots}　　" + string.Join("　", Categories.Select((c, i) => $"{c} {used[i]}/{caps[i]}")) + $"　　万用 {allocated}/{universal}";
+        _summary.Text = $"运转内功 {1 + RunState.AuxiliaryNeigongNames.Count(n => n is not null)} / 4　　储备内力 {RunState.InnerPowerCapacity}　　" + string.Join("　", Categories.Select((c, i) => $"{c} {used[i]}/{caps[i]}")) + $"　　万用 {allocated}/{universal}";
     }
 
     private void RefreshChoices()
@@ -217,31 +223,6 @@ public partial class LoadoutPage : Control
         values[category] += delta; SetAllocations(values); RefreshAll();
     }
 
-    private void ChangeQi(int category, int delta)
-    {
-        int[] values = QiValues();
-        if (delta > 0)
-        {
-            int donor = category != 3 && values[3] >= delta ? 3 : Enumerable.Range(0, 4).Where(i => i != category).OrderByDescending(i => values[i]).First();
-            if (values[donor] < delta || values[category] + delta > 100) return;
-            values[donor] -= delta; values[category] += delta;
-        }
-        else
-        {
-            if (values[category] < -delta) return; int receiver = category == 3 ? 0 : 3;
-            values[category] += delta; values[receiver] -= delta;
-        }
-        SetQiValues(values); RefreshQi();
-    }
-
-    private void RefreshQi()
-    {
-        int[] values = QiValues();
-        for (int i = 0; i < 4; i++) _qiLabels[i].Text = $"{Categories[i]}真气　{values[i]}";
-    }
-
-    private static int[] QiValues() => new[] { RunState.AttackQi, RunState.AgilityQi, RunState.DefenseQi, RunState.TrickQi };
-    private static void SetQiValues(int[] v) { RunState.AttackQi = v[0]; RunState.AgilityQi = v[1]; RunState.DefenseQi = v[2]; RunState.TrickQi = v[3]; }
     private static Color QiColor(int index) => index switch { 0 => new Color(0.92f, 0.48f, 0.38f), 1 => new Color(0.36f, 0.79f, 0.88f), 2 => new Color(0.45f, 0.78f, 0.5f), _ => new Color(0.74f, 0.53f, 0.88f) };
     private static StyleBoxFlat SlotStyle(Color color, bool filled, bool universal) => new()
     {
@@ -259,7 +240,7 @@ public partial class LoadoutPage : Control
     private int[] Allocations() => new[] { RunState.UniversalToAttack, RunState.UniversalToAgility, RunState.UniversalToDefense, RunState.UniversalToTrick };
     private static void SetAllocations(int[] v) { RunState.UniversalToAttack = v[0]; RunState.UniversalToAgility = v[1]; RunState.UniversalToDefense = v[2]; RunState.UniversalToTrick = v[3]; }
     private static string CategoryOf(JsonObject? g) { string t = Get(g, "type"); return t == "身法" ? "轻灵" : t == "绝技·护体" ? "护体" : t == "绝技·奇窍" ? "奇窍" : "摧破"; }
-    private static string SlotText(JsonObject g) => string.Join("、", (g["slots"]?.AsArray() ?? new()).Select(n => n?.ToString()));
+    private static string SlotText(JsonObject? g) => g is null ? "无额外栏位" : string.Join("、", (g["slots"]?.AsArray() ?? new()).Select(n => n?.ToString()));
     private JsonObject? Find(string? name) => _catalog.FirstOrDefault(g => Get(g, "name") == name);
     private static string Get(JsonObject? g, string k) => g?[k]?.ToString() ?? "";
     private void Back() => GetTree().ChangeSceneToFile("res://Scenes/GameBoard.tscn");
