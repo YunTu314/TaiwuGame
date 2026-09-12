@@ -204,6 +204,7 @@ text = "运功格　0 / 12"
 
 [node name="ClearLoadoutButton" type="Button" parent="BoardMargin/BoardLayout/ArtsPanel/Arts/LoadoutHeader"]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(54, 28)
 layout_mode = 2
 mouse_default_cursor_shape = 2
@@ -227,6 +228,7 @@ text = "主运内功\n点击选择"
 alignment = 0
 
 [node name="LoadoutLabel" type="Label" parent="BoardMargin/BoardLayout/ArtsPanel/Arts"]
+visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.65, 0.61, 0.51, 1)
 theme_override_font_sizes/font_size = 13
@@ -234,6 +236,7 @@ text = "搭配功法 · 点击功法位自由更换"
 
 [node name="GongfaSlot1" type="Button" parent="BoardMargin/BoardLayout/ArtsPanel/Arts"]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
 mouse_default_cursor_shape = 2
@@ -246,6 +249,7 @@ alignment = 0
 
 [node name="GongfaSlot2" type="Button" parent="BoardMargin/BoardLayout/ArtsPanel/Arts"]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
 mouse_default_cursor_shape = 2
@@ -258,6 +262,7 @@ alignment = 0
 
 [node name="GongfaSlot3" type="Button" parent="BoardMargin/BoardLayout/ArtsPanel/Arts"]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
 mouse_default_cursor_shape = 2
@@ -270,6 +275,7 @@ alignment = 0
 
 [node name="GongfaSlot4" type="Button" parent="BoardMargin/BoardLayout/ArtsPanel/Arts"]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
 mouse_default_cursor_shape = 2
@@ -282,6 +288,7 @@ alignment = 0
 
 [node name="GongfaSlot5" type="Button" parent="BoardMargin/BoardLayout/ArtsPanel/Arts"]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
 mouse_default_cursor_shape = 2
@@ -290,6 +297,23 @@ theme_override_font_sizes/font_size = 14
 theme_override_styles/normal = SubResource("Style_action")
 theme_override_styles/hover = SubResource("Style_event_hover")
 text = "＋ 功法位 5"
+
+[node name="CompactLoadoutLabel" type="Label" parent="BoardMargin/BoardLayout/ArtsPanel/Arts"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.75, 0.73, 0.65, 1)
+theme_override_constants/line_spacing = 6
+theme_override_font_sizes/font_size = 14
+text = "当前装备功法"
+autowrap_mode = 2
+
+[node name="OpenLoadoutHint" type="Label" parent="BoardMargin/BoardLayout/ArtsPanel/Arts"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.53, 0.65, 0.61, 1)
+theme_override_font_sizes/font_size = 13
+text = "点击主运内功进入完整运功配置"
+autowrap_mode = 2
 alignment = 0
 
 [node name="EncounterArea" type="VBoxContainer" parent="BoardMargin/BoardLayout"]
@@ -386,7 +410,7 @@ theme_override_constants/separation = 10
 layout_mode = 2
 theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
 theme_override_font_sizes/font_size = 20
-text = "装备行囊"
+text = "行走诸事"
 
 [node name="EquipmentLine" type="HSeparator" parent="BoardMargin/BoardLayout/EquipmentPanel/Equipment"]
 layout_mode = 2
@@ -399,54 +423,63 @@ theme_override_constants/v_separation = 8
 columns = 3
 
 [node name="Slot1" type="Button" parent="BoardMargin/BoardLayout/EquipmentPanel/Equipment/SlotGrid"]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(68, 78)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("Style_action")
-text = "＋"
+text = "行囊"
 [node name="Slot2" type="Button" parent="BoardMargin/BoardLayout/EquipmentPanel/Equipment/SlotGrid"]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(68, 78)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("Style_action")
-text = "＋"
+text = "人物"
 [node name="Slot3" type="Button" parent="BoardMargin/BoardLayout/EquipmentPanel/Equipment/SlotGrid"]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(68, 78)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("Style_action")
-text = "＋"
+text = "地图"
 [node name="Slot4" type="Button" parent="BoardMargin/BoardLayout/EquipmentPanel/Equipment/SlotGrid"]
+visible = false
 custom_minimum_size = Vector2(68, 78)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("Style_action")
 text = "＋"
 [node name="Slot5" type="Button" parent="BoardMargin/BoardLayout/EquipmentPanel/Equipment/SlotGrid"]
+visible = false
 custom_minimum_size = Vector2(68, 78)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("Style_action")
 text = "＋"
 [node name="Slot6" type="Button" parent="BoardMargin/BoardLayout/EquipmentPanel/Equipment/SlotGrid"]
+visible = false
 custom_minimum_size = Vector2(68, 78)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("Style_action")
 text = "＋"
 [node name="Slot7" type="Button" parent="BoardMargin/BoardLayout/EquipmentPanel/Equipment/SlotGrid"]
+visible = false
 custom_minimum_size = Vector2(68, 78)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("Style_action")
 text = "＋"
 [node name="Slot8" type="Button" parent="BoardMargin/BoardLayout/EquipmentPanel/Equipment/SlotGrid"]
+visible = false
 custom_minimum_size = Vector2(68, 78)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("Style_action")
 text = "＋"
 [node name="Slot9" type="Button" parent="BoardMargin/BoardLayout/EquipmentPanel/Equipment/SlotGrid"]
+visible = false
 custom_minimum_size = Vector2(68, 78)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24

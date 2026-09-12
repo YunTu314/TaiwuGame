@@ -73,6 +73,7 @@ public partial class AutoBattle : Control
         _combatQi = RunState.BaseCombatQi;
         _disorder = 0;
         UpdateHud();
+        RunState.LastBattleRecords.Clear();
         AddLog($"[color=#e1c478]战斗开始。[/color]战内内力 {_combatQi:0}，储备内力 {_innerPower}。", true);
     }
 
@@ -351,6 +352,8 @@ public partial class AutoBattle : Control
     {
         string name = Get(skill.Data, "name");
         string type = Get(skill.Data, "type");
+        RunState.BattleRecord record = RecordFor(name);
+        record.Casts++;
         string element = Get(skill.Data, "element", "混元");
         float affinity = ElementAffinity(RunState.InnerPowerElement, element);
         if (affinity < 1.0f)
@@ -361,6 +364,7 @@ public partial class AutoBattle : Control
         if (type == "身法")
         {
             _dodgeCharges = Math.Min(2, _dodgeCharges + 1);
+            record.Dodges++;
             AddLog($"[color=#66cfe3]{name}[/color]施展完成，获得一次闪避准备。", true);
             return;
         }
@@ -369,6 +373,7 @@ public partial class AutoBattle : Control
         {
             float guard = 26 + GradePower(Get(skill.Data, "grade"));
             _shield = Math.Min(120, _shield + guard);
+            record.Defense += guard;
             AddLog($"[color=#e58c79]{name}[/color]施展完成，获得 {guard:0} 点护体。", true);
             return;
         }
@@ -376,6 +381,7 @@ public partial class AutoBattle : Control
         float battleQiBonus = 1.0f + Math.Max(0, _combatQi - RunState.BaseCombatQi) / RunState.BaseCombatQi * 0.25f;
         float damage = (10 + GradePower(Get(skill.Data, "grade")) * 1.7f) * affinity * battleQiBonus;
         _enemyHealth = Math.Max(0, _enemyHealth - damage);
+        record.Damage += damage;
         AddLog($"[color=#edc465]{name}[/color]命中邪祟，造成 [color=#ff7868]{damage:0} 点伤害[/color]。", true);
         if (_enemyHealth <= 0)
         {
@@ -438,13 +444,20 @@ public partial class AutoBattle : Control
         }
 
         _battleEnded = true;
-        RunState.AdvanceMonth();
-        _resultTitle.Text = victory ? "荡 平 邪 祟" : "力 竭 战 败";
-        _resultTitle.Modulate = victory ? new Color(0.94f, 0.8f, 0.42f) : new Color(0.95f, 0.4f, 0.37f);
-        _resultDescription.Text = victory
+        RunState.BattleResultTitle = victory ? "荡 平 邪 祟" : "力 竭 战 败";
+        RunState.BattleResultDescription = victory
             ? "功法循环已完成一次实战验证。月份向前推进。"
             : "测试战败。正式规则中将按照闯荡年数扣除行走令筹。";
-        _resultPanel.Visible = true;
+        GetTree().ChangeSceneToFile("res://Scenes/BattleResult.tscn");
+    }
+
+    private static RunState.BattleRecord RecordFor(string name)
+    {
+        if (!RunState.LastBattleRecords.TryGetValue(name, out RunState.BattleRecord? record))
+        {
+            record = new RunState.BattleRecord(); RunState.LastBattleRecords[name] = record;
+        }
+        return record;
     }
 
     private void AddLog(string message, bool important)

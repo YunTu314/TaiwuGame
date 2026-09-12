@@ -23,6 +23,7 @@ public partial class GameBoard : Control
     private Label _dateLabel = null!;
     private Label _resultLabel = null!;
     private Label _capacityLabel = null!;
+    private Label _compactLoadoutLabel = null!;
     private Button _mainNeigongButton = null!;
     private Button[] _gongfaSlotButtons = null!;
     private PanelContainer _selectorPanel = null!;
@@ -45,6 +46,7 @@ public partial class GameBoard : Control
         ConnectSignals();
         UpdateDate();
         UpdateLoadoutDisplay();
+        GetNode<Label>("PlayerPanel/PlayerInfo/StatusRow/Rank").Text = $"{RunState.SelectedSectName}弟子 · 九品";
     }
 
     public override void _UnhandledInput(InputEvent inputEvent)
@@ -69,6 +71,7 @@ public partial class GameBoard : Control
         _dateLabel = GetNode<Label>("%DateLabel");
         _resultLabel = GetNode<Label>("%EventResult");
         _capacityLabel = GetNode<Label>("%CapacityLabel");
+        _compactLoadoutLabel = GetNode<Label>("%CompactLoadoutLabel");
         _mainNeigongButton = GetNode<Button>("%MainNeigongButton");
         _gongfaSlotButtons = Enumerable.Range(1, RunState.MaxGongfaSlots)
             .Select(index => GetNode<Button>($"%GongfaSlot{index}"))
@@ -86,23 +89,28 @@ public partial class GameBoard : Control
 
     private void ConnectSignals()
     {
-        GetNode<Button>("%MerchantEvent").Pressed += AcquireGongfaEncounter;
+        GetNode<Button>("%MerchantEvent").Pressed += () => GetTree().ChangeSceneToFile("res://Scenes/Shop.tscn");
         GetNode<Button>("%BattleEvent").Pressed += StartBattle;
         GetNode<Button>("%RestEvent").Pressed += () => ResolveEncounter(
             "你在瀑布旁吐纳静修。旧伤渐愈，下一场战斗开始时获得护体。");
 
         GetNode<Button>("%CodexButton").Pressed += () =>
+        {
+            RunState.CodexReturnScene = "res://Scenes/GameBoard.tscn";
             GetTree().ChangeSceneToFile("res://Scenes/Codex.tscn");
+        };
         GetNode<Button>("%HomeButton").Pressed += ReturnToMainMenu;
 
-        _mainNeigongButton.Pressed += () => OpenSelector(-1);
+        _mainNeigongButton.Pressed += OpenLoadoutPage;
         for (int index = 0; index < _gongfaSlotButtons.Length; index++)
         {
-            int capturedIndex = index;
-            _gongfaSlotButtons[index].Pressed += () => OpenSelector(capturedIndex);
+            _gongfaSlotButtons[index].Pressed += OpenLoadoutPage;
         }
 
         GetNode<Button>("%ClearLoadoutButton").Pressed += ClearLoadout;
+        GetNode<Button>("%Slot1").Pressed += () => OpenInfoPage("inventory");
+        GetNode<Button>("%Slot2").Pressed += () => OpenInfoPage("character");
+        GetNode<Button>("%Slot3").Pressed += () => OpenInfoPage("map");
         GetNode<Button>("%CloseSelectorButton").Pressed += CloseSelector;
         _selectorSearch.TextChanged += _ => RefreshSelectorList();
         _selectorList.ItemSelected += SelectCandidate;
@@ -132,7 +140,7 @@ public partial class GameBoard : Control
         }
 
         JsonObject? main = _gongfaCatalog.FirstOrDefault(gongfa =>
-            Get(gongfa, "sectId") == "shaolin" &&
+            Get(gongfa, "sectId") == RunState.SelectedSectId &&
             Get(gongfa, "type") == "内功" &&
             Get(gongfa, "grade") == "九品")
             ?? _gongfaCatalog.FirstOrDefault(gongfa => Get(gongfa, "type") == "内功");
@@ -184,6 +192,8 @@ public partial class GameBoard : Control
         _capacityLabel.Modulate = used >= RunState.MaxGridCapacity
             ? new Color(1.0f, 0.67f, 0.32f)
             : new Color(0.68f, 0.84f, 0.76f);
+        string equippedNames = string.Join("\n", RunState.EquippedGongfaNames.Where(name => !string.IsNullOrEmpty(name)).Select(name => $"· {name}"));
+        _compactLoadoutLabel.Text = string.IsNullOrEmpty(equippedNames) ? "尚未装备其他功法" : equippedNames;
     }
 
     private void OpenSelector(int slotIndex)
@@ -347,29 +357,9 @@ public partial class GameBoard : Control
         messageTween.TweenProperty(_resultLabel, "modulate:a", 1.0f, 0.3);
         await ToSignal(GetTree().CreateTimer(0.65), SceneTreeTimer.SignalName.Timeout);
         RunState.AdvanceMonth();
+        RunState.SaveMonthly();
         UpdateDate();
         _resolving = false;
-    }
-
-    private void AcquireGongfaEncounter()
-    {
-        JsonObject? acquired = _gongfaCatalog
-            .Where(gongfa => !RunState.AcquiredGongfaNames.Contains(Get(gongfa, "name")))
-            .OrderBy(gongfa => GradeRank(Get(gongfa, "grade")))
-            .FirstOrDefault();
-        if (acquired is null)
-        {
-            ResolveEncounter("云游商人翻遍箱笼，也找不到你尚未见过的武学。");
-            return;
-        }
-
-        string name = Get(acquired, "name");
-        RunState.AcquiredGongfaNames.Add(name);
-        if (Get(acquired, "type") == "内功")
-        {
-            RunState.LearnedNeigongNames.Add(name);
-        }
-        ResolveEncounter($"云游商人将一册残篇交予你。你获得了功法《{name}》，现在可以在左侧运功体系中装备。 ");
     }
 
     private void StartBattle()
@@ -380,6 +370,14 @@ public partial class GameBoard : Control
         }
 
         GetTree().ChangeSceneToFile("res://Scenes/BattleTest.tscn");
+    }
+
+    private void OpenLoadoutPage() => GetTree().ChangeSceneToFile("res://Scenes/LoadoutPage.tscn");
+
+    private void OpenInfoPage(string kind)
+    {
+        RunState.InfoPageKind = kind;
+        GetTree().ChangeSceneToFile("res://Scenes/InfoPage.tscn");
     }
 
     private void UpdateDate()

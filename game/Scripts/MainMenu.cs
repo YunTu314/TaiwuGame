@@ -19,6 +19,9 @@ public partial class MainMenu : Control
         _departureMessage = GetNode<Label>("%DepartureMessage");
 
         _startButton.Pressed += BeginDeparture;
+        Button continueButton = GetNode<Button>("%ContinueButton");
+        continueButton.Disabled = !RunState.HasSave;
+        continueButton.Pressed += ContinueRun;
         GetNode<Button>("%CodexButton").Pressed += OpenCodex;
         GetNode<Button>("%QuitButton").Pressed += () => GetTree().Quit();
         Resized += CenterBackgroundPivot;
@@ -75,11 +78,18 @@ public partial class MainMenu : Control
         showMessage.TweenProperty(_departureMessage, "modulate:a", 1.0f, 0.45);
         await ToSignal(showMessage, Tween.SignalName.Finished);
         await ToSignal(GetTree().CreateTimer(0.7), SceneTreeTimer.SignalName.Timeout);
-        GetTree().ChangeSceneToFile("res://Scenes/GameBoard.tscn");
+        RunState.ResetForNewRun();
+        GetTree().ChangeSceneToFile("res://Scenes/SectSelect.tscn");
     }
 
     private void OpenCodex()
     {
+        RunState.CodexReturnScene = "res://Scenes/MainMenu.tscn";
         GetTree().ChangeSceneToFile("res://Scenes/Codex.tscn");
+    }
+
+    private void ContinueRun()
+    {
+        if (RunState.LoadMonthly()) GetTree().ChangeSceneToFile("res://Scenes/GameBoard.tscn");
     }
 }

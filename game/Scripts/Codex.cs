@@ -73,7 +73,7 @@ public partial class Codex : Control
         }
         else
         {
-            ReturnToMainMenu();
+            ReturnToOrigin();
         }
     }
 
@@ -143,7 +143,7 @@ public partial class Codex : Control
         _primaryList.ItemSelected += SelectPrimaryEntry;
         _searchBox.TextChanged += _ => RefreshCurrentContent();
         GetNode<Button>("%CloseDetailsButton").Pressed += () => _detailsDrawer.Visible = false;
-        GetNode<Button>("%BackButton").Pressed += ReturnToMainMenu;
+        GetNode<Button>("%BackButton").Pressed += ReturnToOrigin;
     }
 
     private void SetCategory(string category)
@@ -986,8 +986,8 @@ public partial class Codex : Control
 
     private static string Escape(string value) => value.Replace("[", "［").Replace("]", "］");
 
-    private void ReturnToMainMenu()
+    private void ReturnToOrigin()
     {
-        GetTree().ChangeSceneToFile("res://Scenes/MainMenu.tscn");
+        GetTree().ChangeSceneToFile(RunState.CodexReturnScene);
     }
 }
