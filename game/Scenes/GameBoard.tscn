@@ -173,7 +173,7 @@ layout_mode = 2
 theme_override_constants/separation = 22
 
 [node name="ArtsPanel" type="PanelContainer" parent="BoardMargin/BoardLayout"]
-custom_minimum_size = Vector2(270, 0)
+custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("Style_panel")
 
@@ -190,13 +190,107 @@ text = "运功体系"
 [node name="ArtsLine" type="HSeparator" parent="BoardMargin/BoardLayout/ArtsPanel/Arts"]
 layout_mode = 2
 
-[node name="ArtsList" type="RichTextLabel" parent="BoardMargin/BoardLayout/ArtsPanel/Arts"]
+[node name="LoadoutHeader" type="HBoxContainer" parent="BoardMargin/BoardLayout/ArtsPanel/Arts"]
 layout_mode = 2
-size_flags_vertical = 3
-theme_override_colors/default_color = Color(0.86, 0.86, 0.81, 1)
-theme_override_font_sizes/normal_font_size = 16
-bbcode_enabled = true
-text = "[color=#a99568]主运内功[/color]\n[font_size=21]☯  静禅功[/font_size]\n\n[color=#a99568]辅运内功[/color]\n＋  ＋  ＋\n\n[color=#e7c164]摧破  3/3[/color]\n少林长拳\n少林伏虎爪\n少林六合棍\n\n[color=#70c9d0]轻灵  1/3[/color]\n穿纵功\n\n[color=#e58c79]护体  0/3[/color]\n＋  ＋  ＋\n\n[color=#c791db]奇窍  1/3[/color]\n卧虎功"
+theme_override_constants/separation = 6
+
+[node name="CapacityLabel" type="Label" parent="BoardMargin/BoardLayout/ArtsPanel/Arts/LoadoutHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.68, 0.84, 0.76, 1)
+theme_override_font_sizes/font_size = 15
+text = "运功格　0 / 12"
+
+[node name="ClearLoadoutButton" type="Button" parent="BoardMargin/BoardLayout/ArtsPanel/Arts/LoadoutHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(54, 28)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.72, 0.7, 0.64, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("Style_action")
+theme_override_styles/hover = SubResource("Style_event_hover")
+text = "清空"
+
+[node name="MainNeigongButton" type="Button" parent="BoardMargin/BoardLayout/ArtsPanel/Arts"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.94, 0.81, 0.5, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.62, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("Style_action")
+theme_override_styles/hover = SubResource("Style_event_hover")
+text = "主运内功\n点击选择"
+alignment = 0
+
+[node name="LoadoutLabel" type="Label" parent="BoardMargin/BoardLayout/ArtsPanel/Arts"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.61, 0.51, 1)
+theme_override_font_sizes/font_size = 13
+text = "搭配功法 · 点击功法位自由更换"
+
+[node name="GongfaSlot1" type="Button" parent="BoardMargin/BoardLayout/ArtsPanel/Arts"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.88, 0.86, 0.78, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("Style_action")
+theme_override_styles/hover = SubResource("Style_event_hover")
+text = "＋ 功法位 1"
+alignment = 0
+
+[node name="GongfaSlot2" type="Button" parent="BoardMargin/BoardLayout/ArtsPanel/Arts"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.88, 0.86, 0.78, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("Style_action")
+theme_override_styles/hover = SubResource("Style_event_hover")
+text = "＋ 功法位 2"
+alignment = 0
+
+[node name="GongfaSlot3" type="Button" parent="BoardMargin/BoardLayout/ArtsPanel/Arts"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.88, 0.86, 0.78, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("Style_action")
+theme_override_styles/hover = SubResource("Style_event_hover")
+text = "＋ 功法位 3"
+alignment = 0
+
+[node name="GongfaSlot4" type="Button" parent="BoardMargin/BoardLayout/ArtsPanel/Arts"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.88, 0.86, 0.78, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("Style_action")
+theme_override_styles/hover = SubResource("Style_event_hover")
+text = "＋ 功法位 4"
+alignment = 0
+
+[node name="GongfaSlot5" type="Button" parent="BoardMargin/BoardLayout/ArtsPanel/Arts"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.88, 0.86, 0.78, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("Style_action")
+theme_override_styles/hover = SubResource("Style_event_hover")
+text = "＋ 功法位 5"
+alignment = 0
 
 [node name="EncounterArea" type="VBoxContainer" parent="BoardMargin/BoardLayout"]
 layout_mode = 2
@@ -239,18 +333,18 @@ theme_override_styles/hover = SubResource("Style_event_hover")
 theme_override_styles/pressed = SubResource("Style_event_hover")
 text = "商\n\n奇遇商人\n\n以银钱交换\n奇物与功法"
 
-[node name="MysteryEvent" type="Button" parent="BoardMargin/BoardLayout/EncounterArea/EventCards"]
+[node name="BattleEvent" type="Button" parent="BoardMargin/BoardLayout/EncounterArea/EventCards"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(170, 225)
 layout_mode = 2
 mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(0.71, 0.82, 0.95, 1)
-theme_override_colors/font_hover_color = Color(0.75, 0.9, 1, 1)
+theme_override_colors/font_color = Color(0.96, 0.48, 0.42, 1)
+theme_override_colors/font_hover_color = Color(1, 0.62, 0.48, 1)
 theme_override_font_sizes/font_size = 19
 theme_override_styles/normal = SubResource("Style_event_normal")
 theme_override_styles/hover = SubResource("Style_event_hover")
 theme_override_styles/pressed = SubResource("Style_event_hover")
-text = "秘\n\n神秘事件\n\n探查未知之地\n承担意外风险"
+text = "战\n\n邪祟拦路\n\n进入自动战斗\n测试功法运转"
 
 [node name="RestEvent" type="Button" parent="BoardMargin/BoardLayout/EncounterArea/EventCards"]
 unique_name_in_owner = true
@@ -425,3 +519,118 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.76, 0.32, 1)
 theme_override_font_sizes/font_size = 17
 text = "银钱 15"
+
+[node name="GongfaSelector" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+z_index = 30
+layout_mode = 1
+anchors_preset = 0
+anchor_left = 0.18
+anchor_top = 0.1
+anchor_right = 0.82
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="Selector" type="VBoxContainer" parent="GongfaSelector"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SelectorTop" type="HBoxContainer" parent="GongfaSelector/Selector"]
+layout_mode = 2
+
+[node name="SelectorTitle" type="Label" parent="GongfaSelector/Selector/SelectorTop"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.94, 0.8, 0.5, 1)
+theme_override_font_sizes/font_size = 24
+text = "配置功法"
+
+[node name="CloseSelectorButton" type="Button" parent="GongfaSelector/Selector/SelectorTop"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(92, 38)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.82, 0.8, 0.73, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("Style_action")
+theme_override_styles/hover = SubResource("Style_event_hover")
+text = "关闭 ×"
+
+[node name="SelectorHint" type="Label" parent="GongfaSelector/Selector"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.71, 0.7, 0.65, 1)
+theme_override_font_sizes/font_size = 14
+text = "选择一门功法。"
+autowrap_mode = 2
+
+[node name="SelectorSearch" type="LineEdit" parent="GongfaSelector/Selector"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.88, 0.8, 1)
+theme_override_colors/font_placeholder_color = Color(0.55, 0.54, 0.49, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("Style_action")
+placeholder_text = "搜索功法名称、门派、类型或效果……"
+clear_button_enabled = true
+
+[node name="SelectorBody" type="HBoxContainer" parent="GongfaSelector/Selector"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="SelectorList" type="ItemList" parent="GongfaSelector/Selector/SelectorBody"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(430, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.84, 0.82, 0.75, 1)
+theme_override_colors/font_selected_color = Color(1, 0.88, 0.58, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/panel = SubResource("Style_action")
+theme_override_styles/focus = SubResource("Style_event_hover")
+
+[node name="SelectorDetails" type="RichTextLabel" parent="GongfaSelector/Selector/SelectorBody"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.85, 0.84, 0.78, 1)
+theme_override_constants/line_separation = 6
+theme_override_font_sizes/normal_font_size = 15
+bbcode_enabled = true
+scroll_active = true
+text = "选择功法查看详情"
+
+[node name="SelectorActions" type="HBoxContainer" parent="GongfaSelector/Selector"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="RemoveButton" type="Button" parent="GongfaSelector/Selector/SelectorActions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.91, 0.58, 0.55, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("Style_action")
+theme_override_styles/hover = SubResource("Style_event_hover")
+text = "卸下此功法"
+
+[node name="EquipButton" type="Button" parent="GongfaSelector/Selector/SelectorActions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.98, 0.84, 0.52, 1)
+theme_override_colors/font_disabled_color = Color(0.45, 0.44, 0.4, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Style_action")
+theme_override_styles/hover = SubResource("Style_event_hover")
+text = "装备所选功法"

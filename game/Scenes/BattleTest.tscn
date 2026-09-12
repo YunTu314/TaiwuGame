@@ -1,0 +1,460 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://Scripts/AutoBattle.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://Assets/Legacy/taiwu/InternalStrength1.png" id="2_background"]
+
+[sub_resource type="StyleBoxFlat" id="Style_panel"]
+bg_color = Color(0.018, 0.022, 0.024, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.56, 0.46, 0.28, 0.62)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxFlat" id="Style_button"]
+bg_color = Color(0.05, 0.058, 0.06, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.48, 0.42, 0.3, 0.76)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="Style_button_hover"]
+bg_color = Color(0.18, 0.135, 0.07, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9, 0.69, 0.3, 0.95)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="Style_bar_bg"]
+bg_color = Color(0.035, 0.04, 0.042, 0.98)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="Style_health_player"]
+bg_color = Color(0.16, 0.72, 0.41, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="Style_health_enemy"]
+bg_color = Color(0.82, 0.24, 0.2, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="BattleTest" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_background")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.008, 0.012, 0.014, 0.77)
+
+[node name="TopBar" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 62.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="Top" type="HBoxContainer" parent="TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="TopBar/Top"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.79, 0.47, 1)
+theme_override_font_sizes/font_size = 25
+text = "试 武 · 邪 祟 拦 路"
+
+[node name="Subtitle" type="Label" parent="TopBar/Top"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.64, 0.65, 0.62, 1)
+theme_override_font_sizes/font_size = 15
+text = "测试规则：内功产气 · 功法读条 · 自动施展"
+vertical_alignment = 1
+
+[node name="ExitBattleButton" type="Button" parent="TopBar/Top"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.82, 0.79, 0.71, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("Style_button")
+theme_override_styles/hover = SubResource("Style_button_hover")
+text = "退出测试"
+
+[node name="ArenaMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 30.0
+offset_top = 76.0
+offset_right = -30.0
+offset_bottom = 396.0
+grow_horizontal = 2
+
+[node name="Arena" type="HBoxContainer" parent="ArenaMargin"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="PlayerPanel" type="PanelContainer" parent="ArenaMargin/Arena"]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="Player" type="VBoxContainer" parent="ArenaMargin/Arena/PlayerPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="PlayerMark" type="Label" parent="ArenaMargin/Arena/PlayerPanel/Player"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.87, 0.76, 0.48, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 74
+text = "行"
+horizontal_alignment = 1
+
+[node name="PlayerName" type="Label" parent="ArenaMargin/Arena/PlayerPanel/Player"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.89, 0.79, 1)
+theme_override_font_sizes/font_size = 19
+text = "门派行走"
+horizontal_alignment = 1
+
+[node name="PlayerHealth" type="ProgressBar" parent="ArenaMargin/Arena/PlayerPanel/Player"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+theme_override_styles/background = SubResource("Style_bar_bg")
+theme_override_styles/fill = SubResource("Style_health_player")
+value = 100.0
+show_percentage = false
+
+[node name="PlayerHealthText" type="Label" parent="ArenaMargin/Arena/PlayerPanel/Player/PlayerHealth"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 13
+text = "300 / 300"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ShieldLabel" type="Label" parent="ArenaMargin/Arena/PlayerPanel/Player"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.46, 0.78, 0.88, 1)
+theme_override_font_sizes/font_size = 14
+text = "护体 0　闪避准备 0"
+horizontal_alignment = 1
+
+[node name="BattleCenter" type="PanelContainer" parent="ArenaMargin/Arena"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="Center" type="VBoxContainer" parent="ArenaMargin/Arena/BattleCenter"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CenterTitle" type="Label" parent="ArenaMargin/Arena/BattleCenter/Center"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.7, 0.58, 1)
+theme_override_font_sizes/font_size = 16
+text = "交 锋 记 录"
+horizontal_alignment = 1
+
+[node name="BattleLog" type="RichTextLabel" parent="ArenaMargin/Arena/BattleCenter/Center"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.78, 0.78, 0.73, 1)
+theme_override_constants/line_separation = 5
+theme_override_font_sizes/normal_font_size = 14
+bbcode_enabled = true
+scroll_active = true
+
+[node name="EnemyPanel" type="PanelContainer" parent="ArenaMargin/Arena"]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="Enemy" type="VBoxContainer" parent="ArenaMargin/Arena/EnemyPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="EnemyMark" type="Label" parent="ArenaMargin/Arena/EnemyPanel/Enemy"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.25, 0.22, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 74
+text = "祟"
+horizontal_alignment = 1
+
+[node name="EnemyName" type="Label" parent="ArenaMargin/Arena/EnemyPanel/Enemy"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.77, 0.73, 1)
+theme_override_font_sizes/font_size = 19
+text = "山魈邪祟"
+horizontal_alignment = 1
+
+[node name="EnemyHealth" type="ProgressBar" parent="ArenaMargin/Arena/EnemyPanel/Enemy"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+theme_override_styles/background = SubResource("Style_bar_bg")
+theme_override_styles/fill = SubResource("Style_health_enemy")
+value = 100.0
+show_percentage = false
+
+[node name="EnemyHealthText" type="Label" parent="ArenaMargin/Arena/EnemyPanel/Enemy/EnemyHealth"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 13
+text = "420 / 420"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EnemyAttackProgress" type="ProgressBar" parent="ArenaMargin/Arena/EnemyPanel/Enemy"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+theme_override_styles/background = SubResource("Style_bar_bg")
+theme_override_styles/fill = SubResource("Style_health_enemy")
+value = 0.0
+show_percentage = false
+
+[node name="EnemyIntent" type="Label" parent="ArenaMargin/Arena/EnemyPanel/Enemy"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.52, 0.47, 1)
+theme_override_font_sizes/font_size = 14
+text = "邪祟扑击 0%"
+horizontal_alignment = 1
+
+[node name="RuntimePanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -610.0
+offset_top = -312.0
+offset_right = 610.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="Runtime" type="VBoxContainer" parent="RuntimePanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="RuntimeHeader" type="HBoxContainer" parent="RuntimePanel/Runtime"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="RuntimeTitle" type="Label" parent="RuntimePanel/Runtime/RuntimeHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9, 0.77, 0.49, 1)
+theme_override_font_sizes/font_size = 18
+text = "功 法 运 转"
+
+[node name="ShieldHeader" type="Label" parent="RuntimePanel/Runtime/RuntimeHeader"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.59, 0.66, 0.67, 1)
+theme_override_font_sizes/font_size = 13
+text = "读条完成但内力不足时，功法将在终点等待"
+
+[node name="InnerRow" type="HBoxContainer" parent="RuntimePanel/Runtime"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="InnerName" type="Label" parent="RuntimePanel/Runtime/InnerRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(218, 42)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.79, 0.45, 1)
+theme_override_font_sizes/font_size = 15
+text = "☯ 主运内功"
+vertical_alignment = 1
+
+[node name="InnerProgress" type="ProgressBar" parent="RuntimePanel/Runtime/InnerRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(310, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("Style_bar_bg")
+theme_override_styles/fill = SubResource("Style_health_player")
+value = 0.0
+show_percentage = false
+
+[node name="InnerStatus" type="Label" parent="RuntimePanel/Runtime/InnerRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(158, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.65, 1)
+theme_override_font_sizes/font_size = 13
+text = "周天运转 3.0 秒"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="QiPanel" type="HBoxContainer" parent="RuntimePanel/Runtime"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="QiLabel" type="Label" parent="RuntimePanel/Runtime/QiPanel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.82, 0.82, 1)
+theme_override_font_sizes/font_size = 14
+text = "内力 0 / 10"
+
+[node name="QiBar" type="ProgressBar" parent="RuntimePanel/Runtime/QiPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/background = SubResource("Style_bar_bg")
+theme_override_styles/fill = SubResource("Style_health_player")
+value = 0.0
+show_percentage = false
+
+[node name="SkillList" type="VBoxContainer" parent="RuntimePanel/Runtime"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 3
+
+[node name="ResultPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+z_index = 25
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -270.0
+offset_top = -145.0
+offset_right = 270.0
+offset_bottom = 145.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="Result" type="VBoxContainer" parent="ResultPanel"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="ResultTitle" type="Label" parent="ResultPanel/Result"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.8, 0.42, 1)
+theme_override_font_sizes/font_size = 31
+text = "荡 平 邪 祟"
+horizontal_alignment = 1
+
+[node name="ResultDescription" type="Label" parent="ResultPanel/Result"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.77, 0.7, 1)
+theme_override_font_sizes/font_size = 15
+text = "功法循环已完成一次实战验证。"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ResultActions" type="HBoxContainer" parent="ResultPanel/Result"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="RetryButton" type="Button" parent="ResultPanel/Result/ResultActions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 46)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.82, 0.8, 0.72, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Style_button")
+theme_override_styles/hover = SubResource("Style_button_hover")
+text = "再次测试"
+
+[node name="ReturnButton" type="Button" parent="ResultPanel/Result/ResultActions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 46)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.98, 0.84, 0.52, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Style_button")
+theme_override_styles/hover = SubResource("Style_button_hover")
+text = "返回江湖"
