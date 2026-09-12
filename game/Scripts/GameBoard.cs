@@ -86,8 +86,7 @@ public partial class GameBoard : Control
 
     private void ConnectSignals()
     {
-        GetNode<Button>("%MerchantEvent").Pressed += () => ResolveEncounter(
-            "你遇见一位云游商人。他掀开箱笼，邀你以十五两银钱换取一门残缺武学。");
+        GetNode<Button>("%MerchantEvent").Pressed += AcquireGongfaEncounter;
         GetNode<Button>("%BattleEvent").Pressed += StartBattle;
         GetNode<Button>("%RestEvent").Pressed += () => ResolveEncounter(
             "你在瀑布旁吐纳静修。旧伤渐愈，下一场战斗开始时获得护体。");
@@ -144,6 +143,8 @@ public partial class GameBoard : Control
         }
 
         RunState.MainNeigongName = Get(main, "name");
+        RunState.AcquiredGongfaNames.Add(RunState.MainNeigongName);
+        RunState.LearnedNeigongNames.Add(RunState.MainNeigongName);
         string sectId = Get(main, "sectId");
         List<JsonObject> defaults = _gongfaCatalog
             .Where(gongfa =>
@@ -157,6 +158,7 @@ public partial class GameBoard : Control
         for (int index = 0; index < defaults.Count; index++)
         {
             RunState.EquippedGongfaNames[index] = Get(defaults[index], "name");
+            RunState.AcquiredGongfaNames.Add(Get(defaults[index], "name"));
         }
 
         RunState.LoadoutInitialized = true;
@@ -216,7 +218,8 @@ public partial class GameBoard : Control
         string query = _selectorSearch.Text.Trim();
         string mainSectId = Get(FindGongfa(RunState.MainNeigongName), "sectId");
         IEnumerable<JsonObject> candidates = _gongfaCatalog.Where(gongfa =>
-            _editingSlot < 0 ? Get(gongfa, "type") == "内功" : Get(gongfa, "type") != "内功");
+            RunState.AcquiredGongfaNames.Contains(Get(gongfa, "name")) &&
+            (_editingSlot < 0 ? Get(gongfa, "type") == "内功" : Get(gongfa, "type") != "内功"));
 
         if (!string.IsNullOrEmpty(query))
         {
@@ -348,6 +351,27 @@ public partial class GameBoard : Control
         _resolving = false;
     }
 
+    private void AcquireGongfaEncounter()
+    {
+        JsonObject? acquired = _gongfaCatalog
+            .Where(gongfa => !RunState.AcquiredGongfaNames.Contains(Get(gongfa, "name")))
+            .OrderBy(gongfa => GradeRank(Get(gongfa, "grade")))
+            .FirstOrDefault();
+        if (acquired is null)
+        {
+            ResolveEncounter("云游商人翻遍箱笼，也找不到你尚未见过的武学。");
+            return;
+        }
+
+        string name = Get(acquired, "name");
+        RunState.AcquiredGongfaNames.Add(name);
+        if (Get(acquired, "type") == "内功")
+        {
+            RunState.LearnedNeigongNames.Add(name);
+        }
+        ResolveEncounter($"云游商人将一册残篇交予你。你获得了功法《{name}》，现在可以在左侧运功体系中装备。 ");
+    }
+
     private void StartBattle()
     {
         if (_resolving)
@@ -355,8 +379,7 @@ public partial class GameBoard : Control
             return;
         }
 
-        RunState.ResetBattlePreparation();
-        GetTree().ChangeSceneToFile("res://Scenes/BattlePreparation.tscn");
+        GetTree().ChangeSceneToFile("res://Scenes/BattleTest.tscn");
     }
 
     private void UpdateDate()

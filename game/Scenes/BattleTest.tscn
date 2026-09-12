@@ -118,7 +118,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.64, 0.65, 0.62, 1)
 theme_override_font_sizes/font_size = 15
-text = "内力储备不可回复 · 战内真气自主增长 · 功法自动施展"
+text = "优先消耗战内内力 · 不足时消耗储备内力 · 功法自动施展"
 vertical_alignment = 1
 
 [node name="ExitBattleButton" type="Button" parent="TopBar/Top"]
@@ -329,7 +329,7 @@ text = "功 法 运 转"
 layout_mode = 2
 theme_override_colors/font_color = Color(0.59, 0.66, 0.67, 1)
 theme_override_font_sizes/font_size = 13
-text = "内力耗尽后功法将在终点等待；内息滞阻会停止真气回复"
+text = "战内内力不足时自动调用储备；两者耗尽后功法等待"
 
 [node name="InnerRow" type="HBoxContainer" parent="RuntimePanel/Runtime"]
 layout_mode = 2
@@ -375,7 +375,7 @@ custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.42, 0.82, 0.82, 1)
 theme_override_font_sizes/font_size = 14
-text = "内力储备 300 / 300"
+text = "储备内力 100 / 100"
 
 [node name="QiBar" type="ProgressBar" parent="RuntimePanel/Runtime/QiPanel"]
 unique_name_in_owner = true
@@ -396,7 +396,7 @@ custom_minimum_size = Vector2(190, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.65, 0.55, 0.92, 1)
 theme_override_font_sizes/font_size = 14
-text = "战内真气 100 / 300"
+text = "战内内力 100 / 300"
 
 [node name="CombatQiBar" type="ProgressBar" parent="RuntimePanel/Runtime/CombatQiPanel"]
 unique_name_in_owner = true

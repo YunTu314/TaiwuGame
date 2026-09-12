@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace TaiwuGame;
 
@@ -12,19 +13,16 @@ public static class RunState
     public static int Year { get; set; } = 1;
     public static int Month { get; set; }
     public static bool LoadoutInitialized { get; set; }
+    public static HashSet<string> AcquiredGongfaNames { get; } = new(StringComparer.Ordinal);
+    public static HashSet<string> LearnedNeigongNames { get; } = new(StringComparer.Ordinal);
 
-    // 战斗准备原型：已学内功共同形成不可在战中补回的内力储备。
-    public static int LearnedNeigongCount { get; set; } = 3;
+    // 已学内功共同形成不可在战中补回的储备内力。
     public static int InnerPowerPerNeigong { get; set; } = 100;
     public static int BaseCombatQi { get; set; } = 100;
-    public static int AttackQiPercent { get; set; } = 50;
-    public static int InternalRatioPercent { get; set; } = 50;
     public static string InnerPowerElement { get; set; } = "混元";
-    public static bool Diagnosed { get; set; }
-    public static bool ConsumedMedicine { get; set; }
-    public static bool RepairedEquipment { get; set; }
 
-    public static int InnerPowerCapacity => LearnedNeigongCount * InnerPowerPerNeigong;
+    public static int LearnedNeigongCount => LearnedNeigongNames.Count;
+    public static int InnerPowerCapacity => Math.Max(1, LearnedNeigongCount) * InnerPowerPerNeigong;
 
     public static void AdvanceMonth()
     {
@@ -43,10 +41,4 @@ public static class RunState
         Array.Fill(EquippedGongfaNames, null);
     }
 
-    public static void ResetBattlePreparation()
-    {
-        Diagnosed = false;
-        ConsumedMedicine = false;
-        RepairedEquipment = false;
-    }
 }

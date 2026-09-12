@@ -66,14 +66,14 @@ public partial class AutoBattle : Control
         InitializeFallbackLoadout();
         BuildLoadout();
         ConnectSignals();
-        _playerMaxHealth = BasePlayerMaxHealth + (RunState.ConsumedMedicine ? 30 : 0);
+        _playerMaxHealth = BasePlayerMaxHealth;
         _playerHealth = _playerMaxHealth;
-        _shield = RunState.RepairedEquipment ? 40 : 0;
+        _shield = 0;
         _innerPower = RunState.InnerPowerCapacity;
         _combatQi = RunState.BaseCombatQi;
-        _disorder = RunState.Diagnosed ? 0 : 15;
+        _disorder = 0;
         UpdateHud();
-        AddLog($"[color=#e1c478]战斗开始。[/color]携带 {_innerPower} 点内力储备，基础真气 {RunState.BaseCombatQi}。", true);
+        AddLog($"[color=#e1c478]战斗开始。[/color]战内内力 {_combatQi:0}，储备内力 {_innerPower}。", true);
     }
 
     public override void _Process(double delta)
@@ -147,6 +147,10 @@ public partial class AutoBattle : Control
     {
         JsonObject? main = FindGongfa(RunState.MainNeigongName)
             ?? _catalog.FirstOrDefault(gongfa => Get(gongfa, "type") == "内功");
+        if (main is not null)
+        {
+            RunState.InnerPowerElement = Get(main, "element", "混元");
+        }
         GetNode<Label>("%InnerName").Text = main is null
             ? "无主运内功"
             : $"☯ {Get(main, "name")} · {Get(main, "element")}";
@@ -192,6 +196,8 @@ public partial class AutoBattle : Control
         }
 
         RunState.MainNeigongName = Get(main, "name");
+        RunState.AcquiredGongfaNames.Add(RunState.MainNeigongName);
+        RunState.LearnedNeigongNames.Add(RunState.MainNeigongName);
         string sectId = Get(main, "sectId");
         List<JsonObject> defaults = _catalog
             .Where(gongfa =>
@@ -204,6 +210,7 @@ public partial class AutoBattle : Control
         for (int index = 0; index < defaults.Count; index++)
         {
             RunState.EquippedGongfaNames[index] = Get(defaults[index], "name");
+            RunState.AcquiredGongfaNames.Add(Get(defaults[index], "name"));
         }
 
         RunState.LoadoutInitialized = true;
@@ -320,14 +327,14 @@ public partial class AutoBattle : Control
                 continue;
             }
 
-            if (_innerPower < skill.QiCost)
+            if (_combatQi + _innerPower < skill.QiCost)
             {
                 skill.StatusLabel.Text = $"等待内力 {skill.QiCost}";
                 skill.StatusLabel.Modulate = new Color(1.0f, 0.7f, 0.34f);
                 continue;
             }
 
-            _innerPower -= skill.QiCost;
+            SpendInnerPower(skill.QiCost);
             CastSkill(skill);
             skill.Progress = 0;
             skill.ProgressBar.Value = 0;
@@ -366,10 +373,8 @@ public partial class AutoBattle : Control
             return;
         }
 
-        float allocationBonus = 0.75f + RunState.AttackQiPercent / 100.0f * 0.5f;
-        float ratioBonus = 0.8f + RunState.InternalRatioPercent / 100.0f * 0.4f;
         float battleQiBonus = 1.0f + Math.Max(0, _combatQi - RunState.BaseCombatQi) / RunState.BaseCombatQi * 0.25f;
-        float damage = (10 + GradePower(Get(skill.Data, "grade")) * 1.7f) * affinity * allocationBonus * ratioBonus * battleQiBonus;
+        float damage = (10 + GradePower(Get(skill.Data, "grade")) * 1.7f) * affinity * battleQiBonus;
         _enemyHealth = Math.Max(0, _enemyHealth - damage);
         AddLog($"[color=#edc465]{name}[/color]命中邪祟，造成 [color=#ff7868]{damage:0} 点伤害[/color]。", true);
         if (_enemyHealth <= 0)
@@ -394,8 +399,7 @@ public partial class AutoBattle : Control
             return;
         }
 
-        float defenseBonus = (100 - RunState.AttackQiPercent) / 100.0f * 0.25f;
-        float incoming = 20.0f * (1.0f - _passiveDamageReduction) * (1.0f - defenseBonus);
+        float incoming = 20.0f * (1.0f - _passiveDamageReduction);
         float absorbed = Math.Min(_shield, incoming);
         _shield -= absorbed;
         float damage = incoming - absorbed;
@@ -419,8 +423,8 @@ public partial class AutoBattle : Control
         _enemyAttackProgress.Value = _enemyCycle * 100.0;
         _playerHealthText.Text = $"{_playerHealth:0} / {_playerMaxHealth:0}";
         _enemyHealthText.Text = $"{_enemyHealth:0} / {EnemyMaxHealth:0}";
-        _qiLabel.Text = $"内力储备 {_innerPower} / {RunState.InnerPowerCapacity}";
-        _combatQiLabel.Text = $"战内真气 {_combatQi:0} / {RunState.BaseCombatQi * 3}";
+        _qiLabel.Text = $"储备内力 {_innerPower} / {RunState.InnerPowerCapacity}";
+        _combatQiLabel.Text = $"战内内力 {_combatQi:0} / {RunState.BaseCombatQi * 3}";
         _disorderLabel.Text = _disorder >= 100 ? "内息紊乱 100 · 滞阻" : $"内息紊乱 {_disorder:0}";
         _shieldLabel.Text = $"护体 {_shield:0}　闪避准备 {_dodgeCharges}";
         _enemyIntent.Text = $"邪祟扑击 {_enemyCycle * 100:0}%";
@@ -466,6 +470,18 @@ public partial class AutoBattle : Control
         if (type == "绝技·奇窍") return 0;
         if (type == "绝技·护体") return 18;
         return 20;
+    }
+
+    private void SpendInnerPower(int amount)
+    {
+        float fromCombat = Math.Min(_combatQi, amount);
+        _combatQi -= fromCombat;
+        int fromReserve = Math.Max(0, amount - (int)fromCombat);
+        if (fromReserve > 0)
+        {
+            _innerPower = Math.Max(0, _innerPower - fromReserve);
+            AddLog($"战内内力不足，额外消耗 [color=#e6a35f]{fromReserve} 点储备内力[/color]。", false);
+        }
     }
 
     private static float ElementAffinity(string innerElement, string skillElement)
