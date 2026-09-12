@@ -24,6 +24,7 @@ public partial class Codex : Control
     private JsonArray _gongfaSects = new();
     private JsonArray _gongfaTypes = new();
     private JsonArray _gongfa = new();
+    private readonly Dictionary<int, JsonObject> _gongfaWiki = new();
     private JsonArray _craftTypes = new();
     private JsonArray _craftBooks = new();
     private JsonArray _itemCategories = new();
@@ -116,6 +117,11 @@ public partial class Codex : Control
         _gongfaSects = GetArray(gongfaRoot, "sects");
         _gongfaTypes = GetArray(gongfaRoot, "types");
         _gongfa = GetArray(gongfaRoot, "entries");
+        JsonObject wikiRoot = LoadRoot("res://Data/wiki/shaolin-gongfa-parameters.json");
+        foreach (JsonObject entry in GetArray(wikiRoot, "entries").OfType<JsonObject>())
+        {
+            if (int.TryParse(Get(entry, "wikiId"), out int wikiId)) _gongfaWiki[wikiId] = entry;
+        }
 
         JsonObject craftRoot = LoadRoot("res://Data/crafts.json");
         _craftTypes = GetArray(craftRoot, "types");
@@ -662,7 +668,7 @@ public partial class Codex : Control
         return text.ToString();
     }
 
-    private static string FormatGongfa(JsonObject entry)
+    private string FormatGongfa(JsonObject entry)
     {
         StringBuilder text = Header(Get(entry, "name"),
             $"{Get(entry, "grade")} {Get(entry, "type")} · {Get(entry, "sectName")} · {Get(entry, "element")}");
@@ -679,6 +685,7 @@ public partial class Codex : Control
         text.AppendLine();
         text.AppendLine(Section("发挥需求"));
         text.AppendLine(FormatObject(entry["requirements"] as JsonObject));
+        AppendWikiParameters(text, entry);
         AppendOptionalSection(text, entry, "specialEffect", "特殊效果");
         text.AppendLine();
         text.AppendLine(Section("正练效果"));
@@ -688,6 +695,54 @@ public partial class Codex : Control
         text.Append(Escape(Get(entry, "reverseEffect", "暂无记录")));
         return text.ToString();
     }
+
+    private void AppendWikiParameters(StringBuilder text, JsonObject entry)
+    {
+        if (!int.TryParse(Get(entry, "wikiId"), out int wikiId) || !_gongfaWiki.TryGetValue(wikiId, out JsonObject? wiki)) return;
+        text.AppendLine();
+        text.AppendLine(Section("灰机 Wiki 校准参数"));
+        text.AppendLine(Pair("校准状态", Get(wiki, "wikiVerified") == "true" ? $"已校准 · {Get(wiki, "wikiVerifiedAt")}" : "待补充校准"));
+        AppendOptional(text, wiki, "training", "修炼路径");
+        AppendOptional(text, wiki, "goneMad", "走火入魔");
+
+        if (wiki["wikiParameters"] is JsonObject sections)
+        {
+            foreach ((string heading, JsonNode? values) in sections)
+            {
+                text.AppendLine($"[color=#84b9aa]{Escape(heading)}[/color]");
+                if (values is JsonArray items)
+                {
+                    foreach (JsonNode? item in items) text.AppendLine($"　· {Escape(item?.ToString() ?? string.Empty)}");
+                }
+            }
+        }
+
+        if (wiki["rawParameters"] is JsonObject raw)
+        {
+            text.AppendLine("[color=#84b9aa]原始配置字段[/color]");
+            foreach ((string key, JsonNode? value) in raw)
+            {
+                text.AppendLine($"　{Pair(RawParameterLabel(key), value?.ToString() ?? string.Empty)}");
+            }
+        }
+
+        string sourceUrl = Get(wiki, "sourceUrl");
+        if (!string.IsNullOrWhiteSpace(sourceUrl)) text.AppendLine($"[url={sourceUrl}]打开灰机 Wiki 功法原页[/url]");
+    }
+
+    private static string RawParameterLabel(string key) => key switch
+    {
+        "Grade" => "原始品级", "GridCost" => "占格", "BookId" => "秘籍编号",
+        "CanObtainByAdventure" => "可由奇遇获得", "IsNonPublic" => "不传之秘", "OrderIdInSect" => "门派排序",
+        "DirectEffectID" => "正练效果编号", "ReverseEffectID" => "逆练效果编号", "PracticeType" => "修炼类型",
+        "SkillBreakPlateId" => "突破盘编号", "BreakStart" => "修炼起点", "BreakEnd" => "修炼终点",
+        "GoneMadInnerInjury" => "走火入魔为内伤", "GoneMadInjuredPart" => "走火受伤部位", "GoneMadInjuryValue" => "走火伤势",
+        "GoneMadQiDisorder" => "内息紊乱", "TotalObtainableNeili" => "内力累计上限", "ObtainedNeiliPerLoop" => "每周天内力",
+        "PrepareTotalProgress" => "施展进度", "MobilityCost" => "移动力消耗", "BreathStanceTotalCost" => "提气架势总消耗",
+        "BaseInnerRatio" => "基础内伤比例", "InnerRatioChangeRange" => "内外功比例调整", "Penetrate" => "破体破气",
+        "DistanceAdditionWhenCast" => "攻击距离", "TotalHit" => "总命中", "PerHitDamageRateDistribution" => "每段伤害分布",
+        _ => key,
+    };
 
     private static string FormatCraftBook(JsonObject entry)
     {

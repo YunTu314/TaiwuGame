@@ -1,0 +1,2079 @@
+{
+  "source": "太吾绘卷灰机 Wiki 当前版功法详情与 Data:CombatSkill 原始参数",
+  "scope": "少林派",
+  "verifiedAt": "2026-09-12",
+  "entries": [
+    {
+      "wikiId": 0,
+      "name": "静禅功",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E9%9D%99%E7%A6%85%E5%8A%9F",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 1,
+      "requirements": {
+        "定力": 75,
+        "悟性": 25,
+        "内功造诣": 100,
+        "佛学造诣": 100
+      },
+      "training": "十二正经（颅息穴→耳门穴）",
+      "goneMad": "内伤1（头颈） 内息紊乱10",
+      "wikiParameters": {
+        "功法栏位": [
+          "轻灵×1",
+          "奇窍×1",
+          "万用×1"
+        ],
+        "周天运转": [
+          "获得内力：12每个周天 / 90最多累计",
+          "周天真气的修炼经验",
+          "摧破：0-6",
+          "轻灵：6-12",
+          "护体：0-6",
+          "奇窍：6-12",
+          "周天策略：气沉丹田"
+        ],
+        "真气属性": [
+          "幻毒抵抗：1",
+          "以上仅为参数数据，游戏内具体效果公式还有待挖掘"
+        ]
+      },
+      "rawParameters": {
+        "Grade": 0,
+        "GridCost": 1,
+        "BookId": 144,
+        "CanObtainByAdventure": "true",
+        "IsNonPublic": "false",
+        "OrderIdInSect": 0,
+        "DirectEffectID": 0,
+        "ReverseEffectID": 726,
+        "PracticeType": 0,
+        "SkillBreakPlateId": 0,
+        "BreakStart": "颅息穴",
+        "BreakEnd": "耳门穴",
+        "GoneMadInnerInjury": "true",
+        "GoneMadInjuredPart": 2,
+        "GoneMadInjuryValue": 1,
+        "GoneMadQiDisorder": 100,
+        "TotalObtainableNeili": 90,
+        "ObtainedNeiliPerLoop": 12,
+        "DistanceAdditionWhenCast": 0,
+        "TotalHit": 0,
+        "PerHitDamageRateDistribution": "0, 0, 0, 0"
+      }
+    },
+    {
+      "wikiId": 1,
+      "name": "罗汉功",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E7%BD%97%E6%B1%89%E5%8A%9F",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 1,
+      "requirements": {
+        "定力": 80,
+        "体质": 35,
+        "内功造诣": 150,
+        "佛学造诣": 150
+      },
+      "training": "肉身筋骨（巨骨→头角）",
+      "goneMad": "外伤1（头颈、胸背） 内息紊乱15",
+      "wikiParameters": {
+        "功法栏位": [
+          "摧破×1",
+          "护体×2"
+        ],
+        "周天运转": [
+          "获得内力：24每个周天 / 180最多累计",
+          "转换内力每个周天：1（紫霞→金刚）",
+          "周天真气的修炼经验",
+          "摧破：6",
+          "轻灵：0",
+          "护体：12",
+          "奇窍：0",
+          "周天策略：天人感应"
+        ],
+        "真气属性": [
+          "御体：1",
+          "以上仅为参数数据，游戏内具体效果公式还有待挖掘"
+        ]
+      },
+      "rawParameters": {
+        "Grade": 1,
+        "GridCost": 1,
+        "BookId": 145,
+        "CanObtainByAdventure": "true",
+        "IsNonPublic": "false",
+        "OrderIdInSect": 1,
+        "DirectEffectID": 1,
+        "ReverseEffectID": 727,
+        "PracticeType": 2,
+        "SkillBreakPlateId": 1,
+        "BreakStart": "巨骨",
+        "BreakEnd": "头角",
+        "GoneMadInnerInjury": "false",
+        "GoneMadInjuredPart": "2, 0",
+        "GoneMadInjuryValue": 1,
+        "GoneMadQiDisorder": 150,
+        "TotalObtainableNeili": 180,
+        "ObtainedNeiliPerLoop": 24,
+        "TotalHit": 0,
+        "PerHitDamageRateDistribution": "0, 0, 0, 0"
+      }
+    },
+    {
+      "wikiId": 2,
+      "name": "心意气混元功",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%BF%83%E6%84%8F%E6%B0%94%E6%B7%B7%E5%85%83%E5%8A%9F",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 1,
+      "requirements": {
+        "定力": 70,
+        "根骨": 30,
+        "悟性": 30,
+        "内功造诣": 200,
+        "佛学造诣": 200
+      },
+      "training": "十二正经（会阳穴→承光穴）",
+      "goneMad": "内伤1（头颈、胸背、腰腹） 内息紊乱20",
+      "wikiParameters": {
+        "功法栏位": [
+          "轻灵×2",
+          "护体×1"
+        ],
+        "周天运转": [
+          "获得内力：36每个周天 / 270最多累计",
+          "转换内力每个周天：1（紫霞→金刚）",
+          "周天真气的修炼经验",
+          "摧破：0",
+          "轻灵：12",
+          "护体：6",
+          "奇窍：0",
+          "周天策略：返本归元"
+        ],
+        "真气属性": [
+          "御气：1",
+          "以上仅为参数数据，游戏内具体效果公式还有待挖掘"
+        ]
+      },
+      "rawParameters": {
+        "Grade": 2,
+        "GridCost": 1,
+        "BookId": 146,
+        "CanObtainByAdventure": "true",
+        "IsNonPublic": "false",
+        "OrderIdInSect": 2,
+        "DirectEffectID": 2,
+        "ReverseEffectID": 728,
+        "PracticeType": 0,
+        "SkillBreakPlateId": 2,
+        "BreakStart": "会阳穴",
+        "BreakEnd": "承光穴",
+        "GoneMadInnerInjury": "true",
+        "GoneMadInjuredPart": "2, 0, 1",
+        "GoneMadInjuryValue": 1,
+        "GoneMadQiDisorder": 200,
+        "TotalObtainableNeili": 270,
+        "ObtainedNeiliPerLoop": 36,
+        "PrepareTotalProgress": 0,
+        "MobilityCost": 0,
+        "BreathStanceTotalCost": 0,
+        "BaseInnerRatio": 100,
+        "InnerRatioChangeRange": 25,
+        "Penetrate": 0,
+        "DistanceAdditionWhenCast": 0,
+        "TotalHit": 0,
+        "PerHitDamageRateDistribution": "0, 0, 0, 0"
+      }
+    },
+    {
+      "wikiId": 3,
+      "name": "无色禅功",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E6%97%A0%E8%89%B2%E7%A6%85%E5%8A%9F",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 2,
+      "requirements": {
+        "定力": 100,
+        "悟性": 45,
+        "内功造诣": 250,
+        "佛学造诣": 250
+      },
+      "training": "十二正经（玉枕穴→迎香穴）",
+      "goneMad": "内伤2（头颈） 内息紊乱25",
+      "wikiParameters": {
+        "功法栏位": [
+          "轻灵×2",
+          "护体×3",
+          "奇窍×1"
+        ],
+        "周天运转": [
+          "获得内力：48每个周天 / 360最多累计",
+          "周天真气的修炼经验",
+          "摧破：0",
+          "轻灵：12",
+          "护体：18",
+          "奇窍：6",
+          "周天策略：通经达脉"
+        ],
+        "真气属性": [
+          "动心：1",
+          "守心：2",
+          "以上仅为参数数据，游戏内具体效果公式还有待挖掘"
+        ]
+      },
+      "rawParameters": {
+        "Grade": 3,
+        "GridCost": 2,
+        "BookId": 147,
+        "CanObtainByAdventure": "true",
+        "IsNonPublic": "false",
+        "OrderIdInSect": 3,
+        "DirectEffectID": 3,
+        "ReverseEffectID": 729,
+        "PracticeType": 0,
+        "SkillBreakPlateId": 3,
+        "BreakStart": "玉枕穴",
+        "BreakEnd": "迎香穴",
+        "GoneMadInnerInjury": "true",
+        "GoneMadInjuredPart": 2,
+        "GoneMadInjuryValue": 2,
+        "GoneMadQiDisorder": 250,
+        "TotalObtainableNeili": 360,
+        "BaseInnerRatio": 100,
+        "InnerRatioChangeRange": 25,
+        "Penetrate": 0,
+        "DistanceAdditionWhenCast": 0,
+        "TotalHit": 0,
+        "PerHitDamageRateDistribution": "0, 0, 0, 0"
+      }
+    },
+    {
+      "wikiId": 4,
+      "name": "菩提心修法",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E8%8F%A9%E6%8F%90%E5%BF%83%E4%BF%AE%E6%B3%95",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 2,
+      "requirements": {
+        "定力": 110,
+        "悟性": 50,
+        "内功造诣": 300,
+        "佛学造诣": 300
+      },
+      "rawParameters": {
+        "Grade": 4,
+        "GridCost": 2,
+        "BookId": 148,
+        "CanObtainByAdventure": "true",
+        "IsNonPublic": "false",
+        "OrderIdInSect": 4,
+        "DirectEffectID": 4,
+        "ReverseEffectID": 730,
+        "PracticeType": 1,
+        "SkillBreakPlateId": 4,
+        "BreakStart": "百会穴",
+        "BreakEnd": "上星穴",
+        "GoneMadInnerInjury": "true",
+        "GoneMadInjuredPart": 2,
+        "GoneMadInjuryValue": 2,
+        "GoneMadQiDisorder": 300,
+        "TotalObtainableNeili": 450,
+        "ObtainedNeiliPerLoop": 60,
+        "PrepareTotalProgress": 0,
+        "MobilityCost": 0,
+        "BreathStanceTotalCost": 0,
+        "BaseInnerRatio": 100,
+        "InnerRatioChangeRange": 25,
+        "Penetrate": 0,
+        "DistanceAdditionWhenCast": 0,
+        "TotalHit": 0,
+        "PerHitDamageRateDistribution": "0, 0, 0, 0"
+      }
+    },
+    {
+      "wikiId": 5,
+      "name": "杂阿含经",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E6%9D%82%E9%98%BF%E5%90%AB%E7%BB%8F",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 2,
+      "requirements": {
+        "定力": 85,
+        "根骨": 35,
+        "悟性": 55,
+        "内功造诣": 350,
+        "佛学造诣": 350
+      },
+      "training": "奇经八脉（附阳穴→地仓穴）",
+      "goneMad": "内伤2（头颈、胸背、腰腹、左臂、右臂、左腿、右腿） 内息紊乱35",
+      "wikiParameters": {
+        "功法栏位": [
+          "摧破×2",
+          "奇窍×2",
+          "万用×2"
+        ],
+        "周天运转": [
+          "获得内力：72每个周天 / 540最多累计",
+          "转换内力每个周天：2（紫霞→金刚）",
+          "周天真气的修炼经验",
+          "摧破：12-24",
+          "轻灵：0-12",
+          "护体：0-12",
+          "奇窍：12-24",
+          "周天策略：五气调营"
+        ],
+        "真气属性": [
+          "移动速度：1",
+          "步伐稳健：1",
+          "郁毒抵抗：1",
+          "以上仅为参数数据，游戏内具体效果公式还有待挖掘"
+        ]
+      },
+      "rawParameters": {
+        "Grade": 5,
+        "GridCost": 2,
+        "BookId": 149,
+        "CanObtainByAdventure": "true",
+        "IsNonPublic": "false",
+        "OrderIdInSect": 5,
+        "DirectEffectID": 5,
+        "ReverseEffectID": 731,
+        "PracticeType": 1,
+        "SkillBreakPlateId": 5,
+        "BreakStart": "附阳穴",
+        "BreakEnd": "地仓穴",
+        "GoneMadInnerInjury": "true",
+        "GoneMadInjuredPart": "2, 0, 1, 3, 4, 5, 6",
+        "GoneMadInjuryValue": 2,
+        "GoneMadQiDisorder": 350,
+        "TotalObtainableNeili": 540,
+        "InnerRatioChangeRange": 25,
+        "Penetrate": 0,
+        "DistanceAdditionWhenCast": 0,
+        "TotalHit": 0,
+        "PerHitDamageRateDistribution": "0, 0, 0, 0"
+      }
+    },
+    {
+      "wikiId": 6,
+      "name": "阿罗汉神功",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E9%98%BF%E7%BD%97%E6%B1%89%E7%A5%9E%E5%8A%9F",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 3,
+      "requirements": {
+        "定力": 60,
+        "体质": 130,
+        "内功造诣": 400,
+        "佛学造诣": 400
+      },
+      "training": "肉身筋骨（下横→天柱）",
+      "goneMad": "外伤3（头颈、胸背、腰腹） 内息紊乱40",
+      "wikiParameters": {
+        "功法栏位": [
+          "摧破×3",
+          "护体×3",
+          "奇窍×3"
+        ],
+        "周天运转": [
+          "获得内力：84每个周天 / 630最多累计",
+          "转换内力每个周天：3（紫霞→金刚）",
+          "周天真气的修炼经验",
+          "摧破：18",
+          "轻灵：0",
+          "护体：18",
+          "奇窍：18",
+          "周天策略：洗筋伐髓"
+        ],
+        "真气属性": [
+          "力道：2",
+          "精妙：2",
+          "迅疾：2",
+          "以上仅为参数数据，游戏内具体效果公式还有待挖掘"
+        ]
+      },
+      "rawParameters": {
+        "Grade": 6,
+        "GridCost": 3,
+        "BookId": 150,
+        "CanObtainByAdventure": "true",
+        "IsNonPublic": "false",
+        "OrderIdInSect": 6,
+        "DirectEffectID": 6,
+        "ReverseEffectID": 732,
+        "PracticeType": 2,
+        "SkillBreakPlateId": 6,
+        "BreakStart": "下横",
+        "BreakEnd": "天柱",
+        "GoneMadInnerInjury": "false",
+        "GoneMadInjuredPart": "2, 0, 1",
+        "GoneMadInjuryValue": 3,
+        "GoneMadQiDisorder": 400,
+        "TotalObtainableNeili": 630,
+        "ObtainedNeiliPerLoop": 84,
+        "Penetrate": 0,
+        "DistanceAdditionWhenCast": 0,
+        "TotalHit": 0,
+        "PerHitDamageRateDistribution": "0, 0, 0, 0"
+      }
+    },
+    {
+      "wikiId": 7,
+      "name": "易筋经",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E6%98%93%E7%AD%8B%E7%BB%8F",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "requirements": {
+        "定力": 95,
+        "体质": 110,
+        "内功造诣": 450,
+        "佛学造诣": 450
+      },
+      "wikiParameters": {
+        "真气属性": [
+          "破体：2",
+          "御体：2",
+          "架势恢复：1",
+          "以上仅为参数数据，游戏内具体效果公式还有待挖掘"
+        ]
+      },
+      "gridSize": 3,
+      "rawParameters": {
+        "Grade": 7,
+        "GridCost": 3,
+        "BookId": 151,
+        "CanObtainByAdventure": "true",
+        "IsNonPublic": "false",
+        "OrderIdInSect": 7,
+        "DirectEffectID": 7,
+        "ReverseEffectID": 733,
+        "PracticeType": 2,
+        "SkillBreakPlateId": 7,
+        "BreakStart": "绝骨",
+        "BreakEnd": "印堂",
+        "GoneMadInnerInjury": "false",
+        "GoneMadInjuredPart": "2, 0, 1, 3, 4, 5, 6",
+        "GoneMadInjuryValue": 3,
+        "GoneMadQiDisorder": 450,
+        "TotalObtainableNeili": 720,
+        "ObtainedNeiliPerLoop": 96,
+        "PrepareTotalProgress": 0,
+        "MobilityCost": 0,
+        "BreathStanceTotalCost": 0,
+        "BaseInnerRatio": 60,
+        "InnerRatioChangeRange": 25,
+        "Penetrate": 0,
+        "DistanceAdditionWhenCast": 0,
+        "TotalHit": 0,
+        "PerHitDamageRateDistribution": "0, 0, 0, 0"
+      }
+    },
+    {
+      "wikiId": 8,
+      "name": "洗髓经",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E6%B4%97%E9%AB%93%E7%BB%8F",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 3,
+      "requirements": {
+        "定力": 110,
+        "根骨": 110,
+        "内功造诣": 500,
+        "佛学造诣": 500
+      },
+      "training": "奇经八脉（腰俞穴→神庭穴）",
+      "goneMad": "内伤3（头颈、胸背、腰腹） 内息紊乱50",
+      "wikiParameters": {
+        "功法栏位": [
+          "摧破×2",
+          "轻灵×2",
+          "奇窍×3",
+          "万用×2"
+        ],
+        "周天运转": [
+          "获得内力：108每个周天 / 810最多累计",
+          "周天真气的修炼经验",
+          "摧破：6-24",
+          "轻灵：12-30",
+          "护体：0-18",
+          "奇窍：18-36",
+          "周天策略：真力澎湃"
+        ],
+        "真气属性": [
+          "破气：2",
+          "御气：2",
+          "提气恢复：1",
+          "以上仅为参数数据，游戏内具体效果公式还有待挖掘"
+        ]
+      }
+    },
+    {
+      "wikiId": 106,
+      "name": "穿纵功",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E7%A9%BF%E7%BA%B5%E5%8A%9F",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 1,
+      "requirements": {
+        "灵敏": 25,
+        "定力": 75,
+        "身法造诣": 100,
+        "佛学造诣": 100
+      },
+      "training": "肉身筋骨（腓肠→脚心）",
+      "goneMad": "外伤1（左腿、右腿） 内息紊乱10",
+      "wikiParameters": {
+        "施展需求": [
+          "施展时间：4000（0.7 4000 / (60 + 施展速度[100] × 0.3) / 60秒）",
+          "移动消耗：15%",
+          "可用部位：单腿"
+        ],
+        "施展效果": [
+          "移动速度：+40",
+          "移动间隔缩短：-50",
+          "脚力持续消耗：0.03%",
+          "脚力移动消耗：0.06%"
+        ]
+      }
+    },
+    {
+      "wikiId": 107,
+      "name": "壁虎游墙功",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%A3%81%E8%99%8E%E6%B8%B8%E5%A2%99%E5%8A%9F",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 1,
+      "requirements": {
+        "灵敏": 30,
+        "定力": 85,
+        "身法造诣": 150,
+        "佛学造诣": 150
+      },
+      "training": "肉身筋骨（小腹→足踵）",
+      "goneMad": "外伤1（腰腹、左腿、右腿） 内息紊乱15",
+      "wikiParameters": {
+        "施展需求": [
+          "施展时间：6000（1.1 6000 / (60 + 施展速度[100] × 0.3) / 60秒）",
+          "移动消耗：15%",
+          "可用部位：单腿"
+        ],
+        "施展效果": [
+          "移动速度：+50",
+          "移动间隔缩短：-50",
+          "脚力持续消耗：0.03%",
+          "脚力移动消耗：0.06%"
+        ]
+      }
+    },
+    {
+      "wikiId": 108,
+      "name": "轻身术",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E8%BD%BB%E8%BA%AB%E6%9C%AF",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 1,
+      "training": "十二正经（气冲穴→解溪穴）",
+      "goneMad": "内伤1（腰腹、左腿、右腿） 内息紊乱20",
+      "wikiParameters": {
+        "施展需求": [
+          "施展时间：4000（0.7 4000 / (60 + 施展速度[100] × 0.3) / 60秒）",
+          "移动消耗：25%",
+          "可用部位：单腿"
+        ],
+        "施展效果": [
+          "移动速度：+30",
+          "脚力持续消耗：0.06%",
+          "脚力移动消耗：2.33%",
+          "最大跳跃距离：1.0"
+        ]
+      },
+      "requirements": {
+        "灵敏": 35,
+        "定力": 95,
+        "身法造诣": 200,
+        "佛学造诣": 200
+      },
+      "rawParameters": {
+        "Grade": 2,
+        "GridCost": 1,
+        "BookId": 252,
+        "CanObtainByAdventure": "true",
+        "IsNonPublic": "false",
+        "OrderIdInSect": 11,
+        "DirectEffectID": 229,
+        "ReverseEffectID": 955,
+        "PracticeType": 0,
+        "SkillBreakPlateId": 2,
+        "BreakStart": "气冲穴",
+        "BreakEnd": "解溪穴",
+        "GoneMadInnerInjury": "true",
+        "GoneMadInjuredPart": "1, 5, 6",
+        "GoneMadInjuryValue": 1,
+        "GoneMadQiDisorder": 200,
+        "TotalObtainableNeili": 0,
+        "ObtainedNeiliPerLoop": 0,
+        "PrepareTotalProgress": 4000,
+        "MobilityCost": 25,
+        "BreathStanceTotalCost": 0,
+        "BaseInnerRatio": 50,
+        "InnerRatioChangeRange": 25,
+        "Penetrate": 0,
+        "DistanceAdditionWhenCast": 0,
+        "TotalHit": 0,
+        "PerHitDamageRateDistribution": "0, 0, 0, 0"
+      }
+    },
+    {
+      "wikiId": 109,
+      "name": "大翻腾术",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%A4%A7%E7%BF%BB%E8%85%BE%E6%9C%AF",
+      "wikiVerified": false,
+      "wikiVerifiedAt": "2026-09-12"
+    },
+    {
+      "wikiId": 110,
+      "name": "九图六座像",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E4%B9%9D%E5%9B%BE%E5%85%AD%E5%BA%A7%E5%83%8F",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 2,
+      "requirements": {
+        "定力": 160,
+        "身法造诣": 300,
+        "佛学造诣": 300
+      },
+      "training": "技巧法门（静坐→无相）",
+      "goneMad": "内伤2（胸背、腰腹、头颈、左臂、右臂、左腿、右腿） 内息紊乱30",
+      "wikiParameters": {
+        "施展需求": [
+          "施展时间：8000（1.5 8000 / (60 + 施展速度[100] × 0.3) / 60秒）",
+          "移动消耗：15%",
+          "可用部位：单腿"
+        ],
+        "施展效果": [
+          "力道：+800",
+          "精妙：+800",
+          "移动间隔缩短：-25",
+          "脚力持续消耗：0.03%",
+          "脚力移动消耗：0.03%"
+        ]
+      }
+    },
+    {
+      "wikiId": 111,
+      "name": "一苇渡江",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E4%B8%80%E8%8B%87%E6%B8%A1%E6%B1%9F",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 2,
+      "requirements": {
+        "灵敏": 50,
+        "定力": 125,
+        "身法造诣": 350,
+        "佛学造诣": 350
+      },
+      "training": "奇经八脉（申脉穴→承扶穴）",
+      "goneMad": "内伤2（腰腹、左腿、右腿） 内息紊乱35",
+      "wikiParameters": {
+        "施展需求": [
+          "施展时间：8000（1.5 8000 / (60 + 施展速度[100] × 0.3) / 60秒）",
+          "移动消耗：20%",
+          "可用部位：单腿"
+        ],
+        "施展效果": [
+          "移动速度：+90",
+          "移动间隔缩短：-50",
+          "脚力持续消耗：0.03%",
+          "脚力移动消耗：0.06%"
+        ]
+      }
+    },
+    {
+      "wikiId": 201,
+      "name": "卧虎功",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%8D%A7%E8%99%8E%E5%8A%9F",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 1,
+      "requirements": {
+        "定力": 50,
+        "体质": 50,
+        "绝技造诣": 100,
+        "佛学造诣": 100
+      },
+      "training": "肉身筋骨（臂岐→股岐）",
+      "goneMad": "外伤1（胸背、腰腹、左臂、右臂、左腿、右腿） 内息紊乱10",
+      "rawParameters": {
+        "Grade": 0,
+        "GridCost": 1,
+        "BookId": 345,
+        "CanObtainByAdventure": "true",
+        "IsNonPublic": "false",
+        "OrderIdInSect": 15,
+        "DirectEffectID": 107,
+        "ReverseEffectID": 833,
+        "PracticeType": 2,
+        "SkillBreakPlateId": 0,
+        "BreakStart": "臂岐",
+        "BreakEnd": "股岐",
+        "GoneMadInnerInjury": "false",
+        "GoneMadInjuredPart": "0, 1, 3, 4, 5, 6",
+        "GoneMadInjuryValue": 1,
+        "GoneMadQiDisorder": 100,
+        "TotalObtainableNeili": 0,
+        "InnerRatioChangeRange": 25,
+        "Penetrate": 0,
+        "DistanceAdditionWhenCast": 0,
+        "TotalHit": 0,
+        "PerHitDamageRateDistribution": "0, 0, 0, 0"
+      }
+    },
+    {
+      "wikiId": 202,
+      "name": "沾衣十八跌",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E6%B2%BE%E8%A1%A3%E5%8D%81%E5%85%AB%E8%B7%8C",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 1,
+      "requirements": {
+        "灵敏": 40,
+        "定力": 75,
+        "绝技造诣": 150,
+        "佛学造诣": 150
+      },
+      "training": "技巧法门（闪转腾挪→乘势而发）",
+      "goneMad": "外伤1（胸背、腰腹、左臂、右臂、左腿、右腿） 内息紊乱15",
+      "wikiParameters": {
+        "施展需求": [
+          "施展时间：3000（0.6 3000 / (60 + 施展速度[100] × 0.3) / 60秒）",
+          "气势消耗：架势28%※气势12%"
+        ],
+        "施展效果": [
+          "拆招：+150",
+          "闪避：+150",
+          "反击威力：150%",
+          "持续时间：10.0秒"
+        ]
+      },
+      "rawParameters": {
+        "Grade": 1,
+        "GridCost": 1,
+        "BookId": 346,
+        "CanObtainByAdventure": "true",
+        "IsNonPublic": "false",
+        "OrderIdInSect": 16,
+        "DirectEffectID": 108,
+        "ReverseEffectID": 834,
+        "PracticeType": 8,
+        "SkillBreakPlateId": 1,
+        "BreakStart": "闪转腾挪",
+        "BreakEnd": "乘势而发",
+        "GoneMadInnerInjury": "false",
+        "GoneMadInjuredPart": "0, 1, 3, 4, 5, 6",
+        "GoneMadInjuryValue": 1,
+        "GoneMadQiDisorder": 150,
+        "TotalObtainableNeili": 0
+      }
+    },
+    {
+      "wikiId": 203,
+      "name": "千斤坠",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%8D%83%E6%96%A4%E5%9D%A0",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 1,
+      "requirements": {
+        "膂力": 75,
+        "定力": 55,
+        "绝技造诣": 200,
+        "佛学造诣": 200
+      },
+      "training": "肉身筋骨（腰髁→髀枢）",
+      "goneMad": "外伤1（腰腹） 内息紊乱20",
+      "wikiParameters": {
+        "施展需求": [
+          "施展时间：4500（0.8 4500 / (60 + 施展速度[100] × 0.3) / 60秒）",
+          "气势消耗：架势35%※气势0%"
+        ],
+        "施展效果": [
+          "卸力：+300",
+          "持续时间：5.0秒"
+        ]
+      }
+    },
+    {
+      "wikiId": 204,
+      "name": "遍体铜人法",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E9%81%8D%E4%BD%93%E9%93%9C%E4%BA%BA%E6%B3%95",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 2,
+      "requirements": {
+        "膂力": 35,
+        "定力": 60,
+        "体质": 50,
+        "绝技造诣": 250,
+        "佛学造诣": 250
+      },
+      "training": "肉身筋骨（腓肠→天庭）",
+      "goneMad": "外伤2（胸背、腰腹、头颈、左臂、右臂、左腿、右腿） 内息紊乱25",
+      "rawParameters": {
+        "Grade": 3,
+        "GridCost": 2,
+        "BookId": 348,
+        "CanObtainByAdventure": "true",
+        "IsNonPublic": "false",
+        "OrderIdInSect": 18,
+        "DirectEffectID": 110,
+        "ReverseEffectID": 836,
+        "PracticeType": 2,
+        "SkillBreakPlateId": 3,
+        "BreakStart": "腓肠",
+        "BreakEnd": "天庭",
+        "GoneMadInnerInjury": "false",
+        "GoneMadInjuredPart": "0, 1, 2, 3, 4, 5, 6",
+        "GoneMadInjuryValue": 2,
+        "GoneMadQiDisorder": 250,
+        "TotalObtainableNeili": 0,
+        "ObtainedNeiliPerLoop": 0,
+        "PrepareTotalProgress": 0,
+        "MobilityCost": 0,
+        "BreathStanceTotalCost": 0,
+        "BaseInnerRatio": 0,
+        "InnerRatioChangeRange": 25,
+        "Penetrate": 0,
+        "DistanceAdditionWhenCast": 0,
+        "TotalHit": 0,
+        "PerHitDamageRateDistribution": "0, 0, 0, 0"
+      }
+    },
+    {
+      "wikiId": 205,
+      "name": "金钟罩",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E9%87%91%E9%92%9F%E7%BD%A9",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 2,
+      "requirements": {
+        "定力": 65,
+        "体质": 95,
+        "绝技造诣": 300,
+        "佛学造诣": 300
+      },
+      "training": "肉身筋骨（下横→上横）",
+      "goneMad": "外伤2（胸背、腰腹） 内息紊乱30",
+      "wikiParameters": {
+        "施展需求": [
+          "施展时间：6000（1.1 6000 / (60 + 施展速度[100] × 0.3) / 60秒）",
+          "气势消耗：架势31.5%※气势13.5%"
+        ],
+        "施展效果": [
+          "御体：150",
+          "御气：150",
+          "反震外伤：15%",
+          "反震内伤：15%",
+          "反震范围：2~5.0",
+          "持续时间：15.0秒"
+        ]
+      },
+      "rawParameters": {
+        "Grade": 4,
+        "GridCost": 2,
+        "BookId": 349,
+        "CanObtainByAdventure": "true",
+        "IsNonPublic": "false",
+        "OrderIdInSect": 19,
+        "DirectEffectID": 111,
+        "ReverseEffectID": 837,
+        "PracticeType": 2,
+        "SkillBreakPlateId": 4,
+        "BreakStart": "下横",
+        "BreakEnd": "上横",
+        "GoneMadInnerInjury": "false",
+        "GoneMadInjuredPart": "0, 1",
+        "GoneMadInjuryValue": 2,
+        "GoneMadQiDisorder": 300,
+        "TotalObtainableNeili": 0,
+        "ObtainedNeiliPerLoop": 0,
+        "Penetrate": 0,
+        "DistanceAdditionWhenCast": 0,
+        "TotalHit": 0,
+        "PerHitDamageRateDistribution": "0, 0, 0, 0"
+      }
+    },
+    {
+      "wikiId": 206,
+      "name": "小罗汉棍阵",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%B0%8F%E7%BD%97%E6%B1%89%E6%A3%8D%E9%98%B5",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 2,
+      "requirements": {
+        "膂力": 50,
+        "定力": 70,
+        "体质": 55,
+        "绝技造诣": 350,
+        "佛学造诣": 350
+      },
+      "training": "技巧法门（方圆不乱→凝重如山） 走火入魔：外伤2（胸背、腰腹、头颈、左臂、右臂、左腿、右腿） 内息紊乱35"
+    },
+    {
+      "wikiId": 207,
+      "name": "佛门狮子吼",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E4%BD%9B%E9%97%A8%E7%8B%AE%E5%AD%90%E5%90%BC",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 3,
+      "requirements": {
+        "膂力": 115,
+        "定力": 75,
+        "绝技造诣": 400,
+        "佛学造诣": 400
+      },
+      "training": "奇经八脉（天鼎穴→地仓穴）",
+      "goneMad": "内伤3（头颈） 内息紊乱40",
+      "rawParameters": {
+        "Grade": 6,
+        "GridCost": 3,
+        "BookId": 351,
+        "CanObtainByAdventure": "true",
+        "IsNonPublic": "false",
+        "OrderIdInSect": 21,
+        "DirectEffectID": 113,
+        "ReverseEffectID": 839,
+        "PracticeType": 1,
+        "SkillBreakPlateId": 6,
+        "BreakStart": "天鼎穴",
+        "BreakEnd": "地仓穴",
+        "GoneMadInnerInjury": "true",
+        "GoneMadInjuredPart": 2,
+        "GoneMadInjuryValue": 3,
+        "GoneMadQiDisorder": 400,
+        "TotalObtainableNeili": 0,
+        "ObtainedNeiliPerLoop": 0,
+        "PrepareTotalProgress": 0,
+        "MobilityCost": 0,
+        "BreathStanceTotalCost": 0,
+        "BaseInnerRatio": 60,
+        "InnerRatioChangeRange": 25,
+        "Penetrate": 0,
+        "DistanceAdditionWhenCast": 0,
+        "TotalHit": 0,
+        "PerHitDamageRateDistribution": "0, 0, 0, 0"
+      }
+    },
+    {
+      "wikiId": 208,
+      "name": "混元一气功",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E6%B7%B7%E5%85%83%E4%B8%80%E6%B0%94%E5%8A%9F",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 3,
+      "requirements": {
+        "定力": 80,
+        "根骨": 125,
+        "绝技造诣": 450,
+        "佛学造诣": 450
+      },
+      "training": "十二正经（气冲穴→气户穴）",
+      "goneMad": "内伤3（胸背、腰腹、头颈） 内息紊乱45",
+      "wikiParameters": {
+        "施展需求": [
+          "施展时间：6000（1.1 6000 / (60 + 施展速度[100] × 0.3) / 60秒）",
+          "气势消耗：架势15%※气势35%"
+        ],
+        "施展效果": [
+          "御气：500",
+          "反震内伤：30%",
+          "反震范围：2~8.0",
+          "持续时间：5.0秒"
+        ]
+      }
+    },
+    {
+      "wikiId": 209,
+      "name": "金刚护体神功",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E9%87%91%E5%88%9A%E6%8A%A4%E4%BD%93%E7%A5%9E%E5%8A%9F",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 3,
+      "requirements": {
+        "定力": 90,
+        "体质": 130,
+        "绝技造诣": 500,
+        "佛学造诣": 500
+      },
+      "training": "奇经八脉（命门穴→百会穴）",
+      "goneMad": "内伤3（胸背、腰腹、头颈、左臂、右臂、左腿、右腿） 内息紊乱50",
+      "wikiParameters": {
+        "施展需求": [
+          "施展时间：6000（1.1 6000 / (60 + 施展速度[100] × 0.3) / 60秒）",
+          "气势消耗：架势30%※气势20%"
+        ],
+        "施展效果": [
+          "御体：500",
+          "反震外伤：30%",
+          "反震范围：2~8.0",
+          "持续时间：5.0秒"
+        ]
+      },
+      "rawParameters": {
+        "Grade": 8,
+        "GridCost": 3,
+        "BookId": 353,
+        "CanObtainByAdventure": "true",
+        "IsNonPublic": "true",
+        "OrderIdInSect": 23,
+        "DirectEffectID": 115,
+        "ReverseEffectID": 841,
+        "PracticeType": 1,
+        "SkillBreakPlateId": 8,
+        "BreakStart": "命门穴",
+        "BreakEnd": "百会穴",
+        "GoneMadInnerInjury": "true",
+        "GoneMadInjuredPart": "0, 1, 2, 3, 4, 5, 6",
+        "GoneMadInjuryValue": 3,
+        "GoneMadQiDisorder": 500,
+        "TotalObtainableNeili": 0,
+        "ObtainedNeiliPerLoop": 0,
+        "PrepareTotalProgress": 6000,
+        "MobilityCost": 0,
+        "BreathStanceTotalCost": 50,
+        "BaseInnerRatio": 40,
+        "InnerRatioChangeRange": 25,
+        "Penetrate": 0,
+        "DistanceAdditionWhenCast": 0,
+        "TotalHit": 0,
+        "PerHitDamageRateDistribution": "0, 0, 0, 0"
+      }
+    },
+    {
+      "wikiId": 321,
+      "name": "少林长拳",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%B0%91%E6%9E%97%E9%95%BF%E6%8B%B3",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 1,
+      "requirements": {
+        "膂力": 20,
+        "定力": 50,
+        "体质": 30,
+        "拳掌造诣": 100,
+        "佛学造诣": 100
+      },
+      "training": "技巧法门（筋顺骨直→横截直击）",
+      "goneMad": "外伤1（左臂、右臂） 内息紊乱10",
+      "wikiParameters": {
+        "施展需求": [
+          "施展时间：21000（3.9 21000 / (60 + 施展速度[100] × 0.3) / 60秒）",
+          "气势消耗：架势60%※气势0%",
+          "蓄式消耗：崩×2",
+          "可用部位：单臂",
+          "攻击：破体420%※破气100%",
+          "迅疾：2成 112%",
+          "精妙：3成 118%",
+          "力道：5成 130%",
+          "攻击范围：+1.5",
+          "命中部位：头颈0.8% 胸背49.6% 腰腹33.1% 左臂8.3% 右臂8.3% 左腿0.0% 右腿0.0%",
+          "最佳武器影响ai：铁骨手"
+        ]
+      }
+    },
+    {
+      "wikiId": 322,
+      "name": "少林金刚掌",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%B0%91%E6%9E%97%E9%87%91%E5%88%9A%E6%8E%8C",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 1,
+      "requirements": {
+        "膂力": 25,
+        "定力": 55,
+        "体质": 35,
+        "拳掌造诣": 150,
+        "佛学造诣": 150
+      },
+      "training": "肉身筋骨（寸口→鱼际）",
+      "goneMad": "外伤1（左臂、右臂） 内息紊乱15",
+      "wikiParameters": {
+        "施展需求": [
+          "施展时间：24000（4.4 24000 / (60 + 施展速度[100] × 0.3) / 60秒）",
+          "气势消耗：架势60%※气势0%",
+          "蓄式消耗：崩×2",
+          "可用部位：单臂",
+          "攻击：破体620%※破气100%",
+          "迅疾：2成 108%",
+          "精妙：2成 108%",
+          "力道：6成 124%",
+          "攻击范围：+1.0",
+          "命中部位：头颈0.8% 胸背66.1% 腰腹16.5% 左臂8.3% 右臂8.3% 左腿0.0% 右腿0.0%",
+          "最佳武器影响ai：铁手"
+        ]
+      },
+      "rawParameters": {
+        "Grade": 1,
+        "GridCost": 1,
+        "BookId": 466,
+        "CanObtainByAdventure": "true",
+        "IsNonPublic": "false",
+        "OrderIdInSect": 25,
+        "DirectEffectID": 598,
+        "ReverseEffectID": 1324,
+        "PracticeType": 2,
+        "SkillBreakPlateId": 1,
+        "BreakStart": "寸口",
+        "BreakEnd": "鱼际",
+        "GoneMadInnerInjury": "false",
+        "GoneMadInjuredPart": "3, 4",
+        "GoneMadInjuryValue": 1,
+        "GoneMadQiDisorder": 150,
+        "TotalObtainableNeili": 0,
+        "ObtainedNeiliPerLoop": 0,
+        "PrepareTotalProgress": 24000,
+        "MobilityCost": 0,
+        "BreathStanceTotalCost": 60,
+        "BaseInnerRatio": 0,
+        "InnerRatioChangeRange": 25,
+        "Penetrate": 520,
+        "DistanceAdditionWhenCast": 10,
+        "TotalHit": 40,
+        "PerHitDamageRateDistribution": "60, 20, 20, 0"
+      }
+    },
+    {
+      "wikiId": 323,
+      "name": "大通臂拳",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%A4%A7%E9%80%9A%E8%87%82%E6%8B%B3",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 1,
+      "requirements": {
+        "膂力": 30,
+        "定力": 60,
+        "体质": 40,
+        "拳掌造诣": 200,
+        "佛学造诣": 200
+      },
+      "training": "肉身筋骨（胳膊→兑骨）",
+      "goneMad": "外伤1（左臂、右臂） 内息紊乱20",
+      "wikiParameters": {
+        "施展需求": [
+          "施展时间：24000（4.4 24000 / (60 + 施展速度[100] × 0.3) / 60秒）",
+          "气势消耗：架势60%※气势0%",
+          "蓄式消耗：崩×2",
+          "可用部位：单臂",
+          "攻击：破体500%※破气100%",
+          "迅疾：2成 116%",
+          "精妙：3成 124%",
+          "力道：5成 140%",
+          "攻击范围：+1.5",
+          "命中部位：头颈0.8% 胸背49.6% 腰腹16.5% 左臂8.3% 右臂8.3% 左腿8.3% 右腿8.3%",
+          "此功法发挥N成占比较高的两项命中威力时，使敌人出现破绽",
+          "最佳武器影响ai：铁骨手"
+        ]
+      }
+    },
+    {
+      "wikiId": 324,
+      "name": "六十八式罗汉拳",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%85%AD%E5%8D%81%E5%85%AB%E5%BC%8F%E7%BD%97%E6%B1%89%E6%8B%B3",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 2,
+      "requirements": {
+        "膂力": 35,
+        "定力": 65,
+        "体质": 45,
+        "拳掌造诣": 250,
+        "佛学造诣": 250
+      },
+      "training": "技巧法门（三正守中→神形完备）",
+      "goneMad": "外伤2（左臂、右臂） 内息紊乱25",
+      "wikiParameters": {
+        "施展需求": [
+          "施展时间：21000（3.9 21000 / (60 + 施展速度[100] × 0.3) / 60秒）",
+          "气势消耗：架势56%※气势24%",
+          "蓄式消耗：崩×2 拿×1",
+          "可用部位：单臂",
+          "攻击：破体436%※破气244%",
+          "迅疾：2成 120%",
+          "精妙：4成 140%",
+          "力道：4成 140%",
+          "攻击范围：+1.0",
+          "命中部位：头颈0.8% 胸背33.1% 腰腹33.1% 左臂16.5% 右臂16.5% 左腿0.0% 右腿0.0%",
+          "最佳武器影响ai：铁骨手"
+        ]
+      }
+    },
+    {
+      "wikiId": 325,
+      "name": "大金刚拳",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%A4%A7%E9%87%91%E5%88%9A%E6%8B%B3",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 2,
+      "training": "肉身筋骨（丹田→本节）",
+      "goneMad": "外伤2（胸背、腰腹、左臂、右臂） 内息紊乱30",
+      "wikiParameters": {
+        "施展需求": [
+          "施展时间：27000（5.0 27000 / (60 + 施展速度[100] × 0.3) / 60秒）",
+          "气势消耗：架势80%※气势0%",
+          "蓄式消耗：崩×3"
+        ],
+        "功法属性": [
+          "攻击：破体860%※破气100%",
+          "迅疾：2成 118%",
+          "精妙：2成 118%",
+          "力道：6成 154%",
+          "攻击范围：+1.0"
+        ]
+      },
+      "requirements": {
+        "膂力": 40,
+        "定力": 70,
+        "体质": 50,
+        "拳掌造诣": 300,
+        "佛学造诣": 300
+      }
+    },
+    {
+      "wikiId": 326,
+      "name": "达摩十八手",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E8%BE%BE%E6%91%A9%E5%8D%81%E5%85%AB%E6%89%8B",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 2,
+      "requirements": {
+        "膂力": 45,
+        "定力": 75,
+        "体质": 55,
+        "拳掌造诣": 350,
+        "佛学造诣": 350
+      },
+      "training": "技巧法门（守心住缘→无念为宗）",
+      "goneMad": "外伤2（左臂、右臂） 内息紊乱35",
+      "wikiParameters": {
+        "施展需求": [
+          "施展时间：24000（4.4 24000 / (60 + 施展速度[100] × 0.3) / 60秒）",
+          "气势消耗：架势40%※气势40%",
+          "蓄式消耗：崩×1 点×1 拿×1",
+          "可用部位：单臂",
+          "攻击：破体360%※破气360%",
+          "迅疾：3成 151%",
+          "精妙：4成 168%",
+          "力道：3成 151%",
+          "攻击范围：+1.5",
+          "命中部位：头颈0.8% 胸背24.8% 腰腹24.8% 左臂12.4% 右臂12.4% 左腿12.4% 右腿12.4%",
+          "此功法发挥N成占比较高的两项命中威力时，封闭敌人的穴道",
+          "此功法发挥N成占比较高的两项命中威力时，使敌人出现破绽",
+          "最佳武器影响ai：铁骨手"
+        ]
+      },
+      "rawParameters": {
+        "Grade": 5,
+        "GridCost": 2,
+        "BookId": 470,
+        "CanObtainByAdventure": "true",
+        "IsNonPublic": "false",
+        "OrderIdInSect": 29,
+        "DirectEffectID": 602,
+        "ReverseEffectID": 1328,
+        "PracticeType": 8,
+        "SkillBreakPlateId": 5,
+        "BreakStart": "守心住缘",
+        "BreakEnd": "无念为宗",
+        "GoneMadInnerInjury": "false",
+        "GoneMadInjuredPart": "3, 4",
+        "GoneMadInjuryValue": 2,
+        "GoneMadQiDisorder": 350,
+        "TotalObtainableNeili": 0,
+        "ObtainedNeiliPerLoop": 0,
+        "PrepareTotalProgress": 24000,
+        "MobilityCost": 0,
+        "BreathStanceTotalCost": 80,
+        "BaseInnerRatio": 50,
+        "InnerRatioChangeRange": 25,
+        "Penetrate": 520,
+        "DistanceAdditionWhenCast": 15,
+        "TotalHit": 170,
+        "PerHitDamageRateDistribution": "30, 40, 30, 0"
+      }
+    },
+    {
+      "wikiId": 327,
+      "name": "金刚般若掌",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E9%87%91%E5%88%9A%E8%88%AC%E8%8B%A5%E6%8E%8C",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 3,
+      "requirements": {
+        "膂力": 50,
+        "定力": 80,
+        "体质": 60,
+        "拳掌造诣": 400,
+        "佛学造诣": 400
+      },
+      "training": "肉身筋骨（肱骨→鱼际）",
+      "goneMad": "外伤3（左臂、右臂） 内息紊乱40",
+      "wikiParameters": {
+        "施展需求": [
+          "施展时间：30000（5.6 30000 / (60 + 施展速度[100] × 0.3) / 60秒）",
+          "气势消耗：架势70%※气势30%",
+          "蓄式消耗：崩×4",
+          "可用部位：单臂",
+          "攻击：破体800%※破气400%",
+          "迅疾：1成 114%",
+          "精妙：4成 156%",
+          "力道：5成 170%",
+          "攻击范围：+1.0",
+          "命中部位：头颈0.8% 胸背66.1% 腰腹16.5% 左臂8.3% 右臂8.3% 左腿0.0% 右腿0.0%",
+          "最佳武器影响ai：铁骨手"
+        ]
+      },
+      "rawParameters": {
+        "Grade": 6,
+        "GridCost": 3,
+        "BookId": 471,
+        "CanObtainByAdventure": "true",
+        "IsNonPublic": "false",
+        "OrderIdInSect": 30,
+        "DirectEffectID": 603,
+        "ReverseEffectID": 1329,
+        "PracticeType": 2,
+        "SkillBreakPlateId": 6,
+        "BreakStart": "肱骨",
+        "BreakEnd": "鱼际",
+        "GoneMadInnerInjury": "false",
+        "GoneMadInjuredPart": "3, 4",
+        "GoneMadInjuryValue": 3,
+        "GoneMadQiDisorder": 400,
+        "TotalObtainableNeili": 0,
+        "ObtainedNeiliPerLoop": 0,
+        "PrepareTotalProgress": 30000,
+        "MobilityCost": 0,
+        "BreathStanceTotalCost": 100,
+        "BaseInnerRatio": 30,
+        "InnerRatioChangeRange": 25,
+        "Penetrate": 1000,
+        "DistanceAdditionWhenCast": 10,
+        "TotalHit": 140,
+        "PerHitDamageRateDistribution": "50, 40, 10, 0"
+      }
+    },
+    {
+      "wikiId": 328,
+      "name": "降魔光明拳",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E9%99%8D%E9%AD%94%E5%85%89%E6%98%8E%E6%8B%B3",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 3,
+      "requirements": {
+        "膂力": 55,
+        "定力": 85,
+        "体质": 65,
+        "拳掌造诣": 450,
+        "佛学造诣": 450
+      },
+      "training": "肉身筋骨（额颅→寸口）",
+      "goneMad": "外伤3（胸背、头颈、左臂、右臂） 内息紊乱45",
+      "wikiParameters": {
+        "施展需求": [
+          "施展时间：33000（6.1 33000 / (60 + 施展速度[100] × 0.3) / 60秒）",
+          "气势消耗：架势30%※气势70%",
+          "蓄式消耗：崩×4",
+          "可用部位：单臂",
+          "攻击：破体424%※破气856%",
+          "精妙：5成 210%",
+          "力道：5成 210%",
+          "攻击范围：+2.0",
+          "命中部位：头颈0.8% 胸背66.1% 腰腹33.1% 左臂0.0% 右臂0.0% 左腿0.0% 右腿0.0%",
+          "最佳武器影响ai：铁骨手"
+        ]
+      },
+      "rawParameters": {
+        "Grade": 7,
+        "GridCost": 3,
+        "BookId": 472,
+        "CanObtainByAdventure": "true",
+        "IsNonPublic": "false",
+        "OrderIdInSect": 31,
+        "DirectEffectID": 604,
+        "ReverseEffectID": 1330,
+        "PracticeType": 2,
+        "SkillBreakPlateId": 7,
+        "BreakStart": "额颅",
+        "BreakEnd": "寸口",
+        "GoneMadInnerInjury": "false",
+        "GoneMadInjuredPart": "0, 2, 3, 4",
+        "GoneMadInjuryValue": 3,
+        "GoneMadQiDisorder": 450,
+        "TotalObtainableNeili": 0,
+        "ObtainedNeiliPerLoop": 0,
+        "PrepareTotalProgress": 33000,
+        "MobilityCost": 0,
+        "BreathStanceTotalCost": 100,
+        "BaseInnerRatio": 70,
+        "InnerRatioChangeRange": 25,
+        "Penetrate": 1080,
+        "DistanceAdditionWhenCast": 20,
+        "TotalHit": 220,
+        "PerHitDamageRateDistribution": "50, 50, 0, 0"
+      }
+    },
+    {
+      "wikiId": 400,
+      "name": "少林伏虎爪",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%B0%91%E6%9E%97%E4%BC%8F%E8%99%8E%E7%88%AA",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 1,
+      "requirements": {
+        "膂力": 40,
+        "定力": 30,
+        "体质": 30,
+        "指法造诣": 100,
+        "佛学造诣": 100
+      },
+      "training": "肉身筋骨（肩解→爪甲）",
+      "goneMad": "外伤1（左臂、右臂） 内息紊乱10",
+      "wikiParameters": {
+        "施展需求": [
+          "施展时间：21000（3.9 21000 / (60 + 施展速度[100] × 0.3) / 60秒）",
+          "气势消耗：架势60%※气势0%",
+          "蓄式消耗：崩×1 拿×1",
+          "可用部位：单臂",
+          "攻击：破体420%※破气100%",
+          "迅疾：2成 112%",
+          "精妙：4成 124%",
+          "力道：4成 124%",
+          "攻击范围：+1.0",
+          "命中部位：头颈0.8% 胸背33.1% 腰腹16.5% 左臂16.5% 右臂16.5% 左腿8.3% 右腿8.3%",
+          "最佳武器影响ai：铁手"
+        ]
+      }
+    },
+    {
+      "wikiId": 401,
+      "name": "少林一指禅",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%B0%91%E6%9E%97%E4%B8%80%E6%8C%87%E7%A6%85",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 1,
+      "requirements": {
+        "定力": 65,
+        "体质": 50,
+        "指法造诣": 150,
+        "佛学造诣": 150
+      },
+      "training": "肉身筋骨（腕骨→食指）",
+      "goneMad": "外伤1（左臂、右臂） 内息紊乱15",
+      "wikiParameters": {
+        "施展需求": [
+          "施展时间：18000（3.3 18000 / (60 + 施展速度[100] × 0.3) / 60秒）",
+          "气势消耗：架势42%※气势18%",
+          "蓄式消耗：点×2",
+          "可用部位：单臂",
+          "攻击：破体240%※破气160%",
+          "迅疾：4成 140%",
+          "精妙：4成 140%",
+          "力道：2成 120%",
+          "攻击范围：+1.0",
+          "命中部位：头颈0.8% 胸背33.1% 腰腹33.1% 左臂16.5% 右臂16.5% 左腿0.0% 右腿0.0%",
+          "此功法发挥N成占比较高的两项命中威力时，封闭敌人的穴道",
+          "最佳武器影响ai：山民护手"
+        ]
+      }
+    },
+    {
+      "wikiId": 402,
+      "name": "拈花指功",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E6%8B%88%E8%8A%B1%E6%8C%87%E5%8A%9F",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 1,
+      "requirements": {
+        "定力": 80,
+        "悟性": 50,
+        "指法造诣": 200,
+        "佛学造诣": 200
+      },
+      "training": "十二正经（阳池穴→液门穴）",
+      "goneMad": "内伤1（左臂、右臂） 内息紊乱20",
+      "wikiParameters": {
+        "施展需求": [
+          "施展时间：18000（3.3 18000 / (60 + 施展速度[100] × 0.3) / 60秒）",
+          "气势消耗：架势0%※气势60%",
+          "蓄式消耗：点×2",
+          "可用部位：单臂",
+          "攻击：破体100%※破气300%",
+          "迅疾：4成 144%",
+          "精妙：5成 155%",
+          "力道：1成 111%",
+          "攻击范围：+1.5",
+          "命中部位：头颈0.8% 胸背0.0% 腰腹24.8% 左臂24.8% 右臂24.8% 左腿12.4% 右腿12.4%",
+          "此功法发挥N成占比较高的两项命中威力时，封闭敌人的穴道",
+          "最佳武器影响ai：山民护手"
+        ]
+      }
+    },
+    {
+      "wikiId": 403,
+      "name": "大力金刚指",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%A4%A7%E5%8A%9B%E9%87%91%E5%88%9A%E6%8C%87",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 2,
+      "requirements": {
+        "膂力": 110,
+        "定力": 35,
+        "指法造诣": 250,
+        "佛学造诣": 250
+      },
+      "training": "肉身筋骨（兑骨→本节）",
+      "goneMad": "外伤2（左臂、右臂） 内息紊乱25",
+      "wikiParameters": {
+        "施展需求": [
+          "施展时间：24000（4.4 24000 / (60 + 施展速度[100] × 0.3) / 60秒）",
+          "气势消耗：架势80%※气势0%",
+          "蓄式消耗：崩×3",
+          "可用部位：单臂",
+          "攻击：破体740%※破气100%",
+          "迅疾：1成 107%",
+          "精妙：3成 121%",
+          "力道：6成 142%",
+          "攻击范围：+1.0",
+          "命中部位：头颈0.8% 胸背66.1% 腰腹0.0% 左臂16.5% 右臂16.5% 左腿0.0% 右腿0.0%",
+          "最佳武器影响ai：铁手"
+        ]
+      }
+    },
+    {
+      "wikiId": 404,
+      "name": "捏转金刚圈",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E6%8D%8F%E8%BD%AC%E9%87%91%E5%88%9A%E5%9C%88",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 2,
+      "requirements": {
+        "膂力": 70,
+        "定力": 90,
+        "指法造诣": 300,
+        "佛学造诣": 300
+      },
+      "training": "肉身筋骨（虎口→将指）",
+      "goneMad": "外伤2（左臂、右臂） 内息紊乱30",
+      "wikiParameters": {
+        "施展需求": [
+          "施展时间：24000（4.4 24000 / (60 + 施展速度[100] × 0.3) / 60秒）",
+          "气势消耗：架势56%※气势24%",
+          "蓄式消耗：崩×2 拿×1",
+          "可用部位：单臂",
+          "攻击：破体492%※破气268%",
+          "迅疾：4成 148%",
+          "精妙：4成 148%",
+          "力道：2成 124%",
+          "攻击范围：+1.0",
+          "命中部位：头颈0.8% 胸背16.5% 腰腹16.5% 左臂33.1% 右臂33.1% 左腿0.0% 右腿0.0%",
+          "此功法发挥N成占比较高的两项命中威力时，封闭敌人的穴道",
+          "最佳武器影响ai：虎爪手"
+        ]
+      }
+    },
+    {
+      "wikiId": 405,
+      "name": "少林龙爪手",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%B0%91%E6%9E%97%E9%BE%99%E7%88%AA%E6%89%8B",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 2,
+      "requirements": {
+        "膂力": 80,
+        "定力": 60,
+        "体质": 35,
+        "指法造诣": 350,
+        "佛学造诣": 350
+      },
+      "training": "肉身筋骨（腕骨→指骨）",
+      "goneMad": "外伤2（左臂、右臂） 内息紊乱35",
+      "wikiParameters": {
+        "施展需求": [
+          "施展时间：18000（3.3 18000 / (60 + 施展速度[100] × 0.3) / 60秒）",
+          "气势消耗：架势80%※气势0%",
+          "蓄式消耗：崩×1 拿×2",
+          "可用部位：单臂",
+          "攻击：破体820%※破气100%",
+          "迅疾：2成 120%",
+          "精妙：2成 120%",
+          "力道：6成 160%",
+          "攻击范围：+1.5",
+          "命中部位：头颈0.8% 胸背49.6% 腰腹0.0% 左臂16.5% 右臂16.5% 左腿8.3% 右腿8.3%",
+          "此功法发挥N成占比较高的两项命中威力时，使敌人出现破绽",
+          "最佳武器影响ai：铁手"
+        ]
+      }
+    },
+    {
+      "wikiId": 623,
+      "name": "少林六合棍",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%B0%91%E6%9E%97%E5%85%AD%E5%90%88%E6%A3%8D",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 1,
+      "requirements": {
+        "膂力": 25,
+        "灵敏": 25,
+        "定力": 50,
+        "长兵造诣": 100,
+        "佛学造诣": 100
+      },
+      "training": "技巧法门（直取快攻→意力相合）",
+      "goneMad": "外伤1（胸背、腰腹、头颈、左臂、右臂、左腿、右腿） 内息紊乱10",
+      "wikiParameters": {
+        "施展需求": [
+          "施展时间：24000（4.4 24000 / (60 + 施展速度[100] × 0.3) / 60秒）",
+          "气势消耗：架势60%※气势0%",
+          "蓄式消耗：撩×2",
+          "可用部位：单臂",
+          "攻击：破体380%※破气100%",
+          "迅疾：2成 114%",
+          "精妙：5成 135%",
+          "力道：3成 121%",
+          "攻击范围：+1.5",
+          "命中部位：头颈0.8% 胸背24.8% 腰腹24.8% 左臂12.4% 右臂12.4% 左腿12.4% 右腿12.4%",
+          "最佳武器影响ai：苦修杖"
+        ]
+      },
+      "rawParameters": {
+        "Grade": 0,
+        "GridCost": 1,
+        "BookId": 767,
+        "CanObtainByAdventure": "true",
+        "IsNonPublic": "false",
+        "OrderIdInSect": 38,
+        "DirectEffectID": 611,
+        "ReverseEffectID": 1337,
+        "PracticeType": 8,
+        "SkillBreakPlateId": 0,
+        "BreakStart": "直取快攻",
+        "BreakEnd": "意力相合",
+        "GoneMadInnerInjury": "false",
+        "GoneMadInjuredPart": "0, 1, 2, 3, 4, 5, 6",
+        "GoneMadInjuryValue": 1,
+        "GoneMadQiDisorder": 100,
+        "TotalObtainableNeili": 0,
+        "ObtainedNeiliPerLoop": 0,
+        "PrepareTotalProgress": 24000,
+        "MobilityCost": 0,
+        "BreathStanceTotalCost": 60,
+        "BaseInnerRatio": 0,
+        "InnerRatioChangeRange": 25,
+        "Penetrate": 280,
+        "DistanceAdditionWhenCast": 15,
+        "TotalHit": 70,
+        "PerHitDamageRateDistribution": "30, 50, 20, 0"
+      }
+    },
+    {
+      "wikiId": 624,
+      "name": "少林阴阳棍",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%B0%91%E6%9E%97%E9%98%B4%E9%98%B3%E6%A3%8D",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 1,
+      "training": "技巧法门（高低并用→上下齐施）",
+      "goneMad": "外伤1（胸背、腰腹、头颈、左臂、右臂、左腿、右腿） 内息紊乱15",
+      "wikiParameters": {
+        "施展需求": [
+          "施展时间：18000（3.3 18000 / (60 + 施展速度[100] × 0.3) / 60秒）"
+        ]
+      },
+      "requirements": {
+        "膂力": 30,
+        "灵敏": 30,
+        "定力": 55,
+        "长兵造诣": 150,
+        "佛学造诣": 150
+      },
+      "rawParameters": {
+        "Grade": 1,
+        "GridCost": 1,
+        "BookId": 768,
+        "CanObtainByAdventure": "true",
+        "IsNonPublic": "false",
+        "OrderIdInSect": 39,
+        "DirectEffectID": 612,
+        "ReverseEffectID": 1338,
+        "PracticeType": 8,
+        "SkillBreakPlateId": 1,
+        "BreakStart": "高低并用",
+        "BreakEnd": "上下齐施",
+        "GoneMadInnerInjury": "false",
+        "GoneMadInjuredPart": "0, 1, 2, 3, 4, 5, 6",
+        "GoneMadInjuryValue": 1,
+        "GoneMadQiDisorder": 150,
+        "TotalObtainableNeili": 0,
+        "ObtainedNeiliPerLoop": 0,
+        "PrepareTotalProgress": 18000,
+        "MobilityCost": 0,
+        "BreathStanceTotalCost": 60,
+        "BaseInnerRatio": 30,
+        "InnerRatioChangeRange": 25,
+        "Penetrate": 240,
+        "DistanceAdditionWhenCast": 15,
+        "TotalHit": 80,
+        "PerHitDamageRateDistribution": "40, 40, 20, 0"
+      }
+    },
+    {
+      "wikiId": 625,
+      "name": "十八点齐眉棍",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%8D%81%E5%85%AB%E7%82%B9%E9%BD%90%E7%9C%89%E6%A3%8D",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 1,
+      "requirements": {
+        "膂力": 35,
+        "灵敏": 35,
+        "定力": 60,
+        "长兵造诣": 200,
+        "佛学造诣": 200
+      },
+      "training": "技巧法门（乱棍猛击→棍打群敌）",
+      "goneMad": "外伤1（胸背、腰腹、头颈、左臂、右臂、左腿、右腿） 内息紊乱20",
+      "wikiParameters": {
+        "施展需求": [
+          "施展时间：21000（3.9 21000 / (60 + 施展速度[100] × 0.3) / 60秒）",
+          "气势消耗：架势60%※气势0%",
+          "蓄式消耗：撩×2",
+          "可用部位：单臂",
+          "攻击：破体420%※破气100%",
+          "迅疾：2成 118%",
+          "精妙：5成 145%",
+          "力道：3成 127%",
+          "攻击范围：+1.5",
+          "命中部位：头颈0.8% 胸背16.5% 腰腹16.5% 左臂16.5% 右臂16.5% 左腿16.5% 右腿16.5%",
+          "最佳武器影响ai：苦修杖"
+        ]
+      }
+    },
+    {
+      "wikiId": 626,
+      "name": "大小夜叉棍",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%A4%A7%E5%B0%8F%E5%A4%9C%E5%8F%89%E6%A3%8D",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 2,
+      "requirements": {
+        "膂力": 40,
+        "灵敏": 40,
+        "定力": 65,
+        "长兵造诣": 250,
+        "佛学造诣": 250
+      },
+      "training": "技巧法门（长短兼用→亦棍亦枪）",
+      "goneMad": "外伤2（胸背、腰腹、头颈、左臂、右臂、左腿、右腿） 内息紊乱25",
+      "wikiParameters": {
+        "施展需求": [
+          "施展时间：24000（4.4 24000 / (60 + 施展速度[100] × 0.3) / 60秒）",
+          "气势消耗：架势80%※气势0%",
+          "蓄式消耗：刺×2 撩×1",
+          "可用部位：单臂",
+          "攻击：破体540%※破气100%",
+          "迅疾：4成 144%",
+          "精妙：2成 122%",
+          "力道：4成 144%",
+          "攻击范围：+2.0",
+          "命中部位：头颈0.8% 胸背33.1% 腰腹33.1% 左臂8.3% 右臂8.3% 左腿8.3% 右腿8.3%",
+          "此功法发挥N成占比较高的两项命中威力时，使敌人出现破绽",
+          "最佳武器影响ai：丈五石尺"
+        ]
+      }
+    },
+    {
+      "wikiId": 627,
+      "name": "五虎群羊棍",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E4%BA%94%E8%99%8E%E7%BE%A4%E7%BE%8A%E6%A3%8D",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 2,
+      "requirements": {
+        "膂力": 45,
+        "灵敏": 45,
+        "定力": 70,
+        "长兵造诣": 300,
+        "佛学造诣": 300
+      },
+      "rawParameters": {
+        "Grade": 4,
+        "GridCost": 2,
+        "BookId": 771,
+        "CanObtainByAdventure": "true",
+        "IsNonPublic": "false",
+        "OrderIdInSect": 42,
+        "DirectEffectID": 615,
+        "ReverseEffectID": 1341,
+        "PracticeType": 8,
+        "SkillBreakPlateId": 4,
+        "BreakStart": "全身着力",
+        "BreakEnd": "虎入羊群",
+        "GoneMadInnerInjury": "false",
+        "GoneMadInjuredPart": "0, 1, 2, 3, 4, 5, 6",
+        "GoneMadInjuryValue": 2,
+        "GoneMadQiDisorder": 300,
+        "TotalObtainableNeili": 0,
+        "ObtainedNeiliPerLoop": 0,
+        "PrepareTotalProgress": 24000,
+        "MobilityCost": 0,
+        "BreathStanceTotalCost": 80,
+        "BaseInnerRatio": 30,
+        "InnerRatioChangeRange": 25,
+        "Penetrate": 520,
+        "DistanceAdditionWhenCast": 20,
+        "TotalHit": 130,
+        "PerHitDamageRateDistribution": "50, 30, 20, 0"
+      }
+    },
+    {
+      "wikiId": 628,
+      "name": "少林疯魔棍",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%B0%91%E6%9E%97%E7%96%AF%E9%AD%94%E6%A3%8D",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 2,
+      "requirements": {
+        "膂力": 50,
+        "灵敏": 50,
+        "定力": 75,
+        "长兵造诣": 350,
+        "佛学造诣": 350
+      },
+      "training": "技巧法门（四面八方→捅天打地）",
+      "goneMad": "外伤2（胸背、腰腹、头颈、左臂、右臂、左腿、右腿） 内息紊乱35",
+      "wikiParameters": {
+        "施展需求": [
+          "施展时间：24000（4.4 24000 / (60 + 施展速度[100] × 0.3) / 60秒）",
+          "气势消耗：架势80%※气势0%",
+          "蓄式消耗：刺×1 撩×2",
+          "可用部位：单臂",
+          "攻击：破体820%※破气100%",
+          "迅疾：3成 136%",
+          "精妙：2成 124%",
+          "力道：5成 160%",
+          "攻击范围：+2.0",
+          "命中部位：头颈0.8% 胸背24.8% 腰腹24.8% 左臂0.0% 右臂0.0% 左腿24.8% 右腿24.8%",
+          "此功法发挥N成占比较高的两项命中威力时，使敌人出现破绽",
+          "最佳武器影响ai：丈五石尺"
+        ]
+      },
+      "rawParameters": {
+        "Grade": 5,
+        "GridCost": 2,
+        "BookId": 772,
+        "CanObtainByAdventure": "true",
+        "IsNonPublic": "false",
+        "OrderIdInSect": 43,
+        "DirectEffectID": 616,
+        "ReverseEffectID": 1342,
+        "PracticeType": 8,
+        "SkillBreakPlateId": 5,
+        "BreakStart": "四面八方",
+        "BreakEnd": "捅天打地",
+        "GoneMadInnerInjury": "false",
+        "GoneMadInjuredPart": "0, 1, 2, 3, 4, 5, 6",
+        "GoneMadInjuryValue": 2,
+        "GoneMadQiDisorder": 350,
+        "TotalObtainableNeili": 0,
+        "ObtainedNeiliPerLoop": 0,
+        "PrepareTotalProgress": 24000,
+        "MobilityCost": 0,
+        "BreathStanceTotalCost": 80,
+        "BaseInnerRatio": 0,
+        "InnerRatioChangeRange": 25,
+        "Penetrate": 720,
+        "DistanceAdditionWhenCast": 20,
+        "TotalHit": 120,
+        "PerHitDamageRateDistribution": "50, 20, 30, 0"
+      }
+    },
+    {
+      "wikiId": 629,
+      "name": "韦陀降魔杖",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E9%9F%A6%E9%99%80%E9%99%8D%E9%AD%94%E6%9D%96",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 3,
+      "requirements": {
+        "膂力": 55,
+        "灵敏": 55,
+        "定力": 80,
+        "长兵造诣": 400,
+        "佛学造诣": 400
+      },
+      "training": "十二正经（关门穴→支正穴）",
+      "goneMad": "内伤3（胸背、腰腹、头颈、左臂、右臂、左腿、右腿） 内息紊乱40",
+      "wikiParameters": {
+        "施展需求": [
+          "施展时间：24000（4.4 24000 / (60 + 施展速度[100] × 0.3) / 60秒）",
+          "气势消耗：架势60%※气势40%",
+          "蓄式消耗：劈×2 刺×2",
+          "可用部位：单臂",
+          "攻击：破体580%※破气420%",
+          "迅疾：1成 118%",
+          "精妙：3成 154%",
+          "力道：6成 208%",
+          "攻击范围：+2.0",
+          "命中部位：头颈0.8% 胸背33.1% 腰腹0.0% 左臂0.0% 右臂0.0% 左腿33.1% 右腿33.1%",
+          "最佳武器影响ai：水玉杖"
+        ]
+      },
+      "rawParameters": {
+        "Grade": 6,
+        "GridCost": 3,
+        "BookId": 773,
+        "CanObtainByAdventure": "true",
+        "IsNonPublic": "false",
+        "OrderIdInSect": 44,
+        "DirectEffectID": 617,
+        "ReverseEffectID": 1343,
+        "PracticeType": 0,
+        "SkillBreakPlateId": 6,
+        "BreakStart": "关门穴",
+        "BreakEnd": "支正穴",
+        "GoneMadInnerInjury": "true",
+        "GoneMadInjuredPart": "0, 1, 2, 3, 4, 5, 6",
+        "GoneMadInjuryValue": 3,
+        "GoneMadQiDisorder": 400,
+        "TotalObtainableNeili": 0,
+        "ObtainedNeiliPerLoop": 0,
+        "PrepareTotalProgress": 24000,
+        "MobilityCost": 0,
+        "BreathStanceTotalCost": 100,
+        "BaseInnerRatio": 40,
+        "InnerRatioChangeRange": 25,
+        "Penetrate": 800,
+        "DistanceAdditionWhenCast": 20,
+        "TotalHit": 180,
+        "PerHitDamageRateDistribution": "60, 30, 10, 0"
+      }
+    },
+    {
+      "wikiId": 630,
+      "name": "大智菩提杖法",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%A4%A7%E6%99%BA%E8%8F%A9%E6%8F%90%E6%9D%96%E6%B3%95",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 3,
+      "requirements": {
+        "膂力": 60,
+        "灵敏": 60,
+        "定力": 85,
+        "长兵造诣": 450,
+        "佛学造诣": 450
+      },
+      "training": "十二正经（殷门穴→阳谷穴）",
+      "goneMad": "内伤3（胸背、腰腹、头颈、左臂、右臂、左腿、右腿） 内息紊乱45",
+      "wikiParameters": {
+        "施展需求": [
+          "施展时间：30000（5.6 30000 / (60 + 施展速度[100] × 0.3) / 60秒）",
+          "气势消耗：架势40%※气势60%",
+          "蓄式消耗：撩×4",
+          "可用部位：单臂",
+          "攻击：破体412%※破气568%",
+          "迅疾：2成 158%",
+          "精妙：5成 245%",
+          "力道：3成 187%",
+          "攻击范围：+1.0",
+          "命中部位：头颈0.8% 胸背0.0% 腰腹33.1% 左臂33.1% 右臂33.1% 左腿0.0% 右腿0.0%",
+          "此功法发挥N成占比较高的两项命中威力时，使敌人出现破绽",
+          "最佳武器影响ai：青竹杖"
+        ]
+      },
+      "rawParameters": {
+        "Grade": 7,
+        "GridCost": 3,
+        "BookId": 774,
+        "CanObtainByAdventure": "true",
+        "IsNonPublic": "false",
+        "OrderIdInSect": 45,
+        "DirectEffectID": 618,
+        "ReverseEffectID": 1344,
+        "PracticeType": 0,
+        "SkillBreakPlateId": 7,
+        "BreakStart": "殷门穴",
+        "BreakEnd": "阳谷穴",
+        "GoneMadInnerInjury": "true",
+        "GoneMadInjuredPart": "0, 1, 2, 3, 4, 5, 6",
+        "GoneMadInjuryValue": 3,
+        "MobilityCost": 0,
+        "BreathStanceTotalCost": 100,
+        "BaseInnerRatio": 60,
+        "InnerRatioChangeRange": 25,
+        "Penetrate": 780,
+        "DistanceAdditionWhenCast": 10,
+        "TotalHit": 290,
+        "PerHitDamageRateDistribution": "30, 50, 20, 0"
+      }
+    },
+    {
+      "wikiId": 631,
+      "name": "达摩杖法",
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E8%BE%BE%E6%91%A9%E6%9D%96%E6%B3%95",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12",
+      "gridSize": 3,
+      "requirements": {
+        "膂力": 65,
+        "灵敏": 65,
+        "定力": 90,
+        "长兵造诣": 500,
+        "佛学造诣": 500
+      },
+      "training": "奇经八脉（灵台穴→天鼎穴）",
+      "goneMad": "内伤3（胸背、腰腹、头颈、左臂、右臂、左腿、右腿） 内息紊乱50",
+      "wikiParameters": {
+        "施展需求": [
+          "施展时间：27000（5.0 27000 / (60 + 施展速度[100] × 0.3) / 60秒）",
+          "气势消耗：架势70%※气势30%",
+          "蓄式消耗：撩×4",
+          "可用部位：单臂",
+          "攻击：破体772%※破气388%",
+          "精妙：7成 240%",
+          "力道：3成 160%",
+          "攻击范围：+1.5",
+          "命中部位：头颈0.8% 胸背24.8% 腰腹24.8% 左臂24.8% 右臂24.8% 左腿0.0% 右腿0.0%",
+          "最佳武器影响ai：青竹杖"
+        ]
+      },
+      "rawParameters": {
+        "Grade": 8,
+        "GridCost": 3,
+        "BookId": 775,
+        "CanObtainByAdventure": "true",
+        "IsNonPublic": "true",
+        "OrderIdInSect": 46,
+        "DirectEffectID": 619,
+        "ReverseEffectID": 1345,
+        "PracticeType": 1,
+        "SkillBreakPlateId": 8,
+        "BreakStart": "灵台穴",
+        "BreakEnd": "天鼎穴",
+        "GoneMadInnerInjury": "true",
+        "GoneMadInjuredPart": "0, 1, 2, 3, 4, 5, 6",
+        "GoneMadInjuryValue": 3,
+        "GoneMadQiDisorder": 500,
+        "TotalObtainableNeili": 0,
+        "ObtainedNeiliPerLoop": 0,
+        "PrepareTotalProgress": 27000,
+        "MobilityCost": 0,
+        "BreathStanceTotalCost": 100,
+        "BaseInnerRatio": 30,
+        "InnerRatioChangeRange": 25,
+        "Penetrate": 960,
+        "DistanceAdditionWhenCast": 15,
+        "TotalHit": 200,
+        "PerHitDamageRateDistribution": "30, 70, 0, 0"
+      }
+    }
+  ]
+}

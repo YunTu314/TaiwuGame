@@ -1,5 +1,5 @@
 {
-  "source": "legacy-vue-prototype",
+  "source": "legacy-vue-prototype + huijiwiki-shaolin-calibration",
   "reference": "https://taiwu.huijiwiki.com/",
   "sects": [
     {
@@ -28013,10 +28013,10 @@
         "万用"
       ],
       "requirements": {
-        "定力": 20,
-        "悟性": 10,
-        "根骨": 15,
-        "佛学造诣": 50
+        "定力": 75,
+        "悟性": 25,
+        "内功造诣": 100,
+        "佛学造诣": 100
       },
       "normalEffect": "增加运用者的「少林派」功法的威力上限",
       "reverseEffect": "降低运用者的「少林派」功法的发挥需求",
@@ -28102,7 +28102,10 @@
             "川流不息"
           ]
         }
-      }
+      },
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E9%9D%99%E7%A6%85%E5%8A%9F",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "罗汉功",
@@ -28119,15 +28122,18 @@
         "护体"
       ],
       "requirements": {
-        "定力": 30,
-        "悟性": 15,
-        "根骨": 20,
-        "佛学造诣": 75
+        "定力": 80,
+        "体质": 35,
+        "内功造诣": 150,
+        "佛学造诣": 150
       },
       "normalEffect": "小幅增加运用者的「金刚」类功法的威力",
       "reverseEffect": "降低运用者的「金刚」类功法的提气、架势消耗",
       "wikiId": 1,
-      "neigongReverseId": 727
+      "neigongReverseId": 727,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E7%BD%97%E6%B1%89%E5%8A%9F",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "心意气混元功",
@@ -28144,15 +28150,19 @@
         "护体"
       ],
       "requirements": {
-        "定力": 40,
-        "悟性": 20,
-        "根骨": 25,
-        "佛学造诣": 100
+        "定力": 70,
+        "根骨": 30,
+        "悟性": 30,
+        "内功造诣": 200,
+        "佛学造诣": 200
       },
       "normalEffect": "当运用者的内力属性为「金刚」时，降低「紫霞」类功法对运用者造成的直接伤害、反噬伤害",
       "reverseEffect": "当运用者的内力属性为「金刚」时，降低「纯阳」类功法对运用者造成的直接伤害、反噬伤害",
       "wikiId": 2,
-      "neigongReverseId": 728
+      "neigongReverseId": 728,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%BF%83%E6%84%8F%E6%B0%94%E6%B7%B7%E5%85%83%E5%8A%9F",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "无色禅功",
@@ -28162,7 +28172,7 @@
       "element": "混元",
       "grade": "六品",
       "gradeLevel": "奇",
-      "gridSize": 1,
+      "gridSize": 2,
       "slots": [
         "轻灵",
         "轻灵",
@@ -28172,15 +28182,18 @@
         "奇窍"
       ],
       "requirements": {
-        "定力": 50,
-        "悟性": 25,
-        "根骨": 30,
-        "佛学造诣": 125
+        "定力": 100,
+        "悟性": 45,
+        "内功造诣": 250,
+        "佛学造诣": 250
       },
       "normalEffect": "大幅增加运用者的「定力」上限，「定力」所增加的守心会根据运用者的精纯大幅提高",
       "reverseEffect": "大幅增加运用者的「定力」上限，「定力」所增加的动心会根据运用者的精纯大幅提高",
       "wikiId": 3,
-      "neigongReverseId": 729
+      "neigongReverseId": 729,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E6%97%A0%E8%89%B2%E7%A6%85%E5%8A%9F",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "菩提心修法",
@@ -28190,7 +28203,7 @@
       "element": "金刚",
       "grade": "五品",
       "gradeLevel": "秘",
-      "gridSize": 1,
+      "gridSize": 2,
       "slots": [
         "轻灵",
         "轻灵",
@@ -28200,15 +28213,18 @@
         "奇窍"
       ],
       "requirements": {
-        "定力": 60,
-        "悟性": 30,
-        "根骨": 35,
-        "佛学造诣": 150
+        "定力": 110,
+        "悟性": 50,
+        "内功造诣": 300,
+        "佛学造诣": 300
       },
       "normalEffect": "将运用者的「玄阴」内力转化为「金刚」内力，转化的比例越多，运用者的「金刚」类功法的威力就提高越多；如果运用者原本没有「玄阴」内力，运用者不会被「玄阴」、「金刚」类功法命中要害",
       "reverseEffect": "将运用者的「紫霞」内力转化为「金刚」内力，转化的比例越多，运用者的「金刚」类功法的威力就提高越多；如果运用者原本没有「紫霞」内力，运用者不会被「紫霞」、「金刚」类功法命中要害",
       "wikiId": 4,
-      "neigongReverseId": 730
+      "neigongReverseId": 730,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E8%8F%A9%E6%8F%90%E5%BF%83%E4%BF%AE%E6%B3%95",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "杂阿含经",
@@ -28217,7 +28233,7 @@
       "sectName": "少林派",
       "element": "金刚",
       "grade": "四品",
-      "gridSize": 1,
+      "gridSize": 2,
       "slots": [
         "摧破",
         "摧破",
@@ -28227,15 +28243,19 @@
         "万用"
       ],
       "requirements": {
-        "定力": 70,
-        "悟性": 35,
-        "根骨": 40,
-        "佛学造诣": 175
+        "定力": 85,
+        "根骨": 35,
+        "悟性": 55,
+        "内功造诣": 350,
+        "佛学造诣": 350
       },
       "normalEffect": "运用者的「混元」类功法也会被视为「金刚」类功法；运用者可在施展「金刚」类摧破功法的过程中，点击消耗最少5点，最多15点运用者的「护体」真气，增加「金刚」类摧破功法的攻击范围",
       "reverseEffect": "运用者的「混元」类功法也会被视为「金刚」类功法；运用者可在施展「金刚」类摧破功法的过程中，点击消耗最少5点，最多15点运用者的「护体」真气，使该功法对敌人造成的直接伤害不会因状态效果降低",
       "wikiId": 5,
-      "neigongReverseId": 731
+      "neigongReverseId": 731,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E6%9D%82%E9%98%BF%E5%90%AB%E7%BB%8F",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "阿罗汉神功",
@@ -28244,7 +28264,7 @@
       "sectName": "少林派",
       "element": "金刚",
       "grade": "三品",
-      "gridSize": 1,
+      "gridSize": 3,
       "slots": [
         "摧破",
         "摧破",
@@ -28257,15 +28277,18 @@
         "奇窍"
       ],
       "requirements": {
-        "定力": 80,
-        "悟性": 40,
-        "根骨": 45,
-        "佛学造诣": 200
+        "定力": 60,
+        "体质": 130,
+        "内功造诣": 400,
+        "佛学造诣": 400
       },
       "normalEffect": "运用者的「佛学」造诣越高，运用者在战斗中进行「疗伤」时能够治愈的伤势标记就越多",
       "reverseEffect": "运用者的「佛学」造诣越高，运用者在战斗中进行「驱毒」时能够驱除的毒素就越多",
       "wikiId": 6,
-      "neigongReverseId": 732
+      "neigongReverseId": 732,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E9%98%BF%E7%BD%97%E6%B1%89%E7%A5%9E%E5%8A%9F",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "易筋经",
@@ -28275,7 +28298,7 @@
       "element": "混元",
       "grade": "二品",
       "gradeLevel": "绝",
-      "gridSize": 1,
+      "gridSize": 3,
       "slots": [
         "摧破",
         "摧破",
@@ -28288,15 +28311,18 @@
         "万用"
       ],
       "requirements": {
-        "定力": 90,
-        "悟性": 45,
-        "根骨": 50,
-        "佛学造诣": 225
+        "定力": 95,
+        "体质": 110,
+        "内功造诣": 450,
+        "佛学造诣": 450
       },
       "normalEffect": "战斗开始时，大幅增加运用者的「护体」真气；大幅提高运用者的「护体」真气在战斗中的获得量；大幅降低运用者的「护体」真气在战斗中的损耗量",
       "reverseEffect": "战斗开始时，大幅减少敌人及其助战的同伴的「护体」真气；大幅降低敌人的「护体」真气在战斗中的获得量；大幅提高敌人的「护体」真气在战斗中的损耗量",
       "wikiId": 7,
-      "neigongReverseId": 733
+      "neigongReverseId": 733,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E6%98%93%E7%AD%8B%E7%BB%8F",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "洗髓经",
@@ -28306,7 +28332,7 @@
       "element": "混元",
       "grade": "一品",
       "gradeLevel": "神",
-      "gridSize": 1,
+      "gridSize": 3,
       "slots": [
         "摧破",
         "摧破",
@@ -28319,15 +28345,18 @@
         "万用"
       ],
       "requirements": {
-        "定力": 100,
-        "悟性": 50,
-        "根骨": 55,
-        "佛学造诣": 250
+        "定力": 110,
+        "根骨": 110,
+        "内功造诣": 500,
+        "佛学造诣": 500
       },
       "normalEffect": "大幅提高运用者所有的主要属性的上限，且运用者所受直接外伤重创伤害降低50%；如果运用者为童子之身，小幅提高运用者所有功法的威力，且可使运用者青春不老",
       "reverseEffect": "战斗开始时，运用者的所有真气变化为初始值的2倍，且运用者所受非外伤的重创伤害加倍；如果运用者为童子之身，小幅提高运用者所有功法的威力，且可使运用者青春不老",
       "wikiId": 8,
-      "neigongReverseId": 734
+      "neigongReverseId": 734,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E6%B4%97%E9%AB%93%E7%BB%8F",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "穿纵功",
@@ -28342,10 +28371,10 @@
         "身法"
       ],
       "requirements": {
-        "定力": 20,
-        "悟性": 10,
-        "根骨": 15,
-        "佛学造诣": 50
+        "灵敏": 25,
+        "定力": 75,
+        "身法造诣": 100,
+        "佛学造诣": 100
       },
       "normalEffect": "此身法持续期间，运用者运起「护体」功法时，提高运用者的移动速度",
       "reverseEffect": "此身法持续期间，运用者运起「护体」功法时，降低敌人的移动速度",
@@ -28353,7 +28382,10 @@
       "castTime": 0.7,
       "shixu": "移动力×15",
       "neigongNormalId": 227,
-      "neigongReverseId": 953
+      "neigongReverseId": 953,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E7%A9%BF%E7%BA%B5%E5%8A%9F",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "壁虎游墙功",
@@ -28368,10 +28400,10 @@
         "身法"
       ],
       "requirements": {
-        "定力": 30,
-        "悟性": 15,
-        "根骨": 20,
-        "佛学造诣": 75
+        "灵敏": 30,
+        "定力": 85,
+        "身法造诣": 150,
+        "佛学造诣": 150
       },
       "normalEffect": "此身法持续期间，运用者的「护体」功法的威力提高，持续直到该「护体」功法结束",
       "reverseEffect": "此身法持续期间，敌人的「护体」功法的威力降低，持续直到该「护体」功法结束",
@@ -28379,7 +28411,10 @@
       "castTime": 1.1,
       "shixu": "移动力×15",
       "neigongNormalId": 228,
-      "neigongReverseId": 954
+      "neigongReverseId": 954,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%A3%81%E8%99%8E%E6%B8%B8%E5%A2%99%E5%8A%9F",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "轻身术",
@@ -28394,10 +28429,10 @@
         "身法"
       ],
       "requirements": {
-        "定力": 40,
-        "悟性": 20,
-        "根骨": 25,
-        "佛学造诣": 100
+        "灵敏": 35,
+        "定力": 95,
+        "身法造诣": 200,
+        "佛学造诣": 200
       },
       "normalEffect": "以此身法前进时，运用者需积蓄力量一次性移动1距离，随后向运用者施加一个提高脚力恢复速度与增加提气、架势恢复的增益状态",
       "reverseEffect": "以此身法后退时，运用者需积蓄力量一次性移动1距离，随后向运用者施加一个提高脚力恢复速度与增加提气、架势恢复的增益状态",
@@ -28405,7 +28440,10 @@
       "castTime": 0.7,
       "shixu": "移动力×25",
       "neigongNormalId": 229,
-      "neigongReverseId": 955
+      "neigongReverseId": 955,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E8%BD%BB%E8%BA%AB%E6%9C%AF",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "大翻腾术",
@@ -28431,7 +28469,10 @@
       "castTime": 1.1,
       "shixu": "移动力×15",
       "neigongNormalId": 230,
-      "neigongReverseId": 956
+      "neigongReverseId": 956,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%A4%A7%E7%BF%BB%E8%85%BE%E6%9C%AF",
+      "wikiVerified": false,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "九图六座像",
@@ -28441,15 +28482,14 @@
       "element": "金刚",
       "grade": "五品",
       "gradeLevel": "秘",
-      "gridSize": 1,
+      "gridSize": 2,
       "slots": [
         "身法"
       ],
       "requirements": {
-        "定力": 60,
-        "悟性": 30,
-        "根骨": 35,
-        "佛学造诣": 150
+        "定力": 160,
+        "身法造诣": 300,
+        "佛学造诣": 300
       },
       "normalEffect": "此身法持续期间，运用者的「护体」功法的持续时间提高，但「护体」功法的威力大幅降低，持续直到该「护体」功法结束",
       "reverseEffect": "此身法持续期间，运用者的「护体」功法的持续时间降低，但「护体」功法的威力大幅提高，持续直到该「护体」功法结束",
@@ -28457,7 +28497,10 @@
       "castTime": 1.5,
       "shixu": "移动力×15",
       "neigongNormalId": 231,
-      "neigongReverseId": 957
+      "neigongReverseId": 957,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E4%B9%9D%E5%9B%BE%E5%85%AD%E5%BA%A7%E5%83%8F",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "一苇渡江",
@@ -28466,15 +28509,15 @@
       "sectName": "少林派",
       "element": "混元",
       "grade": "四品",
-      "gridSize": 1,
+      "gridSize": 2,
       "slots": [
         "身法"
       ],
       "requirements": {
-        "定力": 70,
-        "悟性": 35,
-        "根骨": 40,
-        "佛学造诣": 175
+        "灵敏": 50,
+        "定力": 125,
+        "身法造诣": 350,
+        "佛学造诣": 350
       },
       "normalEffect": "此身法持续期间：敌人无法消除运用者的身法、脚力；敌人无法阻止运用者移动；运用者的移动速度不会因状态效果降低",
       "reverseEffect": "此身法持续期间：敌人无法消除运用者的身法、脚力；敌人无法阻止运用者移动；敌人的移动速度不会因状态效果提高",
@@ -28482,7 +28525,10 @@
       "castTime": 1.5,
       "shixu": "移动力×20",
       "neigongNormalId": 232,
-      "neigongReverseId": 958
+      "neigongReverseId": 958,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E4%B8%80%E8%8B%87%E6%B8%A1%E6%B1%9F",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "卧虎功",
@@ -28497,16 +28543,19 @@
         "奇窍"
       ],
       "requirements": {
-        "定力": 20,
-        "悟性": 10,
-        "根骨": 15,
-        "佛学造诣": 50
+        "定力": 50,
+        "体质": 50,
+        "绝技造诣": 100,
+        "佛学造诣": 100
       },
       "normalEffect": "当运用者的「护体」真气高于敌人的「护体」真气时，敌人对运用者造成的所有直接伤害降低15%",
       "reverseEffect": "当运用者的「护体」真气高于敌人「护体」真气的两倍时，运用者对敌人造成的所有直接伤害就提高15%",
       "wikiId": 201,
       "neigongNormalId": 107,
-      "neigongReverseId": 833
+      "neigongReverseId": 833,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%8D%A7%E8%99%8E%E5%8A%9F",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "遍体铜人法",
@@ -28516,21 +28565,25 @@
       "element": "金刚",
       "grade": "六品",
       "gradeLevel": "奇",
-      "gridSize": 1,
+      "gridSize": 2,
       "slots": [
         "奇窍"
       ],
       "requirements": {
-        "定力": 30,
-        "悟性": 15,
-        "根骨": 20,
-        "佛学造诣": 75
+        "膂力": 35,
+        "定力": 60,
+        "体质": 50,
+        "绝技造诣": 250,
+        "佛学造诣": 250
       },
       "normalEffect": "当运用者未受伤的部位受到敌人的直接外伤标记时，标记数量减少为1",
       "reverseEffect": "当运用者未受伤的部位受到敌人的直接内伤时，标记数量减少为1",
       "wikiId": 204,
       "neigongNormalId": 110,
-      "neigongReverseId": 836
+      "neigongReverseId": 836,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E9%81%8D%E4%BD%93%E9%93%9C%E4%BA%BA%E6%B3%95",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "小罗汉棍阵",
@@ -28539,21 +28592,25 @@
       "sectName": "少林派",
       "element": "金刚",
       "grade": "四品",
-      "gridSize": 1,
+      "gridSize": 2,
       "slots": [
         "奇窍"
       ],
       "requirements": {
-        "定力": 40,
-        "悟性": 20,
-        "根骨": 25,
-        "佛学造诣": 100
+        "膂力": 50,
+        "定力": 70,
+        "体质": 55,
+        "绝技造诣": 350,
+        "佛学造诣": 350
       },
       "normalEffect": "运用者助战的同伴能够更频繁地使用「防御」指令施展护体功法为运用者抵挡敌人的攻击",
       "reverseEffect": "运用者助战的同伴在使用「防御」指令时，此指令的威力增加效果大幅提高",
       "wikiId": 206,
       "neigongNormalId": 112,
-      "neigongReverseId": 838
+      "neigongReverseId": 838,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%B0%8F%E7%BD%97%E6%B1%89%E6%A3%8D%E9%98%B5",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "佛门狮子吼",
@@ -28562,21 +28619,24 @@
       "sectName": "少林派",
       "element": "金刚",
       "grade": "三品",
-      "gridSize": 1,
+      "gridSize": 3,
       "slots": [
         "奇窍"
       ],
       "requirements": {
-        "定力": 50,
-        "悟性": 25,
-        "根骨": 30,
-        "佛学造诣": 125
+        "膂力": 115,
+        "定力": 75,
+        "绝技造诣": 400,
+        "佛学造诣": 400
       },
       "normalEffect": "每当运用者主动开始施展「摧破」类功法，如果敌人在运用者的攻击范围之内，消除敌人运起的身法，且运用者施展功法的过程中，敌人施展身法所需消耗的脚力加倍，敌人的移动速度、施展速度、攻击速度也会变化为最低",
       "reverseEffect": "每当运用者主动开始施展「摧破」类功法，如果敌人在运用者的攻击范围之内，消除敌人运起的护体，且运用者施展功法的过程中，敌人施展护体所需消耗的气势加倍，敌人的步伐稳定、引气冲关、武具运用也会变化为最低",
       "wikiId": 207,
       "neigongNormalId": 113,
-      "neigongReverseId": 839
+      "neigongReverseId": 839,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E4%BD%9B%E9%97%A8%E7%8B%AE%E5%AD%90%E5%90%BC",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "沾衣十八跌",
@@ -28591,10 +28651,10 @@
         "护体"
       ],
       "requirements": {
-        "定力": 20,
-        "悟性": 10,
-        "根骨": 15,
-        "佛学造诣": 50
+        "灵敏": 40,
+        "定力": 75,
+        "绝技造诣": 150,
+        "佛学造诣": 150
       },
       "normalEffect": "以此功法进行防御时，每当运用者成功对敌人的兵器攻击进行反击，为运用者施加一个提高卸力、拆招、闪避的增益状态",
       "reverseEffect": "以此功法进行防御时，每当运用者成功对敌人的兵器攻击进行反击，向敌人施加一个降低卸力、拆招、闪避的损害状态",
@@ -28603,7 +28663,10 @@
       "stanceCost": 28,
       "qiCost": 12,
       "neigongNormalId": 108,
-      "neigongReverseId": 834
+      "neigongReverseId": 834,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E6%B2%BE%E8%A1%A3%E5%8D%81%E5%85%AB%E8%B7%8C",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "千斤坠",
@@ -28618,10 +28681,10 @@
         "护体"
       ],
       "requirements": {
-        "定力": 30,
-        "悟性": 15,
-        "根骨": 20,
-        "佛学造诣": 75
+        "膂力": 75,
+        "定力": 55,
+        "绝技造诣": 200,
+        "佛学造诣": 200
       },
       "normalEffect": "以此功法进行防御时，运用者不会因为任何原因而被动向后移动；试图让运用者被动向后移动的敌人会被消除部分提气、架势",
       "reverseEffect": "以此功法进行防御时，运用者不会因为任何原因而被动向前移动；试图让运用者被动向前移动的敌人会被消除部分提气、架势",
@@ -28629,7 +28692,10 @@
       "castTime": 0.8,
       "stanceCost": 35,
       "neigongNormalId": 109,
-      "neigongReverseId": 835
+      "neigongReverseId": 835,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%8D%83%E6%96%A4%E5%9D%A0",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "金钟罩",
@@ -28639,22 +28705,25 @@
       "element": "金刚",
       "grade": "五品",
       "gradeLevel": "秘",
-      "gridSize": 1,
+      "gridSize": 2,
       "slots": [
         "护体"
       ],
       "requirements": {
-        "定力": 40,
-        "悟性": 20,
-        "根骨": 25,
-        "佛学造诣": 100
+        "定力": 65,
+        "体质": 95,
+        "绝技造诣": 300,
+        "佛学造诣": 300
       },
       "normalEffect": "以此功法进行防御时：运用者受到的所有直接伤害降低30%；每当运用者反震敌人的攻击，随机消除运用者身上的2个破绽",
       "reverseEffect": "以此功法进行防御时：运用者受到的所有直接伤害降低30%；每当运用者反震敌人的攻击，随机使敌人身上出现2个破绽",
       "wikiId": 205,
       "castTime": 1.1,
       "neigongNormalId": 111,
-      "neigongReverseId": 837
+      "neigongReverseId": 837,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E9%87%91%E9%92%9F%E7%BD%A9",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "混元一气功",
@@ -28664,15 +28733,15 @@
       "element": "混元",
       "grade": "二品",
       "gradeLevel": "绝",
-      "gridSize": 1,
+      "gridSize": 3,
       "slots": [
         "护体"
       ],
       "requirements": {
-        "定力": 50,
-        "悟性": 25,
-        "根骨": 30,
-        "佛学造诣": 125
+        "定力": 80,
+        "根骨": 125,
+        "绝技造诣": 450,
+        "佛学造诣": 450
       },
       "normalEffect": "以此功法进行防御时，将运用者一半的御气暂时变化为御体，只要运用者受到敌人攻击的部位没有出现封穴，运用者免受敌人造成的任何直接内伤与封穴",
       "reverseEffect": "以此功法进行防御时，只要运用者受到敌人攻击的部位没有出现封穴，大幅提高此功法的内伤反震伤害",
@@ -28681,7 +28750,10 @@
       "stanceCost": 15,
       "qiCost": 35,
       "neigongNormalId": 114,
-      "neigongReverseId": 840
+      "neigongReverseId": 840,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E6%B7%B7%E5%85%83%E4%B8%80%E6%B0%94%E5%8A%9F",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "金刚护体神功",
@@ -28691,15 +28763,15 @@
       "element": "金刚",
       "grade": "一品",
       "gradeLevel": "神",
-      "gridSize": 1,
+      "gridSize": 3,
       "slots": [
         "护体"
       ],
       "requirements": {
-        "定力": 60,
-        "悟性": 30,
-        "根骨": 35,
-        "佛学造诣": 150
+        "定力": 90,
+        "体质": 130,
+        "绝技造诣": 500,
+        "佛学造诣": 500
       },
       "normalEffect": "以此功法进行防御时，将运用者一半的御体暂时变化为御气，只要运用者受到敌人攻击的部位没有出现破绽，运用者免受敌人造成的任何直接外伤与破绽",
       "reverseEffect": "以此功法进行防御时，只要运用者受到敌人攻击的部位没有出现破绽，大幅提高此功法的外伤反震伤害",
@@ -28708,7 +28780,10 @@
       "stanceCost": 30,
       "qiCost": 20,
       "neigongNormalId": 115,
-      "neigongReverseId": 841
+      "neigongReverseId": 841,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E9%87%91%E5%88%9A%E6%8A%A4%E4%BD%93%E7%A5%9E%E5%8A%9F",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "少林长拳",
@@ -28723,10 +28798,11 @@
         "摧破"
       ],
       "requirements": {
-        "定力": 20,
-        "悟性": 10,
-        "根骨": 15,
-        "佛学造诣": 50
+        "膂力": 20,
+        "定力": 50,
+        "体质": 30,
+        "拳掌造诣": 100,
+        "佛学造诣": 100
       },
       "normalEffect": "战斗开始时，运用者获得0层此效果：每当运用者因敌人的直接外伤，受到外伤标记或重创标记时，此效果提高1层，最多36层，每层都会提高此功法的威力",
       "reverseEffect": "战斗开始时，运用者获得0层此效果：每当运用者因敌人的直接内伤，受到内伤标记或重创标记时，此效果提高1层，最多36层，每层都会提高此功法的威力",
@@ -28782,7 +28858,10 @@
         }
       ],
       "neigongNormalId": 597,
-      "neigongReverseId": 1323
+      "neigongReverseId": 1323,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%B0%91%E6%9E%97%E9%95%BF%E6%8B%B3",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "少林金刚掌",
@@ -28797,10 +28876,11 @@
         "摧破"
       ],
       "requirements": {
-        "定力": 30,
-        "悟性": 15,
-        "根骨": 20,
-        "佛学造诣": 75
+        "膂力": 25,
+        "定力": 55,
+        "体质": 35,
+        "拳掌造诣": 150,
+        "佛学造诣": 150
       },
       "normalEffect": "根据此功法发挥的成数，此功法的内功比例提高，当达到100%内功时，此功法的威力大幅提高，且对敌人造成的直接伤害不会因状态效果降低",
       "reverseEffect": "根据此功法发挥的成数，此功法的外功比例提高，当达到100%外功时，此功法的威力大幅提高，且对敌人造成的直接伤害不会因状态效果降低",
@@ -28856,7 +28936,10 @@
         }
       ],
       "neigongNormalId": 598,
-      "neigongReverseId": 1324
+      "neigongReverseId": 1324,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%B0%91%E6%9E%97%E9%87%91%E5%88%9A%E6%8E%8C",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "大通臂拳",
@@ -28871,10 +28954,11 @@
         "摧破"
       ],
       "requirements": {
-        "定力": 40,
-        "悟性": 20,
-        "根骨": 25,
-        "佛学造诣": 100
+        "膂力": 30,
+        "定力": 60,
+        "体质": 40,
+        "拳掌造诣": 200,
+        "佛学造诣": 200
       },
       "normalEffect": "此功法的攻击范围提高；此功法发挥一成威力后，运用者获得10层此效果：运用者的最大攻击距离提高1，在此效果下再次施展此功法时，此功法的威力提高",
       "reverseEffect": "此功法的攻击范围提高；此功法发挥一成威力后，运用者获得10层此效果：运用者的最小攻击距离降低1，在此效果下再次施展此功法时，此功法的威力提高",
@@ -28931,7 +29015,10 @@
       ],
       "specialEffect": "此功法发挥N成占比较高的两项命中威力时，使敌人出现破绽",
       "neigongNormalId": 599,
-      "neigongReverseId": 1325
+      "neigongReverseId": 1325,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%A4%A7%E9%80%9A%E8%87%82%E6%8B%B3",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "六十八式罗汉拳",
@@ -28941,15 +29028,16 @@
       "element": "金刚",
       "grade": "六品",
       "gradeLevel": "奇",
-      "gridSize": 1,
+      "gridSize": 2,
       "slots": [
         "摧破"
       ],
       "requirements": {
-        "定力": 50,
-        "悟性": 25,
-        "根骨": 30,
-        "佛学造诣": 125
+        "膂力": 35,
+        "定力": 65,
+        "体质": 45,
+        "拳掌造诣": 250,
+        "佛学造诣": 250
       },
       "normalEffect": "运用者运起「护体」功法的过程中，可以施展此功法；根据此功法发挥的成数，大幅恢复运用者的「护体」功法的持续时间",
       "reverseEffect": "运用者运起「护体」功法的过程中，可以施展此功法；根据此功法发挥的成数，大幅消耗敌人的「护体」功法的持续时间",
@@ -29006,7 +29094,10 @@
         }
       ],
       "neigongNormalId": 600,
-      "neigongReverseId": 1326
+      "neigongReverseId": 1326,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%85%AD%E5%8D%81%E5%85%AB%E5%BC%8F%E7%BD%97%E6%B1%89%E6%8B%B3",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "大金刚拳",
@@ -29016,15 +29107,16 @@
       "element": "金刚",
       "grade": "五品",
       "gradeLevel": "秘",
-      "gridSize": 1,
+      "gridSize": 2,
       "slots": [
         "摧破"
       ],
       "requirements": {
-        "定力": 60,
-        "悟性": 30,
-        "根骨": 35,
-        "佛学造诣": 150
+        "膂力": 40,
+        "定力": 70,
+        "体质": 50,
+        "拳掌造诣": 300,
+        "佛学造诣": 300
       },
       "normalEffect": "以此功法攻击敌人时，如果运用者的膂力高于敌人，将运用者的一部分破气转移为破体；此功法发挥八成威力时，消耗运用者的10点膂力，向运用者施加一个提高破体的增益状态与一个降低破气的损害状态",
       "reverseEffect": "以此功法攻击敌人时，如果运用者的膂力高于敌人，将运用者的一部分破体转移为破气；此功法发挥八成威力时，消耗运用者的10点膂力，向运用者施加一个提高破气的增益状态与一个降低破体的损害状态",
@@ -29080,7 +29172,10 @@
         }
       ],
       "neigongNormalId": 601,
-      "neigongReverseId": 1327
+      "neigongReverseId": 1327,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%A4%A7%E9%87%91%E5%88%9A%E6%8B%B3",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "达摩十八手",
@@ -29089,15 +29184,16 @@
       "sectName": "少林派",
       "element": "金刚",
       "grade": "四品",
-      "gridSize": 1,
+      "gridSize": 2,
       "slots": [
         "摧破"
       ],
       "requirements": {
-        "定力": 70,
-        "悟性": 35,
-        "根骨": 40,
-        "佛学造诣": 175
+        "膂力": 45,
+        "定力": 75,
+        "体质": 55,
+        "拳掌造诣": 350,
+        "佛学造诣": 350
       },
       "normalEffect": "开始施展此功法时，如果运用者的御体高于运用者的破体，此功法的威力提高；以此功法攻击敌人时，运用者的破体额外附加运用者的御体",
       "reverseEffect": "开始施展此功法时，如果运用者的御气高于运用者的破气，此功法的威力提高；以此功法攻击敌人时，运用者的破气额外附加运用者的御气",
@@ -29155,7 +29251,10 @@
       ],
       "specialEffect": "此功法发挥N成占比较高的两项命中威力时，封闭敌人的穴道",
       "neigongNormalId": 602,
-      "neigongReverseId": 1328
+      "neigongReverseId": 1328,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E8%BE%BE%E6%91%A9%E5%8D%81%E5%85%AB%E6%89%8B",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "金刚般若掌",
@@ -29164,15 +29263,16 @@
       "sectName": "少林派",
       "element": "金刚",
       "grade": "三品",
-      "gridSize": 1,
+      "gridSize": 3,
       "slots": [
         "摧破"
       ],
       "requirements": {
+        "膂力": 50,
         "定力": 80,
-        "悟性": 40,
-        "根骨": 45,
-        "佛学造诣": 200
+        "体质": 60,
+        "拳掌造诣": 400,
+        "佛学造诣": 400
       },
       "normalEffect": "以此功法开始攻击敌人时，如果敌人的内力属性为「紫霞」、「归元」，消除敌人运起的「护体」、「轻灵」功法，并将敌人3个「摧破」功法的持续效果消减为0层",
       "reverseEffect": "此功法发挥九成威力时，如果敌人的内力属性为「紫霞」、「归元」，运用者对敌人造成的直接伤害提高90%",
@@ -29229,7 +29329,10 @@
         }
       ],
       "neigongNormalId": 603,
-      "neigongReverseId": 1329
+      "neigongReverseId": 1329,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E9%87%91%E5%88%9A%E8%88%AC%E8%8B%A5%E6%8E%8C",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "降魔光明拳",
@@ -29239,15 +29342,16 @@
       "element": "金刚",
       "grade": "二品",
       "gradeLevel": "绝",
-      "gridSize": 1,
+      "gridSize": 3,
       "slots": [
         "摧破"
       ],
       "requirements": {
-        "定力": 90,
-        "悟性": 45,
-        "根骨": 50,
-        "佛学造诣": 225
+        "膂力": 55,
+        "定力": 85,
+        "体质": 65,
+        "拳掌造诣": 450,
+        "佛学造诣": 450
       },
       "normalEffect": "开始施展此功法时，敌人的处世立场与仁善差距越大，此功法的攻击范围与威力就提高越多；此功法发挥十成威力时，如果运用者的动心高于敌人的守心，使敌人的处世立场向仁善变化，且如果敌人的处世立场因此由非仁善变化为仁善，敌人就会在可以逃跑的情况下立即开始逃跑",
       "reverseEffect": "开始施展此功法时，敌人的处世立场与叛逆差距越大，此功法的攻击范围与威力就提高越多；此功法发挥十成威力时，如果运用者的动心高于敌人的守心，使敌人的处世立场向叛逆变化，且如果敌人的处世立场因此由非叛逆变化为叛逆，敌人就会在可以逃跑的情况下立即开始逃跑",
@@ -29300,7 +29404,10 @@
         }
       ],
       "neigongNormalId": 604,
-      "neigongReverseId": 1330
+      "neigongReverseId": 1330,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E9%99%8D%E9%AD%94%E5%85%89%E6%98%8E%E6%8B%B3",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "少林伏虎爪",
@@ -29315,10 +29422,11 @@
         "摧破"
       ],
       "requirements": {
-        "定力": 20,
-        "悟性": 10,
-        "根骨": 15,
-        "佛学造诣": 50
+        "膂力": 40,
+        "定力": 30,
+        "体质": 30,
+        "指法造诣": 100,
+        "佛学造诣": 100
       },
       "normalEffect": "根据此功法发挥的成数，增加运用者所有「护体」功法的威力，持续直到战斗结束",
       "reverseEffect": "根据此功法发挥的成数，降低敌人所有「护体」功法的威力，持续直到战斗结束",
@@ -29374,7 +29482,10 @@
         }
       ],
       "neigongNormalId": 605,
-      "neigongReverseId": 1331
+      "neigongReverseId": 1331,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%B0%91%E6%9E%97%E4%BC%8F%E8%99%8E%E7%88%AA",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "少林一指禅",
@@ -29389,10 +29500,10 @@
         "摧破"
       ],
       "requirements": {
-        "定力": 30,
-        "悟性": 15,
-        "根骨": 20,
-        "佛学造诣": 75
+        "定力": 65,
+        "体质": 50,
+        "指法造诣": 150,
+        "佛学造诣": 150
       },
       "normalEffect": "根据此功法发挥的成数，向运用者施加一个提高破体的增益状态",
       "reverseEffect": "根据此功法发挥的成数，向敌人施加一个降低御体的损害状态",
@@ -29450,7 +29561,10 @@
       ],
       "specialEffect": "此功法发挥N成占比较高的两项命中威力时，封闭敌人的穴道",
       "neigongNormalId": 606,
-      "neigongReverseId": 1332
+      "neigongReverseId": 1332,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%B0%91%E6%9E%97%E4%B8%80%E6%8C%87%E7%A6%85",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "拈花指功",
@@ -29465,10 +29579,10 @@
         "摧破"
       ],
       "requirements": {
-        "定力": 40,
-        "悟性": 20,
-        "根骨": 25,
-        "佛学造诣": 100
+        "定力": 80,
+        "悟性": 50,
+        "指法造诣": 200,
+        "佛学造诣": 200
       },
       "normalEffect": "只要此功法未被敌人拆招，此功法对敌人造成的直接外伤大幅提高且不会因状态效果降低",
       "reverseEffect": "只要此功法未被敌人拆招，此功法对敌人造成的直接内伤大幅提高且不会因状态效果降低",
@@ -29525,7 +29639,10 @@
       ],
       "specialEffect": "此功法发挥N成占比较高的两项命中威力时，封闭敌人的穴道",
       "neigongNormalId": 607,
-      "neigongReverseId": 1333
+      "neigongReverseId": 1333,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E6%8B%88%E8%8A%B1%E6%8C%87%E5%8A%9F",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "大力金刚指",
@@ -29535,15 +29652,15 @@
       "element": "金刚",
       "grade": "六品",
       "gradeLevel": "奇",
-      "gridSize": 1,
+      "gridSize": 2,
       "slots": [
         "摧破"
       ],
       "requirements": {
-        "定力": 50,
-        "悟性": 25,
-        "根骨": 30,
-        "佛学造诣": 125
+        "膂力": 110,
+        "定力": 35,
+        "指法造诣": 250,
+        "佛学造诣": 250
       },
       "normalEffect": "以此功法攻击敌人时：运用者的破甲大幅提高；此功法发挥九成威力时，将敌人被攻击部位的最多3个破绽与3个封穴变化为外伤标记",
       "reverseEffect": "以此功法攻击敌人时：运用者的破甲大幅提高；此功法发挥九成威力时，将敌人被攻击部位的最多3个破绽与3个封穴变化为内伤标记",
@@ -29599,7 +29716,10 @@
         }
       ],
       "neigongNormalId": 608,
-      "neigongReverseId": 1334
+      "neigongReverseId": 1334,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%A4%A7%E5%8A%9B%E9%87%91%E5%88%9A%E6%8C%87",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "捏转金刚圈",
@@ -29609,15 +29729,15 @@
       "element": "金刚",
       "grade": "五品",
       "gradeLevel": "秘",
-      "gridSize": 1,
+      "gridSize": 2,
       "slots": [
         "摧破"
       ],
       "requirements": {
-        "定力": 60,
-        "悟性": 30,
-        "根骨": 35,
-        "佛学造诣": 150
+        "膂力": 70,
+        "定力": 90,
+        "指法造诣": 300,
+        "佛学造诣": 300
       },
       "normalEffect": "此功法发挥八成威力后，运用者获得6层此效果：运用者受到的直接外伤降低30%，运用者能够反震敌人对运用者造成的直接外伤；此效果层数耗尽时，运用者从施展进度50%开始立即无消耗施展此功法攻击敌人，以此效果施展的此功法不会获得摧破效果层数",
       "reverseEffect": "此功法发挥八成威力后，运用者获得6层此效果：运用者受到的直接内伤降低30%，运用者能够反震敌人对运用者造成的直接内伤；此效果层数耗尽时，运用者从施展进度50%开始立即无消耗施展此功法攻击敌人，以此效果施展的此功法不会获得摧破效果层数",
@@ -29675,7 +29795,10 @@
       ],
       "specialEffect": "此功法发挥N成占比较高的两项命中威力时，封闭敌人的穴道",
       "neigongNormalId": 609,
-      "neigongReverseId": 1335
+      "neigongReverseId": 1335,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E6%8D%8F%E8%BD%AC%E9%87%91%E5%88%9A%E5%9C%88",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "少林龙爪手",
@@ -29684,15 +29807,16 @@
       "sectName": "少林派",
       "element": "金刚",
       "grade": "四品",
-      "gridSize": 1,
+      "gridSize": 2,
       "slots": [
         "摧破"
       ],
       "requirements": {
-        "定力": 70,
-        "悟性": 35,
-        "根骨": 40,
-        "佛学造诣": 175
+        "膂力": 80,
+        "定力": 60,
+        "体质": 35,
+        "指法造诣": 350,
+        "佛学造诣": 350
       },
       "normalEffect": "以此功法攻击敌人时：运用者的破甲大幅增加；运用者的破甲高出敌人的坚韧越多，运用者的破体就提高越多，最多不超过40%",
       "reverseEffect": "以此功法攻击敌人时：运用者的破甲大幅增加；运用者的破甲高出敌人的坚韧越多，运用者的破气就提高越多，最多不超过40%",
@@ -29749,7 +29873,10 @@
       ],
       "specialEffect": "此功法发挥N成占比较高的两项命中威力时，使敌人出现破绽",
       "neigongNormalId": 610,
-      "neigongReverseId": 1336
+      "neigongReverseId": 1336,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%B0%91%E6%9E%97%E9%BE%99%E7%88%AA%E6%89%8B",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "少林六合棍",
@@ -29764,10 +29891,11 @@
         "摧破"
       ],
       "requirements": {
-        "定力": 20,
-        "悟性": 10,
-        "根骨": 15,
-        "佛学造诣": 50
+        "膂力": 25,
+        "灵敏": 25,
+        "定力": 50,
+        "长兵造诣": 100,
+        "佛学造诣": 100
       },
       "normalEffect": "根据此功法发挥的成数，增加运用者所有「护体」功法的威力上限，持续直到战斗结束",
       "reverseEffect": "根据此功法发挥的成数，极短时间封禁敌人的1个「护体」功法",
@@ -29823,7 +29951,10 @@
         }
       ],
       "neigongNormalId": 611,
-      "neigongReverseId": 1337
+      "neigongReverseId": 1337,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%B0%91%E6%9E%97%E5%85%AD%E5%90%88%E6%A3%8D",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "少林阴阳棍",
@@ -29838,10 +29969,11 @@
         "摧破"
       ],
       "requirements": {
-        "定力": 30,
-        "悟性": 15,
-        "根骨": 20,
-        "佛学造诣": 75
+        "膂力": 30,
+        "灵敏": 30,
+        "定力": 55,
+        "长兵造诣": 150,
+        "佛学造诣": 150
       },
       "normalEffect": "此功法发挥一成威力后，运用者获得4层此效果：运用者获得的所有「劈」式、「刺」式，变化为「撩」式",
       "reverseEffect": "此功法发挥一成威力时，运用者获得2个「撩」式",
@@ -29899,7 +30031,10 @@
       ],
       "specialEffect": "此功法发挥N成占比较高的两项命中威力时，使敌人出现破绽",
       "neigongNormalId": 612,
-      "neigongReverseId": 1338
+      "neigongReverseId": 1338,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%B0%91%E6%9E%97%E9%98%B4%E9%98%B3%E6%A3%8D",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "十八点齐眉棍",
@@ -29914,10 +30049,11 @@
         "摧破"
       ],
       "requirements": {
-        "定力": 40,
-        "悟性": 20,
-        "根骨": 25,
-        "佛学造诣": 100
+        "膂力": 35,
+        "灵敏": 35,
+        "定力": 60,
+        "长兵造诣": 200,
+        "佛学造诣": 200
       },
       "normalEffect": "此功法发挥八成威力时，运用者每拥有3个「撩」式，运用者就使敌人被攻击的部位出现1个破绽",
       "reverseEffect": "此功法发挥八成威力时，运用者的兵器每有1个「撩」式，运用者就有较高的几率获得1次变招机会",
@@ -29973,7 +30109,10 @@
         }
       ],
       "neigongNormalId": 613,
-      "neigongReverseId": 1339
+      "neigongReverseId": 1339,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%8D%81%E5%85%AB%E7%82%B9%E9%BD%90%E7%9C%89%E6%A3%8D",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "大小夜叉棍",
@@ -29983,15 +30122,16 @@
       "element": "金刚",
       "grade": "六品",
       "gradeLevel": "奇",
-      "gridSize": 1,
+      "gridSize": 2,
       "slots": [
         "摧破"
       ],
       "requirements": {
-        "定力": 50,
-        "悟性": 25,
-        "根骨": 30,
-        "佛学造诣": 125
+        "膂力": 40,
+        "灵敏": 40,
+        "定力": 65,
+        "长兵造诣": 250,
+        "佛学造诣": 250
       },
       "normalEffect": "此功法的最大攻击距离提高2；以此功法攻击敌人时，敌我距离与此功法的最大攻击距离越接近，此功法的威力就提高越多",
       "reverseEffect": "此功法的最小攻击距离降低2；以此功法攻击敌人时，敌我距离与此功法的最小攻击距离越接近，此功法的威力就提高越多",
@@ -30048,7 +30188,10 @@
       ],
       "specialEffect": "此功法发挥N成占比较高的两项命中威力时，使敌人出现破绽",
       "neigongNormalId": 614,
-      "neigongReverseId": 1340
+      "neigongReverseId": 1340,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%A4%A7%E5%B0%8F%E5%A4%9C%E5%8F%89%E6%A3%8D",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "五虎群羊棍",
@@ -30058,15 +30201,16 @@
       "element": "金刚",
       "grade": "五品",
       "gradeLevel": "秘",
-      "gridSize": 1,
+      "gridSize": 2,
       "slots": [
         "摧破"
       ],
       "requirements": {
-        "定力": 60,
-        "悟性": 30,
-        "根骨": 35,
-        "佛学造诣": 150
+        "膂力": 45,
+        "灵敏": 45,
+        "定力": 70,
+        "长兵造诣": 300,
+        "佛学造诣": 300
       },
       "normalEffect": "运用者运起「护体」功法的过程中，可以从施展进度50%开始无需消耗架势施展此功法",
       "reverseEffect": "运用者运起「护体」功法的过程中，可以从施展进度50%开始无需消耗提气施展此功法",
@@ -30123,7 +30267,10 @@
         }
       ],
       "neigongNormalId": 615,
-      "neigongReverseId": 1341
+      "neigongReverseId": 1341,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E4%BA%94%E8%99%8E%E7%BE%A4%E7%BE%8A%E6%A3%8D",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "少林疯魔棍",
@@ -30132,15 +30279,16 @@
       "sectName": "少林派",
       "element": "金刚",
       "grade": "四品",
-      "gridSize": 1,
+      "gridSize": 2,
       "slots": [
         "摧破"
       ],
       "requirements": {
-        "定力": 70,
-        "悟性": 35,
-        "根骨": 40,
-        "佛学造诣": 175
+        "膂力": 50,
+        "灵敏": 50,
+        "定力": 75,
+        "长兵造诣": 350,
+        "佛学造诣": 350
       },
       "normalEffect": "施展此功法的过程中，运用者可以对敌人进行兵器攻击，且准备时间减半，运用者以兵器攻击击中敌人的次数越多，运用者的破体就累积提高越多，此功法的攻击范围就累积增加越多，最多累积6次",
       "reverseEffect": "施展此功法的过程中，运用者可以对敌人进行兵器攻击，且准备时间减半，运用者以兵器攻击击中敌人的次数越多，运用者的破气就累积提高越多，此功法的攻击范围就累积增加越多，最多累积6次",
@@ -30197,7 +30345,10 @@
       ],
       "specialEffect": "此功法发挥N成占比较高的两项命中威力时，使敌人出现破绽",
       "neigongNormalId": 616,
-      "neigongReverseId": 1342
+      "neigongReverseId": 1342,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%B0%91%E6%9E%97%E7%96%AF%E9%AD%94%E6%A3%8D",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "韦陀降魔杖",
@@ -30206,15 +30357,16 @@
       "sectName": "少林派",
       "element": "金刚",
       "grade": "三品",
-      "gridSize": 1,
+      "gridSize": 3,
       "slots": [
         "摧破"
       ],
       "requirements": {
+        "膂力": 55,
+        "灵敏": 55,
         "定力": 80,
-        "悟性": 40,
-        "根骨": 45,
-        "佛学造诣": 200
+        "长兵造诣": 400,
+        "佛学造诣": 400
       },
       "normalEffect": "此功法发挥九成威力后，运用者获得18层此效果：运用者将要出现破绽时，将消耗与破绽级别相同的效果层数，使敌人随机部位出现与所消耗的效果层数数量相同的破绽，且不会引发造成破绽带来的任何效果",
       "reverseEffect": "此功法发挥九成威力后，运用者获得18层此效果：运用者将要出现封穴时，将消耗与封穴级别相同的效果层数，使敌人随机部位出现与所消耗的效果层数数量相同的封穴，且不会引发造成封穴带来的任何效果",
@@ -30271,7 +30423,10 @@
         }
       ],
       "neigongNormalId": 617,
-      "neigongReverseId": 1343
+      "neigongReverseId": 1343,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E9%9F%A6%E9%99%80%E9%99%8D%E9%AD%94%E6%9D%96",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "大智菩提杖法",
@@ -30281,15 +30436,16 @@
       "element": "混元",
       "grade": "二品",
       "gradeLevel": "绝",
-      "gridSize": 1,
+      "gridSize": 3,
       "slots": [
         "摧破"
       ],
       "requirements": {
-        "定力": 90,
-        "悟性": 45,
-        "根骨": 50,
-        "佛学造诣": 225
+        "膂力": 60,
+        "灵敏": 60,
+        "定力": 85,
+        "长兵造诣": 450,
+        "佛学造诣": 450
       },
       "normalEffect": "此功法发挥一成威力后，如果运用者至少拥有2个「撩」式，运用者就会仅消耗2个「撩」式，从施展进度50%开始立即再次施展此功法攻击敌人，以此方式施展此功法时，此功法的威力小幅累积提高，持续直到运用者无法再连续施展出此功法，且此功法会由正练转变为逆练",
       "reverseEffect": "开始施展此功法时，将运用者所有可用的式变化为「撩」式，变化的「撩」式越多，此功法的威力就提高越多；此功法施展结束后，会由逆练转变为正练",
@@ -30347,7 +30503,10 @@
       ],
       "specialEffect": "此功法发挥N成占比较高的两项命中威力时，使敌人出现破绽",
       "neigongNormalId": 618,
-      "neigongReverseId": 1344
+      "neigongReverseId": 1344,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E5%A4%A7%E6%99%BA%E8%8F%A9%E6%8F%90%E6%9D%96%E6%B3%95",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "达摩杖法",
@@ -30357,15 +30516,16 @@
       "element": "金刚",
       "grade": "一品",
       "gradeLevel": "神",
-      "gridSize": 1,
+      "gridSize": 3,
       "slots": [
         "摧破"
       ],
       "requirements": {
-        "定力": 100,
-        "悟性": 50,
-        "根骨": 55,
-        "佛学造诣": 250
+        "膂力": 65,
+        "灵敏": 65,
+        "定力": 90,
+        "长兵造诣": 500,
+        "佛学造诣": 500
       },
       "normalEffect": "施展此功法的过程中，运用者可以无消耗且无需施展准备地施展「护体」功法，且此功法的威力越高，运用者以此方式施展的「护体」功法的威力也提高越多，持续直到该「护体」功法结束",
       "reverseEffect": "施展此功法的过程中，运用者可以无消耗且无需施展准备地施展「护体」功法，且运用者以此方式施展的「护体」功法的威力越高，此功法的威力也提高越多，持续直到此功法施展结束",
@@ -30418,7 +30578,10 @@
         }
       ],
       "neigongNormalId": 619,
-      "neigongReverseId": 1345
+      "neigongReverseId": 1345,
+      "sourceUrl": "https://taiwu.huijiwiki.com/wiki/功法/%E8%BE%BE%E6%91%A9%E6%9D%96%E6%B3%95",
+      "wikiVerified": true,
+      "wikiVerifiedAt": "2026-09-12"
     },
     {
       "name": "封口固气法",
